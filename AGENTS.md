@@ -58,7 +58,8 @@ Commands:
 
 - `bun install`
 - `bun run dev` (Vite with HMR on `http://localhost:5173`)
-- `bun run build` (typecheck and Vite build)
+- `bun run build` (typecheck, Vite build and prerender)
+- `bun run prerender` (only the prerender, over an existing `dist/`)
 - `bun run preview`
 - `bun run lint` (ESLint and dependency-cruiser)
 - `bun run test`
@@ -107,12 +108,15 @@ its own beyond the placeholder that exists until the features land.
 - Router: `src/app/router`
 - Layout (header, footer, skip link): `src/app/layout`
 - Home page: `src/app/home`
+- Prerender and page documents: `src/app/seo`
 - Theme tokens: `src/app/theme`
 - Global styles: `src/app/styles`
 - Feature entry modules: `src/features/<feature>/index.ts`
 
-Build-time configuration, when it exists, is read once in `src/app/config/env.ts` and handed to the rest through
-composition; features never read `import.meta.env`. Bind implementations in `app`, never inside components, and avoid
+There is no build-time configuration: the site URL and the owner's public profiles are constants in
+`src/shared/identity/siteOwner.ts` (the domain is a decision, not an environment). If configuration is ever needed, it
+is read once in `src/app/config/env.ts` and handed to the rest through composition; features never read
+`import.meta.env`. Bind implementations in `app`, never inside components, and avoid
 hidden singletons.
 
 ## Content
@@ -131,27 +135,56 @@ file; its route, its metadata and its card on the home derive from it. Keep the 
 - A base `*` route renders `NotFoundPage`, and `RouteErrorBoundary` handles route errors. Both are non-indexable.
 - Route components are thin entry points; no business logic in route declarations.
 
-## SEO and metadata
+## SEO and prerendering
 
 Search visibility is a functional requirement.
 
-- `src/shared/seo/routeMetadata.ts` is the single source of truth for the title, description, path and indexability
-  of each route; `useDocumentMetadata` applies it on navigation. Adding a route means adding its metadata.
-- The site will be prerendered (each route written as real HTML and hydrated). Never read `window`, `Date.now()` or a
-  random value during render: anything that renders differently on the server and the client is a hydration bug.
+- `src/shared/seo/routeMetadata.ts` is the single source of truth for the title, description, path, publication and
+  indexability of each route. It feeds both the prerender and `useDocumentMetadata`, so adding a route means adding its
+  metadata; there is no second place to update.
+- `isPublished` decides whether the prerender writes the page (`PUBLISHED_ROUTES`); `isIndexable` decides the `robots`
+  meta, the canonical url and whether the route reaches `sitemap.xml` and `llms.txt` (`INDEXABLE_ROUTES`). An indexable
+  route is always published. `notFound` and `routeError` are neither. Indexable titles stay within 65 characters and
+  descriptions within 160; `tests/unit/shared/seo/routeMetadata.spec.ts` pins these invariants.
+- Only indexable routes carry `<link rel="canonical">` and `og:url`: a canonical on a `noindex` page sends contradictory
+  signals. `useDocumentMetadata` removes both when the visitor moves to a non-indexable route.
+- `src/shared/seo/documentHead.ts` builds the meta tags and the JSON-LD graph (a `Person` with the profiles of
+  `SITE_OWNER` as `sameAs`, and a `WebSite`). Keep it pure: it runs in Bun during the prerender and in the browser.
+- `scripts/prerender.ts` runs after `vite build` and only orchestrates I/O; every decision lives in tested modules:
+  `renderRouteMarkup` renders a location with the static router, `buildPageDocument` turns the built `index.html`
+  into the page (CSP, head tags, title, page stylesheets, markup), `pageStylesheets` reads the Vite manifest, and
+  `crawlerFiles` and `llmsTxt` write `sitemap.xml`, `robots.txt` and `llms.txt`. It writes every published route as
+  `<route>/index.html` plus `404.html`, and deletes `dist/.vite/` so the manifest is not published.
+- `buildPageDocument` fails the build when the template lacks one of its anchors (the charset meta, the title, the
+  entry stylesheet, the empty root), so a change to `index.html` cannot silently produce unprocessed pages.
+- Each lazy page's CSS is linked in its prerendered HTML so it hydrates styled. `PAGE_MODULES` in
+  `src/app/seo/pageStylesheets.ts` maps a route path to its page module: a new lazy page adds its entry there.
+- The client **hydrates** the prerendered markup (`main.tsx` picks `hydrateRoot` when the root already has children,
+  after resolving the lazy routes of the location). Never read `window`, `Date.now()` or a random value during render:
+  anything that renders differently in the prerender and the browser is a hydration bug. The prerender runs without a
+  DOM, so a render that touches `window` fails the build.
+- The static router renders with `hydrate={false}`: the site has no loaders, so the router needs no hydration data and
+  the pages carry no inline script. Adopting a loader means revisiting this and the CSP together.
+- There is no social image yet (`twitter:card` is `summary`); it arrives with the brand.
 - One clear `h1` per page, coherent sectioning, descriptive link text, real text over images.
 
 ## Hosting constraints
 
-GitHub Pages serves static files only: no response headers, no redirects, no rewrites, no server logic. A security
-policy can only be a `<meta http-equiv>`, a missing path is answered with the root `404.html`, and every URL must map
-to a file. Assets referenced from prerendered markup that need a stable URL live in `public/`.
+GitHub Pages serves static files only: no response headers, no redirects, no rewrites, no server logic. A missing path
+is answered with the root `404.html`, and every URL must map to a file.
+
+The security policy can only be a `<meta http-equiv>`. `src/app/seo/contentSecurityPolicy.ts` defines it and the
+prerender writes it into every page, right after the charset (it is not in `index.html`, so the Vite dev server, which
+injects inline scripts and styles, keeps working). Everything is `'self'`, with no `'unsafe-inline'`: no inline
+script, no `style` attribute in prerendered markup, no third-party origin. `frame-ancestors` cannot be set from a meta
+tag, so the site cannot forbid being framed. Loosening the policy is an explicit decision. Assets referenced from prerendered markup that need a stable URL live in `public/`.
 
 ## UI and CSS
 
 - Class names are prefixed `fc-` and follow BEM: `fc-block`, `fc-block__element`, `fc-block--modifier`. One class
-  per selector, no descendant chains between blocks, no CSS modules, no inline style objects for anything a class
-  can express; inline `style` is reserved for computed values.
+  per selector, no descendant chains between blocks, no CSS modules and no `style` prop: the CSP blocks `style`
+  attributes in prerendered markup. A computed value is set from an effect through the CSSOM
+  (`element.style.setProperty('--fc-…', value)`) and read by a class.
 - Design tokens live only in `src/app/theme/tokens.css` as `--fc-*` custom properties. CSS never hardcodes a colour,
   a font stack or a radius: it reads a token.
 - `src/app/styles/index.css` is the only stylesheet of the entry chunk and imports the tokens and the global sheets

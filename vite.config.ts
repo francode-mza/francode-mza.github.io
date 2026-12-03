@@ -6,6 +6,7 @@ import { defineConfig } from 'vite';
 const rootDirectory: string = fileURLToPath(new URL('.', import.meta.url));
 
 export default defineConfig({
+    build: { manifest: true },
     plugins: [react()],
     resolve: {
         alias: {

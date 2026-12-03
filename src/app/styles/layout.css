@@ -50,6 +50,11 @@
     font-size: 0.9rem;
 }
 
+.fc-footer__links {
+    display: flex;
+    gap: 20px;
+}
+
 .fc-footer__link {
     font-size: 0.9rem;
 }

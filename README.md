@@ -23,7 +23,7 @@ bun run dev     # http://localhost:5173
 | Comando                 | Hace                                                   |
 | ----------------------- | ------------------------------------------------------ |
 | `bun run dev`           | Servidor local con recarga en caliente                 |
-| `bun run build`         | Typecheck y build de producción en `dist/`             |
+| `bun run build`         | Typecheck, build y prerender de cada página en `dist/` |
 | `bun run preview`       | Sirve el build                                         |
 | `bun run lint`          | ESLint y reglas de dependencias entre capas y features |
 | `bun run test`          | Tests                                                  |

@@ -6,7 +6,10 @@ export function SiteFooter(): ReactElement {
         <footer className='fc-footer'>
             <div className='fc-shell fc-footer__inner'>
                 <p className='fc-footer__copyright'>© {SITE_OWNER.name}</p>
-                <a className='fc-footer__link' href={SITE_OWNER.githubUrl} rel='me noopener'>GitHub</a>
+                <nav aria-label='Perfiles' className='fc-footer__links'>
+                    <a className='fc-footer__link' href={SITE_OWNER.githubUrl} rel='me noopener'>GitHub</a>
+                    <a className='fc-footer__link' href={SITE_OWNER.linkedinUrl} rel='me noopener'>LinkedIn</a>
+                </nav>
             </div>
         </footer>
     );

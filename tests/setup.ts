@@ -14,7 +14,7 @@ vi.resetModules();
 beforeEach((): void => {
     window.history.pushState({}, '', '/');
     document.title = '';
-    document.head.querySelectorAll('meta[name]').forEach((tag): void => tag.remove());
+    document.head.querySelectorAll('meta[name], meta[property], link[rel="canonical"]').forEach((tag): void => tag.remove());
     vi.stubGlobal(
         'matchMedia',
         (query: string) => ({

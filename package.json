@@ -12,8 +12,9 @@
     "packageManager": "bun@1.4.2",
     "scripts": {
         "dev": "vite",
-        "build": "tsc -p tsconfig.json --noEmit && vite build",
+        "build": "tsc -p tsconfig.json --noEmit && vite build && bun run prerender",
         "preview": "vite preview",
+        "prerender": "bun scripts/prerender.ts",
         "test": "vitest run",
         "test:watch": "vitest",
         "test:coverage": "vitest run --coverage",
