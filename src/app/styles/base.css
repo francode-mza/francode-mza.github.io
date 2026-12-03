@@ -103,7 +103,7 @@ a:hover {
 
 .fc-page-heading {
     display: grid;
-    gap: 12px;
+    gap: 4px;
     max-width: 760px;
     margin-bottom: clamp(40px, 6vw, 64px);
 }

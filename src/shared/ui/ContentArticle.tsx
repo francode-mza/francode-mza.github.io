@@ -16,9 +16,11 @@ export function ContentArticle({ back, children, eyebrow, lead, title }: Content
         <article aria-labelledby='content-article-title' className='fc-section fc-article'>
             <div className='fc-shell'>
                 <div className='fc-article__inner'>
-                    <p className='fc-eyebrow'>{eyebrow}</p>
-                    <h1 className='fc-title' id='content-article-title'>{title}</h1>
-                    <p className='fc-article__lead'>{lead}</p>
+                    <header className='fc-page-heading'>
+                        <p className='fc-eyebrow'>{eyebrow}</p>
+                        <h1 className='fc-title' id='content-article-title'>{title}</h1>
+                        <p className='fc-lead'>{lead}</p>
+                    </header>
                     <div className='fc-article__body'>{children}</div>
                     <Link className='fc-article__back' to={back.to}>{back.label}</Link>
                 </div>

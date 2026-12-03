@@ -1,17 +1,11 @@
 .fc-article__inner {
-    display: grid;
-    gap: 16px;
     max-width: 760px;
-}
-
-.fc-article__lead {
-    color: var(--fc-color-ink-muted);
-    font-size: 1.25rem;
 }
 
 .fc-article__body {
     display: grid;
     gap: 16px;
+    font-size: 1.0625rem;
 }
 
 .fc-article__body > h2 {
@@ -22,12 +16,26 @@
 
 .fc-article__body > ul,
 .fc-article__body > ol {
+    display: grid;
+    gap: 8px;
     margin: 0;
     padding-left: 1.25rem;
 }
 
+.fc-article__body strong {
+    color: var(--fc-color-ink);
+}
+
+.fc-article__body code {
+    padding: 2px 6px;
+    border-radius: var(--fc-radius-focus);
+    background: var(--fc-color-surface-raised);
+    font-family: var(--fc-font-mono);
+    font-size: 0.9em;
+}
+
 .fc-article__back {
-    justify-self: start;
-    margin-top: 24px;
+    display: inline-block;
+    margin-top: 48px;
     font-weight: 600;
 }
