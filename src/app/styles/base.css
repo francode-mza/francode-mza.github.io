@@ -21,13 +21,15 @@ body {
 h1,
 h2,
 h3,
+h4,
 p {
     margin: 0;
 }
 
 h1,
 h2,
-h3 {
+h3,
+h4 {
     text-wrap: balance;
 }
 
@@ -99,6 +101,24 @@ a:hover {
     font-size: clamp(2rem, 5vw, 3rem);
     font-weight: 700;
     line-height: 1.1;
+    text-shadow: var(--fc-glow-soft);
+}
+
+.fc-title::before {
+    color: var(--fc-color-accent);
+    content: '> ' / '';
+}
+
+.fc-page-heading {
+    display: grid;
+    gap: 4px;
+    max-width: 760px;
+    margin-bottom: clamp(40px, 6vw, 64px);
+}
+
+.fc-lead {
+    color: var(--fc-color-ink-muted);
+    font-size: 1.25rem;
 }
 
 .fc-body {
@@ -125,4 +145,27 @@ a:hover {
 .fc-button--primary:hover {
     background: var(--fc-color-accent-strong);
     color: var(--fc-color-on-accent);
+}
+
+.fc-button--secondary {
+    border: 1px solid var(--fc-color-accent);
+    color: var(--fc-color-accent);
+}
+
+.fc-button--secondary:hover {
+    background: var(--fc-color-surface-raised);
+    color: var(--fc-color-accent-strong);
+}
+
+.fc-heading {
+    margin-bottom: 24px;
+    font-family: var(--fc-font-display);
+    font-size: clamp(1.75rem, 4vw, 2.25rem);
+    font-weight: 700;
+    text-shadow: var(--fc-glow-soft);
+}
+
+.fc-heading::before {
+    color: var(--fc-color-accent);
+    content: '> ' / '';
 }
