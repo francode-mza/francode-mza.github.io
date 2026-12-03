@@ -155,7 +155,9 @@ Content is typed TypeScript and TSX, never fetched or parsed: there is no Markdo
 - **Shape**: the domain entity holds the data (`slug`, `title`, `summary`…; for experiences `organization`, `role`,
   `start`, `end`; for projects `kind`, `product`, `research` or `method`, shown as «Producto», «I+D» or «Método»); the content entry adds
   `Body`, a component with the long text. A contribution without `Body` is listed but has no page. The projects page
-  opens with a lead, `ui/content/projectsLead.ts`, which is also its meta description.
+  opens with a lead, `ui/content/projectsLead.ts`, which is also its meta description, and lists the projects in one
+  column, in a sub-section per kind: «Producto», «Método», «I+D» (`domain/policies/groupProjectsByKind.ts`), each in the
+  list's order; a kind without projects has no sub-section.
 - **Facets in «Qué hago»**: each facet's block on the home shows its `intro` (one or two sentences), its `highlights`
   (three or four key points of one sentence each) and its `list`, a titled list of short items whose title fits the
   facet (Tecnologías, Prácticas, Fases, Responsabilidades). `tests/unit/features/profile/facets.spec.ts` pins this shape.

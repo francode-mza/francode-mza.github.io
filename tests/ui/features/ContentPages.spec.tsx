@@ -29,13 +29,14 @@ describe('content pages', (): void => {
         await waitFor((): void => expect(document.title).toBe('Visto Bueno · Franco Ojeda'));
     });
 
-    it('lists the projects, each card linked to its page', async (): Promise<void> => {
+    it('lists the projects grouped by kind, each card linked to its page', async (): Promise<void> => {
         renderRoute('/proyectos/', FIXTURE_SITE_ROUTES);
 
         expect(await screen.findByRole('heading', { level: 1, name: 'Proyectos' })).toBeInTheDocument();
         expect(screen.getByText(PROJECTS_LEAD)).toBeInTheDocument();
-        expect(screen.getByText('I+D')).toBeInTheDocument();
-        expect(screen.getByRole('heading', { level: 2, name: 'Visto Bueno' })).toBeInTheDocument();
+        expect(screen.getByRole('heading', { level: 2, name: 'I+D' })).toBeInTheDocument();
+        expect(screen.queryByRole('heading', { level: 2, name: 'Producto' })).not.toBeInTheDocument();
+        expect(screen.getByRole('heading', { level: 3, name: 'Visto Bueno' })).toBeInTheDocument();
         expect(screen.getByRole('link', { name: 'Visto Bueno' })).toHaveAttribute('href', '/proyectos/visto-bueno/');
         expect(screen.getByText(PROJECT.summary)).toBeInTheDocument();
         await waitFor((): void => expect(document.title).toBe('Proyectos · Franco Ojeda'));

@@ -1,3 +1,5 @@
+import type { ProjectGroup } from '@features/projects/domain/policies/groupProjectsByKind';
+import { groupProjectsByKind } from '@features/projects/domain/policies/groupProjectsByKind';
 import type { ProjectEntry } from '@features/projects/ui/content/ProjectEntry';
 import { PROJECT_KIND_LABELS } from '@features/projects/ui/content/projectKindLabels';
 import { projectPath } from '@features/projects/ui/routes/projectRoutes';
@@ -23,17 +25,23 @@ export function ProjectsPage({ lead, metadata, projects }: ProjectsPageProps): R
                     <h1 className='fc-title' id='proyectos-title'>Proyectos</h1>
                     <p className='fc-lead'>{lead}</p>
                 </header>
-                <ul className='fc-projects'>
-                    {projects.map((project: ProjectEntry): ReactElement => (
-                        <li className='fc-projects__item' key={project.slug}>
-                            <p className='fc-eyebrow'>{PROJECT_KIND_LABELS[project.kind]}</p>
-                            <h2 className='fc-projects__name'>
-                                <Link className='fc-projects__link' to={projectPath(project.slug)}>{project.title}</Link>
-                            </h2>
-                            <p className='fc-projects__summary'>{project.summary}</p>
-                        </li>
+                <div className='fc-projects'>
+                    {groupProjectsByKind(projects).map((group: ProjectGroup<ProjectEntry>): ReactElement => (
+                        <section aria-labelledby={`proyectos-${group.kind}-title`} className='fc-projects__group' key={group.kind}>
+                            <h2 className='fc-projects__kind' id={`proyectos-${group.kind}-title`}>{PROJECT_KIND_LABELS[group.kind]}</h2>
+                            <ul className='fc-projects__list'>
+                                {group.projects.map((project: ProjectEntry): ReactElement => (
+                                    <li className='fc-projects__item' key={project.slug}>
+                                        <h3 className='fc-projects__name'>
+                                            <Link className='fc-projects__link' to={projectPath(project.slug)}>{project.title}</Link>
+                                        </h3>
+                                        <p className='fc-projects__summary'>{project.summary}</p>
+                                    </li>
+                                ))}
+                            </ul>
+                        </section>
                     ))}
-                </ul>
+                </div>
             </div>
         </section>
     );
