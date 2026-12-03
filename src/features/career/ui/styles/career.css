@@ -1,31 +1,77 @@
 .fc-experiences {
     display: grid;
-    gap: 40px;
+    max-width: 880px;
     margin: 0;
     padding: 0;
     list-style: none;
 }
 
+.fc-experience {
+    position: relative;
+    padding: 0 0 40px 40px;
+}
+
+.fc-experience::before {
+    position: absolute;
+    top: 30px;
+    left: 0;
+    width: 16px;
+    height: 16px;
+    border-radius: var(--fc-radius-round);
+    background: var(--fc-color-accent);
+    content: '';
+}
+
+.fc-experience::after {
+    position: absolute;
+    top: 46px;
+    bottom: -30px;
+    left: 7px;
+    width: 2px;
+    background: var(--fc-color-border);
+    content: '';
+}
+
+.fc-experience:last-child {
+    padding-bottom: 0;
+}
+
+.fc-experience:last-child::after {
+    content: none;
+}
+
+.fc-experience__card {
+    padding: clamp(20px, 3vw, 28px);
+    border: 1px solid var(--fc-color-border);
+    border-radius: var(--fc-radius-card);
+    background: var(--fc-color-surface);
+}
+
 .fc-experience__role {
     font-family: var(--fc-font-display);
     font-size: 1.375rem;
+    line-height: 1.3;
 }
 
 .fc-experience__period {
-    color: var(--fc-color-ink-muted);
+    margin-top: 4px;
+    color: var(--fc-color-accent);
     font-family: var(--fc-font-mono);
     font-size: 0.875rem;
 }
 
 .fc-experience__summary {
-    margin-top: 8px;
+    margin-top: 12px;
+    color: var(--fc-color-ink-muted);
 }
 
 .fc-experience__contributions {
     display: grid;
-    gap: 12px;
-    margin: 16px 0 0;
-    padding-left: 1.25rem;
+    gap: 16px;
+    margin: 20px 0 0;
+    padding: 20px 0 0;
+    border-top: 1px solid var(--fc-color-border);
+    list-style: none;
 }
 
 .fc-contribution__title {
@@ -33,5 +79,7 @@
 }
 
 .fc-contribution__summary {
+    margin-top: 2px;
     color: var(--fc-color-ink-muted);
+    font-size: 0.9375rem;
 }
