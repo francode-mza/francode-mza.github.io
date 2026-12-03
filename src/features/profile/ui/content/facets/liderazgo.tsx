@@ -34,7 +34,7 @@ export const LIDERAZGO: ProfileFacetEntry = {
         </>
     ),
     highlights: [
-        'En Wepa lideré primero a tres ingenieros backend y después a un equipo multidisciplinario de 9 personas.',
+        'En Wepa lideré primero a tres ingenieros backend y después a un equipo multidisciplinario de 9 personas distribuidas internacionalmente.',
         'Con code review y buenas prácticas bajé cerca de un 60 % los errores que obligaban al rollback de un deploy.',
         'Asumí el equipo de Banco Santander con más incidentes a nivel mundial y, junto con él, los redujimos un 90 %.',
         'Hice el onboarding y la mentoría de líderes y desarrolladores en tecnologías, pruebas y buenas prácticas.'
