@@ -31,6 +31,60 @@
     margin-top: 32px;
 }
 
+.fc-profile__inner {
+    display: grid;
+    align-items: center;
+    gap: 48px;
+}
+
+.fc-radar {
+    display: grid;
+    justify-items: center;
+}
+
+.fc-radar__chart {
+    width: 100%;
+    max-width: 480px;
+    height: auto;
+}
+
+.fc-radar__ring {
+    fill: none;
+    stroke: var(--fc-color-border);
+    stroke-width: 1;
+}
+
+.fc-radar__spoke {
+    stroke: var(--fc-color-border);
+    stroke-width: 1;
+}
+
+.fc-radar__area {
+    fill: var(--fc-color-accent);
+    fill-opacity: 0.14;
+    stroke: var(--fc-color-accent);
+    stroke-width: 2;
+    filter: var(--fc-glow-trace);
+}
+
+.fc-radar__vertex {
+    fill: var(--fc-color-accent-strong);
+}
+
+.fc-radar__label {
+    fill: var(--fc-color-ink);
+    font-family: var(--fc-font-mono);
+    font-size: 16px;
+}
+
+.fc-radar__score {
+    fill: var(--fc-color-accent);
+    font-family: var(--fc-font-mono);
+    font-size: 16px;
+    font-weight: 700;
+}
+
+
 .fc-facets {
     margin: 0;
     padding: 0;
@@ -126,6 +180,10 @@
 }
 
 @media (min-width: 900px) {
+    .fc-profile__inner {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    }
+
     .fc-facets__item {
         grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
     }

@@ -21,6 +21,26 @@ describe('home sections', (): void => {
         expect(screen.getByRole('link', { name: 'LinkedIn' })).toHaveAttribute('href', 'https://www.linkedin.com/in/franco-ojeda-tech/');
     });
 
+    it('draws the skills radar beside the intro, with every score readable', (): void => {
+        renderInRouter(
+            <ProfileIntroSection
+                intro={{ headline: 'Backend e IA', summary: 'Resumen del perfil.' }}
+                skills={[{ label: 'Backend', score: 9 }, { label: 'IA aplicada', score: 7 }, { label: 'Producto', score: 6 }]}
+            />
+        );
+
+        expect(screen.getByRole('img', { name: 'Habilidades, con un puntaje sobre 10: Backend 9, IA aplicada 7, Producto 6.' }))
+            .toBeInTheDocument();
+        expect(screen.getByText('Backend')).toBeInTheDocument();
+        expect(screen.getByText('9/10')).toBeInTheDocument();
+    });
+
+    it('leaves the radar out while there are no skills', (): void => {
+        renderInRouter(<ProfileIntroSection intro={{ headline: 'Backend e IA', summary: 'Resumen del perfil.' }} skills={[]} />);
+
+        expect(screen.queryByRole('img')).not.toBeInTheDocument();
+    });
+
     it('presents each profile facet under «Qué hago», linked to its page', (): void => {
         renderInRouter(<ProfileFacetsSection facets={[FACET]} />);
 

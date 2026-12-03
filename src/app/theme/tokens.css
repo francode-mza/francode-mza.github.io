@@ -13,6 +13,7 @@
 
     --fc-glow-strong: 0 0 18px rgb(0 255 65 / 0.45);
     --fc-glow-soft: 0 0 10px rgb(0 255 65 / 0.3);
+    --fc-glow-trace: drop-shadow(0 0 6px rgb(0 255 65 / 0.55));
 
     --fc-font-body: ui-monospace, 'SFMono-Regular', Consolas, monospace;
     --fc-font-display: ui-monospace, 'SFMono-Regular', Consolas, monospace;

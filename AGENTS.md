@@ -64,6 +64,14 @@ Taken on 2026-12-03, replacing the masterPortfolio look while keeping its struct
   hacker.css, The Monospace Web) were references for the palette only; their classless sheets are not imported, since
   they would style elements outside the `fc-` classes.
 
+Taken on 2026-12-03, adding a chart to the home:
+
+- **Skills radar**: the profile intro shows, beside the owner's name, a radar of the owner's skills: one axis per skill,
+  self-assessed from 1 to 10. It is the one exception to «no images, no
+  illustrations»: a data chart drawn as inline SVG in the prerendered markup, with no script, no animation and the
+  site's tokens (the trace glows with `--fc-glow-trace`). Its scores are content, not a measure: they are not derived
+  from the career entries.
+
 ## Stack and commands
 
 - React 19
@@ -133,7 +141,7 @@ has them, its navigation builder (projects and career, whose listing pages the h
 
 The home is a composition point, not a feature, so the site's entry page does not depend on which feature owns each
 section: `src/app/home/HomePage.tsx` only composes the sections the features export, in order (profile intro, «Qué
-hago»). It owns no content. The profile intro renders the page's only `h1`, the owner's name.
+hago»). It owns no content. The profile intro renders the page's only `h1`, the owner's name, and the skills radar beside it.
 
 A section with no content renders nothing, its routes are not built and its navigation link does not appear: an empty
 feature leaves no trace on the published site.
@@ -172,6 +180,10 @@ Content is typed TypeScript and TSX, never fetched or parsed: there is no Markdo
 - **Facets in «Qué hago»**: each facet's block on the home shows its `intro` (one or two sentences), its `highlights`
   (three or four key points of one sentence each) and its `list`, a titled list of short items whose title fits the
   facet (Tecnologías, Prácticas, Fases, Responsabilidades). `tests/unit/features/profile/facets.spec.ts` pins this shape.
+- **Skills radar**: `ui/content/skills.ts` lists the axes in drawing order (the first at the top, then clockwise), each a
+  `ProfileSkill` with a `label` of at most 13 characters and a whole `score` from 1 to `SKILL_SCORE_MAX` (10). The
+  geometry lives in `domain/policies/skillRadar.ts`, which rounds every coordinate to two decimals so the prerender and
+  the browser print the same markup. `tests/unit/features/profile/skills.spec.ts` pins this shape.
 - **`summary`** is both the text of the entry's card (a project or an experience on its listing page; a facet's page
   lead) and the page's meta description, so it stays within 160
   characters; titles stay short enough that `<title> · Franco Ojeda` fits in 65.
