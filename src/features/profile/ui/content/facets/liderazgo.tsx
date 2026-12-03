@@ -42,15 +42,18 @@ export const LIDERAZGO: ProfileFacetEntry = {
     intro: 'Fui referente técnico en Santander Tecnología, Slingr e IUGO, y Tech Lead en Wepa.',
     list: {
         items: [
-            'Más de 15 entrevistas técnicas',
-            'Participación en cuatro contrataciones',
-            'Equipo de 3 ingenieros backend',
-            'Equipo multidisciplinario de 9 personas',
-            'Célula de plataforma: un senior y un semi senior',
-            'Consejo técnico de la tribu',
-            'RFC de la arquitectura de Cash API'
+            'Entrevistas técnicas',
+            'Onboarding',
+            'Mentoría',
+            'Code review',
+            'Estándares de pull request',
+            'Planificación de despliegues graduales',
+            'Relación con stakeholders',
+            'Estimaciones y demos con el cliente',
+            'Acompañamiento a otros Tech Leads',
+            'Decisiones de arquitectura'
         ],
-        title: 'Hitos'
+        title: 'Responsabilidades'
     },
     slug: 'liderazgo',
     summary:

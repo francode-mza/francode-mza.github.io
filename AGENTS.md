@@ -158,7 +158,7 @@ Content is typed TypeScript and TSX, never fetched or parsed: there is no Markdo
   opens with a lead, `ui/content/projectsLead.ts`, which is also its meta description.
 - **Facets in «Qué hago»**: each facet's block on the home shows its `intro` (one or two sentences), its `highlights`
   (three or four key points of one sentence each) and its `list`, a titled list of short items whose title fits the
-  facet (Tecnologías, Prácticas, Fases, Hitos). `tests/unit/features/profile/facets.spec.ts` pins this shape.
+  facet (Tecnologías, Prácticas, Fases, Responsabilidades). `tests/unit/features/profile/facets.spec.ts` pins this shape.
 - **`summary`** is both the text of the entry's card (a project or an experience on its listing page; a facet's page
   lead) and the page's meta description, so it stays within 160
   characters; titles stay short enough that `<title> · Franco Ojeda` fits in 65.
