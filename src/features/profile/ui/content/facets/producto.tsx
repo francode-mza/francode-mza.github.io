@@ -44,7 +44,16 @@ export const PRODUCTO: ProfileFacetEntry = {
     intro:
         'Varias veces hice el trabajo de producto desde ingeniería, cuando en el equipo no había nadie de producto o no tenía tiempo para eso.',
     list: {
-        items: ['Relevamiento con usuarios y negocio', 'Priorización', 'Roadmap', 'Límites del alcance', 'Validación del valor'],
+        items: [
+            'Discovery',
+            'Priorización',
+            'Límites del alcance',
+            'Roadmap',
+            'Criterios de aceptación',
+            'Prueba de concepto y MVP',
+            'Lanzamiento gradual',
+            'Validación del valor'
+        ],
         title: 'Fases'
     },
     slug: 'producto',
