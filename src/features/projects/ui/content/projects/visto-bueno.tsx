@@ -12,14 +12,17 @@ export const VISTO_BUENO: ProjectEntry = {
             <h2>Producto</h2>
             <ul>
                 <li>
-                    Reorienté la prioridad hacia la preparación del expediente: las conversaciones con inmobiliarias revelaron más valor en
-                    reunir y evaluar documentación que en generar el contrato.
+                    Reorienté la prioridad hacia la preparación del expediente: las conversaciones con inmobiliarias e inquilinos revelaron
+                    más valor en reunir y evaluar documentación que en generar el contrato.
                 </li>
                 <li>
                     Prioricé la carpeta del inquilino con niveles de permisos ante inquietudes sobre privacidad, y orienté la propuesta de
                     valor a conectar inmobiliarias con interesados que ya prepararon su documentación.
                 </li>
-                <li>Contrasté la propuesta con 10 inmobiliarias y agentes inmobiliarios e hice 3 demos guiadas con recepción favorable.</li>
+                <li>
+                    Contrasté la propuesta con 10 inmobiliarias y agentes inmobiliarios y con inquilinos, e hice 3 demos guiadas con
+                    recepción favorable.
+                </li>
                 <li>
                     Definí propuestas de valor, contenidos y llamadas a la acción para las landings de inmobiliarias, propietarios, portales
                     e inquilinos.

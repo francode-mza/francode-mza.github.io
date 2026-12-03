@@ -12,8 +12,8 @@ export const PRODUCTO: ProfileFacetEntry = {
             <ul>
                 <li>
                     En{' '}
-                    <Link to='/proyectos/visto-bueno/'>Visto Bueno</Link>, las conversaciones con inmobiliarias reorientaron el producto
-                    hacia la preparación del expediente.
+                    <Link to='/proyectos/visto-bueno/'>Visto Bueno</Link>, las conversaciones con inmobiliarias e inquilinos reorientaron el
+                    producto hacia la preparación del expediente.
                 </li>
                 <li>
                     En Monchis relevé el proceso de <Link to='/trayectoria/itti-monchis/facturacion-electronica/'>facturación</Link>{' '}
