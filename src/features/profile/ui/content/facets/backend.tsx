@@ -58,7 +58,6 @@ export const BACKEND: ProfileFacetEntry = {
     ),
     highlights: [
         'Diseñé un ledger con event sourcing que separa el hot path del cold path.',
-        'Un microservicio asíncrono bajó del 25 % al 0 % los pagos afectados por timeout.',
         'Extraje responsabilidades de un monolito hacia microservicios en AWS, con despliegues canary.',
         'Sostengo un 90 % de cobertura en los desarrollos nuevos, con pruebas de integración sobre Testcontainers y LocalStack.'
     ],
