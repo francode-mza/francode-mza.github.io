@@ -1,4 +1,4 @@
-import { CareerSummarySection } from '@features/career';
+import { ProfileFacetsSection } from '@features/profile';
 import { ProfileIntroSection } from '@features/profile';
 import { ProjectsSummarySection } from '@features/projects';
 import { ROUTE_METADATA } from '@shared/seo/routeMetadata';
@@ -11,8 +11,8 @@ export function HomePage(): ReactElement {
     return (
         <>
             <ProfileIntroSection />
+            <ProfileFacetsSection />
             <ProjectsSummarySection />
-            <CareerSummarySection />
         </>
     );
 }

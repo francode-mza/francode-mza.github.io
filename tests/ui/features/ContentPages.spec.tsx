@@ -13,7 +13,7 @@ describe('content pages', (): void => {
 
         expect(await screen.findByRole('heading', { level: 1, name: 'Backend' })).toBeInTheDocument();
         expect(screen.getByText('Cuerpo de la faceta backend.')).toBeInTheDocument();
-        expect(screen.getByRole('link', { name: 'Volver al perfil' })).toHaveAttribute('href', '/#perfil');
+        expect(screen.getByRole('link', { name: 'Volver al perfil' })).toHaveAttribute('href', '/#que-hago');
         await waitFor((): void => expect(document.title).toBe('Backend · Franco Ojeda'));
         expect(canonicalHref()).toBe('https://francode-mza.github.io/perfil/backend/');
     });

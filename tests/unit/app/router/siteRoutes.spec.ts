@@ -1,10 +1,9 @@
 import { createSiteRoutes, HOME_ROUTE, indexableMetadata, publishedRoutes } from '@app/router/siteRoutes';
 import { createCareerNavigation, createCareerRoutes } from '@features/career/ui/routes/careerRoutes';
-import { createProfileNavigation } from '@features/profile/ui/routes/profileRoutes';
 import { createProjectsNavigation } from '@features/projects/ui/routes/projectRoutes';
 import type { SiteRoute } from '@shared/routing/siteRoute';
 import { ROUTE_METADATA } from '@shared/seo/routeMetadata';
-import { EXPERIENCES_FIXTURE, FACET, FIXTURE_SITE_ROUTES, PROJECT } from '@tests/fixtures/content';
+import { EXPERIENCES_FIXTURE, FIXTURE_SITE_ROUTES, PROJECT } from '@tests/fixtures/content';
 import { existsSync } from 'node:fs';
 import path from 'node:path';
 import { describe, expect, it } from 'vitest';
@@ -70,10 +69,8 @@ describe('site route helpers', (): void => {
     });
 
     it('links each section from the navigation only once it has content', (): void => {
-        expect(createProfileNavigation([])).toEqual([]);
         expect(createProjectsNavigation([])).toEqual([]);
         expect(createCareerNavigation([])).toEqual([]);
-        expect(createProfileNavigation([FACET])).toEqual([{ label: 'Perfil', to: '/#perfil' }]);
         expect(createProjectsNavigation([PROJECT])).toEqual([{ label: 'Proyectos', to: '/#proyectos' }]);
         expect(createCareerNavigation(EXPERIENCES_FIXTURE)).toEqual([{ label: 'Trayectoria', to: '/trayectoria/' }]);
     });
