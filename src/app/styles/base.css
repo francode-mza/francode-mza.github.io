@@ -99,6 +99,12 @@ a:hover {
     font-size: clamp(2rem, 5vw, 3rem);
     font-weight: 700;
     line-height: 1.1;
+    text-shadow: var(--fc-glow-soft);
+}
+
+.fc-title::before {
+    color: var(--fc-color-accent);
+    content: '> ' / '';
 }
 
 .fc-page-heading {
@@ -154,4 +160,10 @@ a:hover {
     font-family: var(--fc-font-display);
     font-size: clamp(1.75rem, 4vw, 2.25rem);
     font-weight: 700;
+    text-shadow: var(--fc-glow-soft);
+}
+
+.fc-heading::before {
+    color: var(--fc-color-accent);
+    content: '> ' / '';
 }

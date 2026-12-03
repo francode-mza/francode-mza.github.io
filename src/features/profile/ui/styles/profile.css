@@ -8,11 +8,18 @@
     font-weight: 700;
     line-height: 1.05;
     letter-spacing: -0.02em;
+    text-shadow: var(--fc-glow-strong);
+}
+
+.fc-profile__name::before {
+    color: var(--fc-color-accent);
+    content: '> ' / '';
 }
 
 .fc-profile__headline {
     margin-block: 16px 12px;
     color: var(--fc-color-accent);
+    text-shadow: var(--fc-glow-soft);
     font-size: clamp(1.25rem, 3vw, 1.625rem);
     font-weight: 600;
 }
@@ -47,6 +54,7 @@
     font-family: var(--fc-font-display);
     font-size: clamp(1.5rem, 3vw, 2rem);
     line-height: 1.2;
+    text-shadow: var(--fc-glow-soft);
 }
 
 .fc-facets__link {

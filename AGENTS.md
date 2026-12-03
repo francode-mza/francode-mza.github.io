@@ -49,9 +49,20 @@ Taken on 2026-12-03, closing the «content before brand» stage once the content
 
 - **Simplified visual stage**: the site copies the structure of the reference and how it distributes the information:
   the home holds only the presentation and «Qué hago» (the profile facets), and projects and career are pages of their
-  own, linked from the header. The tokens in `src/app/theme/tokens.css` are the dark theme. There are no images, no
-  illustrations, no animations, no icons and no web fonts (the system font stacks), and no mobile menu while the
+  own, linked from the header. The tokens in `src/app/theme/tokens.css` are the site's only theme. There are no images,
+  no illustrations, no animations, no icons and no web fonts (the system font stacks), and no mobile menu while the
   navigation fits on one line.
+
+Taken on 2026-12-03, replacing the masterPortfolio look while keeping its structure:
+
+- **Matrix aesthetic**: green phosphor on black, like a terminal. Every text uses the system monospace stack
+  (`--fc-font-mono`), corners are square (every radius token is `0`), titles carry a green glow (`--fc-glow-strong`,
+  `--fc-glow-soft`) and the `h1` and section and page titles open with a decorative `>` prompt, written as
+  `content: '> ' / ''` so screen readers skip it. Body text is a pale green (`--fc-color-ink`) and saturated green
+  (`--fc-color-accent`) is reserved for accents, keeping every text pair at a contrast of at least 4.5:1. There is no
+  digital rain or any other motion: the «no animations» rule above still holds. Terminal CSS frameworks (termcss,
+  hacker.css, The Monospace Web) were references for the palette only; their classless sheets are not imported, since
+  they would style elements outside the `fc-` classes.
 
 ## Stack and commands
 

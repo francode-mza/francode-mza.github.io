@@ -1,18 +1,21 @@
 :root {
     color-scheme: dark;
 
-    --fc-color-canvas: #0f141a;
-    --fc-color-surface: #161d26;
-    --fc-color-surface-raised: #1d2632;
-    --fc-color-ink: #e7ebf0;
-    --fc-color-ink-muted: #a4afbd;
-    --fc-color-border: #2a3543;
-    --fc-color-accent: #6cb4ee;
-    --fc-color-accent-strong: #a3d2f7;
-    --fc-color-on-accent: #0b1520;
+    --fc-color-canvas: #050805;
+    --fc-color-surface: #0b120c;
+    --fc-color-surface-raised: #112016;
+    --fc-color-ink: #c8f7d2;
+    --fc-color-ink-muted: #6fbf85;
+    --fc-color-border: #1f3a26;
+    --fc-color-accent: #00ff41;
+    --fc-color-accent-strong: #7dffa0;
+    --fc-color-on-accent: #031006;
 
-    --fc-font-body: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-    --fc-font-display: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    --fc-glow-strong: 0 0 18px rgb(0 255 65 / 0.45);
+    --fc-glow-soft: 0 0 10px rgb(0 255 65 / 0.3);
+
+    --fc-font-body: ui-monospace, 'SFMono-Regular', Consolas, monospace;
+    --fc-font-display: ui-monospace, 'SFMono-Regular', Consolas, monospace;
     --fc-font-mono: ui-monospace, 'SFMono-Regular', Consolas, monospace;
 
     --fc-shell-max: 1120px;
@@ -20,8 +23,8 @@
     --fc-section-block: clamp(56px, 7vw, 100px);
     --fc-header-height: 72px;
 
-    --fc-radius-control: 8px;
-    --fc-radius-card: 12px;
-    --fc-radius-focus: 4px;
-    --fc-radius-round: 999px;
+    --fc-radius-control: 0;
+    --fc-radius-card: 0;
+    --fc-radius-focus: 0;
+    --fc-radius-round: 0;
 }
