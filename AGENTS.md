@@ -179,6 +179,23 @@ injects inline scripts and styles, keeps working). Everything is `'self'`, with 
 script, no `style` attribute in prerendered markup, no third-party origin. `frame-ancestors` cannot be set from a meta
 tag, so the site cannot forbid being framed. Loosening the policy is an explicit decision. Assets referenced from prerendered markup that need a stable URL live in `public/`.
 
+## Continuous integration and deploy
+
+- `.github/workflows/verify.yml` is the one verification, reusable (`workflow_call`): `bun install --frozen-lockfile`,
+  `format`, `lint`, `build` and `test:coverage`, the same gate as local. Bun's version comes from `packageManager` in
+  `package.json`; change it there, never in a workflow.
+- `.github/workflows/pull-request.yml` runs the verification on every pull request.
+- `.github/workflows/main.yml` runs on every push to `main` and on demand (`workflow_dispatch`): the verification, then
+  the `deploy` job, which builds again and publishes `dist/` with the official Pages actions (`configure-pages`,
+  `upload-pages-artifact`, `deploy-pages`). Only that job holds `pages: write` and `id-token: write`; the `pages`
+  concurrency group never cancels a deployment in progress.
+- Pages publishes the artifact as it is, without Jekyll, so there is no `.nojekyll`. The repository's Pages source must
+  be **GitHub Actions** (Settings → Pages), a setting of the repository, not of the code.
+- `.github/dependabot.yml` updates `bun` and `github-actions` weekly, grouping minor and patch updates into one pull
+  request; TypeScript majors are ignored until adopted on purpose. A Dependabot pull request passes the same
+  verification and is merged like any other change.
+- A change to a workflow is validated by its first run on GitHub: report it as unverified until then.
+
 ## UI and CSS
 
 - Class names are prefixed `fc-` and follow BEM: `fc-block`, `fc-block__element`, `fc-block--modifier`. One class
@@ -281,6 +298,6 @@ Update in the same change when applicable:
 | Stack, commands, ports or environment variables          | `README.md` and this file                        |
 | Architecture, boundaries, feature layout or routing rule | This file and the enforcement configs            |
 | A decision of the «Decisions» section                    | That section, with the date                      |
-| Gates, scripts or tooling                                | `README.md`, this file and the executable config |
+| Gates, scripts, tooling or workflows                     | `README.md`, this file and the executable config |
 
 Keep `CLAUDE.md` exactly equal to `@AGENTS.md`. Do not record ephemeral status ("tests OK") in documentation.

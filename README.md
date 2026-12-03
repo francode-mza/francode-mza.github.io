@@ -2,6 +2,7 @@
 
 **Perfil, proyectos y trayectoria.** Publicado en <https://francode-mza.github.io>.
 
+[![Main](https://github.com/francode-mza/francode-mza.github.io/actions/workflows/main.yml/badge.svg)](https://github.com/francode-mza/francode-mza.github.io/actions/workflows/main.yml)
 ![React](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=black)
 ![TypeScript](https://img.shields.io/badge/TypeScript-6-3178C6?logo=typescript&logoColor=white)
 ![Vite](https://img.shields.io/badge/Vite-8-646CFF?logo=vite&logoColor=white)
@@ -29,6 +30,11 @@ bun run dev     # http://localhost:5173
 | `bun run test`          | Tests                                                  |
 | `bun run test:coverage` | Tests con umbral de cobertura al 100%                  |
 | `bun run format:write`  | Formatea todo con dprint                               |
+
+## 🚢 Publicación
+
+Cada push a `main` corre la verificación (formato, lint, build y tests) y, si pasa, publica el sitio en GitHub Pages.
+Los pull requests corren la misma verificación.
 
 ## 📚 Más información
 
