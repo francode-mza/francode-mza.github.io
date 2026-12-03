@@ -181,6 +181,13 @@ Content is typed TypeScript and TSX, never fetched or parsed: there is no Markdo
 - **Dates** are `YearMonth` strings (`'2023-03'`), formatted by `features/career/domain/policies/formatPeriod.ts` with
   its own month names, never with `Date` or `Intl`, so the prerender and the browser print the same text. Experiences
   are listed newest first; `end: null` means ongoing.
+- **Experience groups**: the career list (`experiences.ts`, typed `CareerEntry`) also takes an `ExperienceGroup`: minor
+  positions gathered under one entry with a `title`, whole-year `start` and `end` (`'2014'`), a `summary` for the
+  timeline and its `positions` (`role`, `organization`), shown without descriptions. A group has no pages.
+- **Career page**: two sub-sections. «Resumen» is a tree with one branch per entry (start year, then organization and
+  role, or the group's title and summary) linking the entry by anchor (`#<slug>`). «Detalle», after a divider, hangs
+  each entry from a vertical line headed by its start year, with its contributions or positions drawn as the same
+  tree.
 - **Images** live in `public/images/<feature>/` (stable URLs for the prerender), as WebP with explicit `width` and
   `height`. None exist yet.
 - Keep the copy in Spanish (Argentina).

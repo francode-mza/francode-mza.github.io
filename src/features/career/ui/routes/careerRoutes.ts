@@ -1,3 +1,5 @@
+import type { CareerEntry } from '@features/career/ui/content/CareerEntry';
+import { isExperienceGroup } from '@features/career/ui/content/CareerEntry';
 import type { ContributionEntry, ExperienceEntry } from '@features/career/ui/content/ExperienceEntry';
 import { EXPERIENCES } from '@features/career/ui/content/experiences';
 import type { SiteNavigationLink, SiteRoute } from '@shared/routing/siteRoute';
@@ -18,13 +20,13 @@ export function contributionPath(experience: ExperienceEntry, contribution: Cont
     return `${CAREER_PATH}${experience.slug}/${contribution.slug}/`;
 }
 
-function createCareerRoute(experiences: readonly ExperienceEntry[]): SiteRoute {
+function createCareerRoute(entries: readonly CareerEntry[]): SiteRoute {
     const metadata: RouteMetadata = publishedPageMetadata(CAREER_PATH, 'Trayectoria', CAREER_DESCRIPTION);
 
     return {
         loadPage: async (): Promise<ReactElement> => {
             const pageModule = await import('@features/career/ui/pages/CareerPage');
-            return createElement(pageModule.CareerPage, { experiences, metadata });
+            return createElement(pageModule.CareerPage, { entries, metadata });
         },
         metadata,
         pageModule: CAREER_PAGE_MODULE
@@ -48,20 +50,22 @@ function createContributionRoute(experience: ExperienceEntry, contribution: Cont
     };
 }
 
-export function createCareerRoutes(experiences: readonly ExperienceEntry[] = EXPERIENCES): readonly SiteRoute[] {
-    if (experiences.length === 0) {
+export function createCareerRoutes(entries: readonly CareerEntry[] = EXPERIENCES): readonly SiteRoute[] {
+    if (entries.length === 0) {
         return [];
     }
 
-    const contributionRoutes: readonly SiteRoute[] = experiences.flatMap((experience: ExperienceEntry): SiteRoute[] =>
-        experience.contributions.flatMap((contribution: ContributionEntry): SiteRoute[] =>
-            contribution.Body === undefined ? [] : [createContributionRoute(experience, contribution, contribution.Body)]
-        )
+    const contributionRoutes: readonly SiteRoute[] = entries.flatMap((entry: CareerEntry): SiteRoute[] =>
+        isExperienceGroup(entry)
+            ? []
+            : entry.contributions.flatMap((contribution: ContributionEntry): SiteRoute[] =>
+                contribution.Body === undefined ? [] : [createContributionRoute(entry, contribution, contribution.Body)]
+            )
     );
 
-    return [createCareerRoute(experiences), ...contributionRoutes];
+    return [createCareerRoute(entries), ...contributionRoutes];
 }
 
-export function createCareerNavigation(experiences: readonly ExperienceEntry[] = EXPERIENCES): readonly SiteNavigationLink[] {
-    return experiences.length === 0 ? [] : [{ label: 'Trayectoria', to: CAREER_PATH }];
+export function createCareerNavigation(entries: readonly CareerEntry[] = EXPERIENCES): readonly SiteNavigationLink[] {
+    return entries.length === 0 ? [] : [{ label: 'Trayectoria', to: CAREER_PATH }];
 }

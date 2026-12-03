@@ -46,19 +46,56 @@ describe('content pages', (): void => {
         renderRoute('/trayectoria/', FIXTURE_SITE_ROUTES);
 
         expect(await screen.findByRole('heading', { level: 1, name: 'Trayectoria' })).toBeInTheDocument();
+        expect(screen.getAllByRole('heading', { level: 2 }).map((heading: HTMLElement): string => heading.textContent)).toEqual([
+            'Resumen',
+            'Detalle'
+        ]);
 
-        const roles: string[] = screen.getAllByRole('heading', { level: 2 }).map((heading: HTMLElement): string => heading.textContent);
+        const roles: string[] = screen.getAllByRole('heading', { level: 3 }).map((heading: HTMLElement): string => heading.textContent);
 
-        expect(roles).toEqual(['Líder técnico · Empresa Actual', 'Desarrollador backend · Empresa Anterior']);
+        expect(roles).toEqual(['Líder técnico · Empresa Actual', 'Desarrollador backend · Empresa Anterior', 'Primeros trabajos']);
         expect(screen.getByText('mar 2023 – actualidad')).toBeInTheDocument();
         expect(screen.getByText('ago 2019 – feb 2023')).toBeInTheDocument();
         expect(screen.getByRole('link', { name: 'Motor de contratos' })).toHaveAttribute(
             'href',
             '/trayectoria/empresa-actual/motor-de-contratos/'
         );
-        expect(screen.getByRole('heading', { level: 3, name: 'Onboarding' })).toBeInTheDocument();
+        expect(screen.getByRole('heading', { level: 4, name: 'Onboarding' })).toBeInTheDocument();
         expect(screen.queryByRole('link', { name: 'Onboarding' })).not.toBeInTheDocument();
         await waitFor((): void => expect(document.title).toBe('Trayectoria · Franco Ojeda'));
+    });
+
+    it('opens the career with a summary timeline linking each experience', async (): Promise<void> => {
+        renderRoute('/trayectoria/', FIXTURE_SITE_ROUTES);
+
+        const summary: HTMLElement = await screen.findByRole('navigation', { name: 'Resumen' });
+        const items: string[] = within(summary).getAllByRole('listitem').map((item: HTMLElement): string => item.textContent);
+
+        expect(items).toEqual([
+            '2023Empresa Actual · Líder técnico',
+            '2019Empresa Anterior · Desarrollador backend',
+            '2016Primeros trabajos · Estudio Contable, Agencia Web'
+        ]);
+        expect(within(summary).getByRole('link', { name: 'Empresa Actual · Líder técnico' })).toHaveAttribute(
+            'href',
+            '/trayectoria/#empresa-actual'
+        );
+        expect(document.getElementById('empresa-actual')).toHaveTextContent('Líder técnico · Empresa Actual');
+        await waitFor((): void => expect(document.title).toBe('Trayectoria · Franco Ojeda'));
+    });
+
+    it('groups the early positions under one entry with its years', async (): Promise<void> => {
+        renderRoute('/trayectoria/', FIXTURE_SITE_ROUTES);
+
+        const group: HTMLElement = (await screen.findByRole('heading', { level: 3, name: 'Primeros trabajos' })).closest(
+            'li'
+        ) as HTMLElement;
+        const positions: string[] = within(group).getAllByRole('listitem').map((item: HTMLElement): string => item.textContent);
+
+        expect(group).toHaveAttribute('id', 'primeros-trabajos');
+        expect(within(group).getByText('2016 – 2018')).toBeInTheDocument();
+        expect(positions).toEqual(['Pasante · Estudio Contable', 'Desarrollador · Agencia Web']);
+        expect(within(group).queryByRole('link')).not.toBeInTheDocument();
     });
 
     it('renders a contribution with its experience as context', async (): Promise<void> => {

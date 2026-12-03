@@ -1,4 +1,6 @@
 import { HOME_ROUTE } from '@app/router/siteRoutes';
+import type { ExperienceGroup } from '@features/career/domain/entities/ExperienceGroup';
+import type { CareerEntry } from '@features/career/ui/content/CareerEntry';
 import type { ExperienceEntry } from '@features/career/ui/content/ExperienceEntry';
 import { createCareerRoutes } from '@features/career/ui/routes/careerRoutes';
 import type { ProfileFacetEntry } from '@features/profile/ui/content/ProfileFacetEntry';
@@ -51,7 +53,16 @@ export const PAST_EXPERIENCE: ExperienceEntry = {
     summary: 'Servicios de pagos.'
 };
 
-export const EXPERIENCES_FIXTURE: readonly ExperienceEntry[] = [CURRENT_EXPERIENCE, PAST_EXPERIENCE];
+export const EARLY_GROUP: ExperienceGroup = {
+    end: '2018',
+    positions: [{ organization: 'Estudio Contable', role: 'Pasante' }, { organization: 'Agencia Web', role: 'Desarrollador' }],
+    slug: 'primeros-trabajos',
+    start: '2016',
+    summary: 'Estudio Contable, Agencia Web',
+    title: 'Primeros trabajos'
+};
+
+export const EXPERIENCES_FIXTURE: readonly CareerEntry[] = [CURRENT_EXPERIENCE, PAST_EXPERIENCE, EARLY_GROUP];
 
 export const FIXTURE_SITE_ROUTES: readonly SiteRoute[] = [
     HOME_ROUTE,
