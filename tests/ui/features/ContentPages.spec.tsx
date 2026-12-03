@@ -1,5 +1,6 @@
+import { PROJECTS_LEAD } from '@features/projects/ui/content/projectsLead';
 import { screen, waitFor, within } from '@testing-library/react';
-import { FIXTURE_SITE_ROUTES } from '@tests/fixtures/content';
+import { FIXTURE_SITE_ROUTES, PROJECT } from '@tests/fixtures/content';
 import { renderRoute } from '@tests/helpers/renderRoute';
 import { describe, expect, it } from 'vitest';
 
@@ -24,8 +25,20 @@ describe('content pages', (): void => {
         expect(await screen.findByRole('heading', { level: 1, name: 'Visto Bueno' })).toBeInTheDocument();
         expect(screen.getByText('Cuerpo del proyecto.')).toBeInTheDocument();
         expect(screen.getByText('Proyecto · I+D')).toBeInTheDocument();
-        expect(screen.getByRole('link', { name: 'Volver a los proyectos' })).toHaveAttribute('href', '/#proyectos');
+        expect(screen.getByRole('link', { name: 'Volver a los proyectos' })).toHaveAttribute('href', '/proyectos/');
         await waitFor((): void => expect(document.title).toBe('Visto Bueno · Franco Ojeda'));
+    });
+
+    it('lists the projects, each card linked to its page', async (): Promise<void> => {
+        renderRoute('/proyectos/', FIXTURE_SITE_ROUTES);
+
+        expect(await screen.findByRole('heading', { level: 1, name: 'Proyectos' })).toBeInTheDocument();
+        expect(screen.getByText(PROJECTS_LEAD)).toBeInTheDocument();
+        expect(screen.getByText('I+D')).toBeInTheDocument();
+        expect(screen.getByRole('heading', { level: 2, name: 'Visto Bueno' })).toBeInTheDocument();
+        expect(screen.getByRole('link', { name: 'Visto Bueno' })).toHaveAttribute('href', '/proyectos/visto-bueno/');
+        expect(screen.getByText(PROJECT.summary)).toBeInTheDocument();
+        await waitFor((): void => expect(document.title).toBe('Proyectos · Franco Ojeda'));
     });
 
     it('lists the experiences, newest first, linking only the contributions with a page', async (): Promise<void> => {

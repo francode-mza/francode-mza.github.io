@@ -101,6 +101,18 @@ a:hover {
     line-height: 1.1;
 }
 
+.fc-page-heading {
+    display: grid;
+    gap: 12px;
+    max-width: 760px;
+    margin-bottom: clamp(40px, 6vw, 64px);
+}
+
+.fc-lead {
+    color: var(--fc-color-ink-muted);
+    font-size: 1.25rem;
+}
+
 .fc-body {
     max-width: 62ch;
     color: var(--fc-color-ink-muted);

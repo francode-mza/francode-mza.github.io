@@ -1,36 +1,42 @@
 .fc-projects {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-    gap: 20px;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
+    gap: 24px;
     margin: 0;
     padding: 0;
     list-style: none;
 }
 
 .fc-projects__item {
-    padding: 24px;
+    display: grid;
+    align-content: start;
+    gap: 10px;
+    padding: 28px;
     border: 1px solid var(--fc-color-border);
-    border-radius: var(--fc-radius-control);
+    border-radius: var(--fc-radius-card);
     background: var(--fc-color-surface);
 }
 
-.fc-projects__lead {
-    max-width: 640px;
-    margin: 0 0 32px;
-    color: var(--fc-color-ink-muted);
-    font-size: 1.125rem;
+.fc-projects__item:hover {
+    border-color: var(--fc-color-accent);
 }
 
 .fc-projects__name {
-    margin-top: 8px;
-    font-size: 1.25rem;
+    font-family: var(--fc-font-display);
+    font-size: 1.375rem;
+    line-height: 1.25;
 }
 
 .fc-projects__link {
+    color: var(--fc-color-ink);
     text-decoration: none;
 }
 
+.fc-projects__link:hover {
+    color: var(--fc-color-accent);
+    text-decoration: underline;
+}
+
 .fc-projects__summary {
-    margin-top: 8px;
     color: var(--fc-color-ink-muted);
 }

@@ -1,6 +1,6 @@
 import { createSiteRoutes, HOME_ROUTE, indexableMetadata, publishedRoutes } from '@app/router/siteRoutes';
 import { createCareerNavigation, createCareerRoutes } from '@features/career/ui/routes/careerRoutes';
-import { createProjectsNavigation } from '@features/projects/ui/routes/projectRoutes';
+import { createProjectRoutes, createProjectsNavigation } from '@features/projects/ui/routes/projectRoutes';
 import type { SiteRoute } from '@shared/routing/siteRoute';
 import { ROUTE_METADATA } from '@shared/seo/routeMetadata';
 import { EXPERIENCES_FIXTURE, FIXTURE_SITE_ROUTES, PROJECT } from '@tests/fixtures/content';
@@ -68,10 +68,18 @@ describe('site route helpers', (): void => {
         expect(createCareerRoutes([])).toEqual([]);
     });
 
+    it('builds the projects page and one page per project', (): void => {
+        expect(createProjectRoutes([PROJECT]).map((route: SiteRoute): string => route.metadata.path)).toEqual([
+            '/proyectos/',
+            '/proyectos/visto-bueno/'
+        ]);
+        expect(createProjectRoutes([])).toEqual([]);
+    });
+
     it('links each section from the navigation only once it has content', (): void => {
         expect(createProjectsNavigation([])).toEqual([]);
         expect(createCareerNavigation([])).toEqual([]);
-        expect(createProjectsNavigation([PROJECT])).toEqual([{ label: 'Proyectos', to: '/#proyectos' }]);
+        expect(createProjectsNavigation([PROJECT])).toEqual([{ label: 'Proyectos', to: '/proyectos/' }]);
         expect(createCareerNavigation(EXPERIENCES_FIXTURE)).toEqual([{ label: 'Trayectoria', to: '/trayectoria/' }]);
     });
 });

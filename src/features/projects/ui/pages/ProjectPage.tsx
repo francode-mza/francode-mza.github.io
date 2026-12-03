@@ -1,6 +1,6 @@
 import type { ProjectEntry } from '@features/projects/ui/content/ProjectEntry';
 import { PROJECT_KIND_LABELS } from '@features/projects/ui/content/projectKindLabels';
-import { PROJECTS_ANCHOR } from '@features/projects/ui/routes/projectRoutes';
+import { PROJECTS_PATH } from '@features/projects/ui/routes/projectRoutes';
 import type { RouteMetadata } from '@shared/seo/routeMetadata';
 import { useDocumentMetadata } from '@shared/seo/useDocumentMetadata';
 import { ContentArticle } from '@shared/ui/ContentArticle';
@@ -16,7 +16,7 @@ export function ProjectPage({ metadata, project }: ProjectPageProps): ReactEleme
 
     return (
         <ContentArticle
-            back={{ label: 'Volver a los proyectos', to: PROJECTS_ANCHOR }}
+            back={{ label: 'Volver a los proyectos', to: PROJECTS_PATH }}
             eyebrow={`Proyecto · ${PROJECT_KIND_LABELS[project.kind]}`}
             lead={project.summary}
             title={project.title}

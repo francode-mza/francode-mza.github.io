@@ -1,8 +1,7 @@
 import { ProfileFacetsSection } from '@features/profile/ui/sections/ProfileFacetsSection';
 import { ProfileIntroSection } from '@features/profile/ui/sections/ProfileIntroSection';
-import { ProjectsSummarySection } from '@features/projects/ui/sections/ProjectsSummarySection';
 import { render, screen } from '@testing-library/react';
-import { FACET, PROJECT } from '@tests/fixtures/content';
+import { FACET } from '@tests/fixtures/content';
 import type { ReactElement } from 'react';
 import { MemoryRouter } from 'react-router-dom';
 import { describe, expect, it } from 'vitest';
@@ -30,23 +29,8 @@ describe('home sections', (): void => {
         expect(screen.getByText(FACET.summary)).toBeInTheDocument();
     });
 
-    it('summarizes each project with a link to its page', (): void => {
-        renderInRouter(<ProjectsSummarySection lead='Producto e I+D.' projects={[PROJECT]} />);
-
-        expect(screen.getByRole('heading', { level: 2, name: 'Proyectos' })).toBeInTheDocument();
-        expect(screen.getByText('Producto e I+D.')).toBeInTheDocument();
-        expect(screen.getByText('I+D')).toBeInTheDocument();
-        expect(screen.getByRole('link', { name: 'Visto Bueno' })).toHaveAttribute('href', '/proyectos/visto-bueno/');
-        expect(screen.getByText(PROJECT.summary)).toBeInTheDocument();
-    });
-
-    it('renders no empty section while a feature has no content', (): void => {
-        const { container } = renderInRouter(
-            <>
-                <ProfileFacetsSection facets={[]} />
-                <ProjectsSummarySection projects={[]} />
-            </>
-        );
+    it('renders no «Qué hago» section while there are no facets', (): void => {
+        const { container } = renderInRouter(<ProfileFacetsSection facets={[]} />);
 
         expect(container).toBeEmptyDOMElement();
     });

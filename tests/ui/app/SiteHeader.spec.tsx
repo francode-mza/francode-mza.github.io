@@ -17,13 +17,13 @@ describe('SiteHeader', (): void => {
     it('links each section that has content', (): void => {
         render(
             <MemoryRouter>
-                <SiteHeader navigation={[{ label: 'Proyectos', to: '/#proyectos' }, { label: 'Trayectoria', to: '/trayectoria/' }]} />
+                <SiteHeader navigation={[{ label: 'Proyectos', to: '/proyectos/' }, { label: 'Trayectoria', to: '/trayectoria/' }]} />
             </MemoryRouter>
         );
 
         const navigation: HTMLElement = screen.getByRole('navigation', { name: 'Principal' });
 
-        expect(within(navigation).getByRole('link', { name: 'Proyectos' })).toHaveAttribute('href', '/#proyectos');
+        expect(within(navigation).getByRole('link', { name: 'Proyectos' })).toHaveAttribute('href', '/proyectos/');
         expect(within(navigation).getByRole('link', { name: 'Trayectoria' })).toHaveAttribute('href', '/trayectoria/');
     });
 
