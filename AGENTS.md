@@ -41,11 +41,17 @@ Taken by the owner on 2026-12-02; changing any of them is a new decision, not an
 
 Taken on 2026-12-03:
 
-- **Content before brand**: the content (profile, projects, career) is written before the visual identity. Until then
-  the tokens in `src/app/theme/tokens.css` are a neutral placeholder; do not invest in visual polish.
 - **Visual direction**: the reference is [ashutosh1919/masterPortfolio](https://github.com/ashutosh1919/masterPortfolio),
   in a **dark** theme. It is a reference for tone and layout, not a template to copy: its code, assets and look are not
   reused.
+
+Taken on 2026-12-03, closing the «content before brand» stage once the content was written:
+
+- **Simplified visual stage**: the site copies the structure of the reference and how it distributes the information:
+  the home holds only the presentation and «Qué hago» (the profile facets), and projects and career are pages of their
+  own, linked from the header. The tokens in `src/app/theme/tokens.css` are the dark theme. There are no images, no
+  illustrations, no animations, no icons and no web fonts (the system font stacks), and no mobile menu while the
+  navigation fits on one line.
 
 ## Stack and commands
 
@@ -104,18 +110,19 @@ ownership and local cohesion. Not every feature needs every layer: a feature who
 
 There are three features, each a slice of the site:
 
-| Feature    | Section     | Routes                                                                                   |
-| ---------- | ----------- | ---------------------------------------------------------------------------------------- |
-| `profile`  | Perfil      | `/perfil/<faceta>/` per facet; the intro lives on the home (`#perfil`)                   |
-| `projects` | Proyectos   | `/proyectos/<proyecto>/` per project; the summaries live on the home                     |
-| `career`   | Trayectoria | `/trayectoria/`, and `/trayectoria/<experiencia>/<aporte>/` per contribution with a body |
+| Feature    | Section     | Routes                                                                                             |
+| ---------- | ----------- | -------------------------------------------------------------------------------------------------- |
+| `profile`  | Perfil      | `/perfil/<faceta>/` per facet; the intro (`#perfil`) and «Qué hago» (`#que-hago`) live on the home |
+| `projects` | Proyectos   | `/proyectos/`, and `/proyectos/<proyecto>/` per project                                            |
+| `career`   | Trayectoria | `/trayectoria/`, and `/trayectoria/<experiencia>/<aporte>/` per contribution with a body           |
 
-Each feature exposes, from its `index.ts` (re-exports only), its route builder (`create<Feature>Routes`), its
-navigation builder and its home section. Nothing else of a feature is imported from outside it.
+Each feature exposes, from its `index.ts` (re-exports only), its route builder (`create<Feature>Routes`) and, when it
+has them, its navigation builder (projects and career, whose listing pages the header links) and its home sections
+(profile). Nothing else of a feature is imported from outside it.
 
-The home page shows pieces of several features, and features cannot import each other, so the home is **not** a
-feature: `src/app/home/HomePage.tsx` only composes the sections the features export, in order (profile intro, project
-summaries, career summary). It owns no content. The profile intro renders the page's only `h1`, the owner's name.
+The home is a composition point, not a feature, so the site's entry page does not depend on which feature owns each
+section: `src/app/home/HomePage.tsx` only composes the sections the features export, in order (profile intro, «Qué
+hago»). It owns no content. The profile intro renders the page's only `h1`, the owner's name.
 
 A section with no content renders nothing, its routes are not built and its navigation link does not appear: an empty
 feature leaves no trace on the published site.
@@ -147,9 +154,10 @@ Content is typed TypeScript and TSX, never fetched or parsed: there is no Markdo
   (`ui/content/projects/<slug>.tsx`) and be imported into the list. The profile intro is `ui/content/intro.ts`.
 - **Shape**: the domain entity holds the data (`slug`, `title`, `summary`…; for experiences `organization`, `role`,
   `start`, `end`; for projects `kind`, `product`, `research` or `method`, shown as «Producto», «I+D» or «Método»); the content entry adds
-  `Body`, a component with the long text. A contribution without `Body` is listed but has no page. The projects
-  section opens with a lead, `ui/content/projectsLead.ts`.
-- **`summary`** is both the text of the card on the home and the page's meta description, so it stays within 160
+  `Body`, a component with the long text. A contribution without `Body` is listed but has no page. The projects page
+  opens with a lead, `ui/content/projectsLead.ts`, which is also its meta description.
+- **`summary`** is both the text of the entry's card (a facet on the home, a project or an experience on its listing
+  page) and the page's meta description, so it stays within 160
   characters; titles stay short enough that `<title> · Franco Ojeda` fits in 65.
 - **`Body`** is plain semantic JSX: `<p>`, `<h2>`, `<ul>`, `<ol>`, `<a>`, `<strong>`, `<em>`, `<code>`. No classes and
   no inline styles: `.fc-article__body` styles its children. Internal links use React Router's `Link`.
@@ -177,8 +185,9 @@ slash, valid slugs, title and description lengths, and page modules that exist. 
 - Pages are lazy route modules; `main.tsx` resolves the lazy routes of the current location before rendering, so a
   prerendered page hydrates without a loading flash.
 - A base `*` route renders `NotFoundPage`, and `RouteErrorBoundary` handles route errors. Both are non-indexable.
-- The header navigation (`SITE_NAVIGATION`) is the concatenation of each feature's navigation builder; home sections
-  are linked by anchor (`/#proyectos`), pages by path.
+- The header navigation (`SITE_NAVIGATION`) is the concatenation of each feature's navigation builder, which links its
+  listing page by path (`/proyectos/`); the owner's name in the header links the home. A page that returns to a home
+  section links it by anchor (`/#que-hago`).
 
 ## SEO and prerendering
 
