@@ -16,7 +16,7 @@ export function ProfileIntroSection({ intro = PROFILE_INTRO, skills = PROFILE_SK
     return (
         <section aria-labelledby='perfil-title' className='fc-section fc-profile' id='perfil'>
             <div className='fc-shell fc-profile__inner'>
-                <div>
+                <div className='fc-profile__text'>
                     <h1 className='fc-profile__name' id='perfil-title'>{SITE_OWNER.name}</h1>
                     <p className='fc-profile__headline'>{intro.headline}</p>
                     <p className='fc-body'>{intro.summary}</p>

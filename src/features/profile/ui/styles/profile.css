@@ -4,11 +4,12 @@
 
 .fc-profile__name {
     font-family: var(--fc-font-display);
-    font-size: clamp(2.75rem, 8vw, 5rem);
+    font-size: min(5rem, 11cqi);
     font-weight: 700;
     line-height: 1.05;
     letter-spacing: -0.02em;
     text-shadow: var(--fc-glow-strong);
+    white-space: nowrap;
 }
 
 .fc-profile__name::before {
@@ -35,6 +36,10 @@
     display: grid;
     align-items: center;
     gap: 48px;
+}
+
+.fc-profile__text {
+    container-type: inline-size;
 }
 
 .fc-radar {
