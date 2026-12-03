@@ -1,0 +1,12 @@
+.fc-hero {
+    padding-block: clamp(72px, 12vw, 160px);
+}
+
+.fc-hero__title {
+    margin-block: 12px 20px;
+    font-family: var(--fc-font-display);
+    font-size: clamp(2.5rem, 7vw, 4.5rem);
+    font-weight: 700;
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+}

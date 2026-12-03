@@ -1,0 +1,15 @@
+node_modules/
+dist/
+coverage/
+*.tsbuildinfo
+*.log
+.eslintcache
+.env
+.env.*
+!.env.example
+vite.config.ts.timestamp-*
+vitest.config.ts.timestamp-*
+package-lock.json
+.DS_Store
+.idea/
+.vscode/
