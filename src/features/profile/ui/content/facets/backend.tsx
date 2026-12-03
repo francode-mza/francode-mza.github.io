@@ -58,6 +58,7 @@ export const BACKEND: ProfileFacetEntry = {
     ),
     highlights: [
         'Diseñé un ledger con event sourcing que separa el hot path del cold path.',
+        'Diseñé una API con patrón outbox para el tráfico de la flota que redujo un 80 % las tramas perdidas en caídas masivas.',
         'Extraje responsabilidades de un monolito hacia microservicios en AWS, con despliegues canary.',
         'Sostengo un 90 % de cobertura en los desarrollos nuevos, con pruebas de integración sobre Testcontainers y LocalStack.'
     ],

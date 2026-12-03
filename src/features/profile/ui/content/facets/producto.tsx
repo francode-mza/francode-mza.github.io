@@ -38,7 +38,8 @@ export const PRODUCTO: ProfileFacetEntry = {
     highlights: [
         'En Visto Bueno, las conversaciones con inmobiliarias e inquilinos reorientaron el producto hacia la preparación del expediente.',
         'En Monchis relevé la facturación con operaciones y contabilidad, y armé el roadmap.',
-        'Para el Banco Central del Uruguay diseñé un sistema de alertas a partir de requerimientos muy laxos.'
+        'Para el Banco Central del Uruguay diseñé un sistema de alertas a partir de requerimientos muy laxos.',
+        'En Santander, sin product owner, relevé las necesidades directo con los referentes de negocio y prioricé la modernización.'
     ],
     intro:
         'Varias veces hice el trabajo de producto desde ingeniería, cuando en el equipo no había nadie de producto o no tenía tiempo para eso.',
