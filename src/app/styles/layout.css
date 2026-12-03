@@ -19,7 +19,10 @@
 
 .fc-header__inner {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
+    justify-content: space-between;
+    gap: 8px 24px;
     min-height: var(--fc-header-height);
 }
 
@@ -29,6 +32,22 @@
     font-size: 1.125rem;
     font-weight: 700;
     text-decoration: none;
+}
+
+.fc-header__nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 20px;
+}
+
+.fc-header__link {
+    color: var(--fc-color-ink-muted);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.fc-header__link:hover {
+    color: var(--fc-color-ink);
 }
 
 .fc-footer {

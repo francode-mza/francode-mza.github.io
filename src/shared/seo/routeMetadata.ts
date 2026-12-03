@@ -36,10 +36,10 @@ export const ROUTE_METADATA: Readonly<Record<RouteKey, RouteMetadata>> = {
     }
 };
 
-export const INDEXABLE_ROUTES: readonly RouteMetadata[] = Object.values(ROUTE_METADATA).filter((metadata: RouteMetadata): boolean =>
-    metadata.isIndexable
-);
+export function pageTitle(title: string): string {
+    return `${title} · ${SITE_NAME}`;
+}
 
-export const PUBLISHED_ROUTES: readonly RouteMetadata[] = Object.values(ROUTE_METADATA).filter((metadata: RouteMetadata): boolean =>
-    metadata.isPublished
-);
+export function publishedPageMetadata(path: string, title: string, description: string): RouteMetadata {
+    return { description, isIndexable: true, isPublished: true, path, title: pageTitle(title) };
+}

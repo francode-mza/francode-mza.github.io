@@ -7,8 +7,6 @@ export interface ManifestChunk {
 
 export type BuildManifest = Readonly<Record<string, ManifestChunk>>;
 
-export const PAGE_MODULES: Readonly<Record<string, readonly string[]>> = { '/': ['src/app/home/HomePage.tsx'] };
-
 function collectCss(manifest: BuildManifest, key: string, seen: Set<string>, css: string[]): void {
     const chunk: ManifestChunk | undefined = manifest[key];
 
@@ -29,7 +27,7 @@ function collectCss(manifest: BuildManifest, key: string, seen: Set<string>, css
     }
 }
 
-export function pageStylesheetFiles(manifest: BuildManifest, path: string): readonly string[] {
+export function pageStylesheetFiles(manifest: BuildManifest, pageModules: readonly string[]): readonly string[] {
     const entryCss: string[] = [];
     const pageCss: string[] = [];
     const seen: Set<string> = new Set();
@@ -40,13 +38,13 @@ export function pageStylesheetFiles(manifest: BuildManifest, path: string): read
         }
     }
 
-    for (const module of PAGE_MODULES[path] ?? []) {
-        collectCss(manifest, module, seen, pageCss);
+    for (const pageModule of pageModules) {
+        collectCss(manifest, pageModule, seen, pageCss);
     }
 
     return pageCss.filter((file: string): boolean => !entryCss.includes(file));
 }
 
-export function pageStylesheetTags(manifest: BuildManifest, path: string): readonly string[] {
-    return pageStylesheetFiles(manifest, path).map((file: string): string => `<link rel="stylesheet" crossorigin href="/${file}">`);
+export function pageStylesheetTags(manifest: BuildManifest, pageModules: readonly string[]): readonly string[] {
+    return pageStylesheetFiles(manifest, pageModules).map((file: string): string => `<link rel="stylesheet" crossorigin href="/${file}">`);
 }

@@ -39,6 +39,14 @@ Taken by the owner on 2026-12-02; changing any of them is a new decision, not an
 - **License**: MIT for the code; the written content, images and personal data are © Franco Ojeda, all rights reserved.
 - **CSS**: classes prefixed `fc-` and named with BEM.
 
+Taken on 2026-12-03:
+
+- **Content before brand**: the content (profile, projects, career) is written before the visual identity. Until then
+  the tokens in `src/app/theme/tokens.css` are a neutral placeholder; do not invest in visual polish.
+- **Visual direction**: the reference is [ashutosh1919/masterPortfolio](https://github.com/ashutosh1919/masterPortfolio),
+  in a **dark** theme. It is a reference for tone and layout, not a template to copy: its code, assets and look are not
+  reused.
+
 ## Stack and commands
 
 - React 19
@@ -94,14 +102,23 @@ ownership and local cohesion. Not every feature needs every layer: a feature who
 
 ### Features and the home page
 
-The planned features are `profile` (Perfil: intro and the backend, IA, producto and liderazgo facets), `projects`
-(Proyectos: one summary per project and a detail page each) and `career` (Trayectoria: experiences and their
-contributions, some with a page of their own). Each feature exposes, from its `index.ts`, the sections and route
-definitions the rest of the site needs.
+There are three features, each a slice of the site:
+
+| Feature    | Section     | Routes                                                                                   |
+| ---------- | ----------- | ---------------------------------------------------------------------------------------- |
+| `profile`  | Perfil      | `/perfil/<faceta>/` per facet; the intro lives on the home (`#perfil`)                   |
+| `projects` | Proyectos   | `/proyectos/<proyecto>/` per project; the summaries live on the home                     |
+| `career`   | Trayectoria | `/trayectoria/`, and `/trayectoria/<experiencia>/<aporte>/` per contribution with a body |
+
+Each feature exposes, from its `index.ts` (re-exports only), its route builder (`create<Feature>Routes`), its
+navigation builder and its home section. Nothing else of a feature is imported from outside it.
 
 The home page shows pieces of several features, and features cannot import each other, so the home is **not** a
-feature: it lives in `src/app/home/` and only composes the summary sections the features export. It owns no content of
-its own beyond the placeholder that exists until the features land.
+feature: `src/app/home/HomePage.tsx` only composes the sections the features export, in order (profile intro, project
+summaries, career summary). It owns no content. The profile intro renders the page's only `h1`, the owner's name.
+
+A section with no content renders nothing, its routes are not built and its navigation link does not appear: an empty
+feature leaves no trace on the published site.
 
 ### Composition points
 
@@ -111,6 +128,8 @@ its own beyond the placeholder that exists until the features land.
 - Prerender and page documents: `src/app/seo`
 - Theme tokens: `src/app/theme`
 - Global styles: `src/app/styles`
+- Route registry: `src/app/router/siteRoutes.ts`
+- Navigation: `src/app/layout/siteNavigation.ts`
 - Feature entry modules: `src/features/<feature>/index.ts`
 
 There is no build-time configuration: the site URL and the owner's public profiles are constants in
@@ -121,31 +140,57 @@ hidden singletons.
 
 ## Content
 
-Content is typed TypeScript data, never fetched: one file per profile facet, project or experience, under the owning
-feature's `ui/content/` (or `domain/entities` for the types it shares with logic). Adding a project means adding a
-file; its route, its metadata and its card on the home derive from it. Keep the copy in Spanish (Argentina).
+Content is typed TypeScript and TSX, never fetched or parsed: there is no Markdown and no MDX.
+
+- **Where**: under the owning feature's `ui/content/`. The list that publishes it is one file per feature
+  (`facets.ts`, `projects.ts`, `experiences.ts`), in display order; each entry may live in its own file
+  (`ui/content/projects/<slug>.tsx`) and be imported into the list. The profile intro is `ui/content/intro.ts`.
+- **Shape**: the domain entity holds the data (`slug`, `title`, `summary`…; for experiences `organization`, `role`,
+  `start`, `end`; for projects `kind`, `product`, `research` or `method`, shown as «Producto», «I+D» or «Método»); the content entry adds
+  `Body`, a component with the long text. A contribution without `Body` is listed but has no page. The projects
+  section opens with a lead, `ui/content/projectsLead.ts`.
+- **`summary`** is both the text of the card on the home and the page's meta description, so it stays within 160
+  characters; titles stay short enough that `<title> · Franco Ojeda` fits in 65.
+- **`Body`** is plain semantic JSX: `<p>`, `<h2>`, `<ul>`, `<ol>`, `<a>`, `<strong>`, `<em>`, `<code>`. No classes and
+  no inline styles: `.fc-article__body` styles its children. Internal links use React Router's `Link`.
+- **Slugs** are lowercase words joined by hyphens, unique per list; they become the URL.
+- **Dates** are `YearMonth` strings (`'2023-03'`), formatted by `features/career/domain/policies/formatPeriod.ts` with
+  its own month names, never with `Date` or `Intl`, so the prerender and the browser print the same text. Experiences
+  are listed newest first; `end: null` means ongoing.
+- **Images** live in `public/images/<feature>/` (stable URLs for the prerender), as WebP with explicit `width` and
+  `height`. None exist yet.
+- Keep the copy in Spanish (Argentina).
+
+`tests/unit/app/router/siteRoutes.spec.ts` checks every route built from the real content: unique paths ending in a
+slash, valid slugs, title and description lengths, and page modules that exist. A content mistake fails the gate.
 
 ## Routing
 
-- Every route ends in a slash except `/` (`/proyectos/visto-bueno/`): each page is published as `<route>/index.html`,
-  so the canonical URL is the one GitHub Pages serves with no redirect. Keep metadata and every `<Link to>` in the same
-  form.
+- `src/app/router/siteRoutes.ts` is the registry: `createSiteRoutes()` returns the home plus every route the features
+  build from their content, each a `SiteRoute` (`shared/routing/siteRoute.ts`) with its metadata, its lazy page and
+  its `pageModule` (the page's source path, which the prerender uses to link the page's CSS). The router, the
+  prerender, the sitemap and `llms.txt` all read it; there is no second list of routes.
+- Content routes are static, one per entry (`proyectos/visto-bueno`), not `:slug` parameters: the page receives its
+  entry as a prop and an unknown slug falls through to the `*` route, so features never handle a missing entry.
+- Every route ends in a slash except `/`: each page is published as `<route>/index.html`, so the canonical URL is the
+  one GitHub Pages serves with no redirect. Keep metadata and every `<Link to>` in the same form.
 - Pages are lazy route modules; `main.tsx` resolves the lazy routes of the current location before rendering, so a
   prerendered page hydrates without a loading flash.
 - A base `*` route renders `NotFoundPage`, and `RouteErrorBoundary` handles route errors. Both are non-indexable.
-- Route components are thin entry points; no business logic in route declarations.
+- The header navigation (`SITE_NAVIGATION`) is the concatenation of each feature's navigation builder; home sections
+  are linked by anchor (`/#proyectos`), pages by path.
 
 ## SEO and prerendering
 
 Search visibility is a functional requirement.
 
-- `src/shared/seo/routeMetadata.ts` is the single source of truth for the title, description, path, publication and
-  indexability of each route. It feeds both the prerender and `useDocumentMetadata`, so adding a route means adding its
-  metadata; there is no second place to update.
-- `isPublished` decides whether the prerender writes the page (`PUBLISHED_ROUTES`); `isIndexable` decides the `robots`
-  meta, the canonical url and whether the route reaches `sitemap.xml` and `llms.txt` (`INDEXABLE_ROUTES`). An indexable
+- Each `SiteRoute` carries its `RouteMetadata` (title, description, path, publication, indexability). The site-level
+  ones (home, not found, error) are in `src/shared/seo/routeMetadata.ts`; content pages get theirs from
+  `publishedPageMetadata`, built from the entry. The same object feeds the prerender and `useDocumentMetadata`.
+- `isPublished` decides whether the prerender writes the page (`publishedRoutes`); `isIndexable` decides the `robots`
+  meta, the canonical url and whether the route reaches `sitemap.xml` and `llms.txt` (`indexableMetadata`). An indexable
   route is always published. `notFound` and `routeError` are neither. Indexable titles stay within 65 characters and
-  descriptions within 160; `tests/unit/shared/seo/routeMetadata.spec.ts` pins these invariants.
+  descriptions within 160; `tests/unit/app/router/siteRoutes.spec.ts` pins these invariants.
 - Only indexable routes carry `<link rel="canonical">` and `og:url`: a canonical on a `noindex` page sends contradictory
   signals. `useDocumentMetadata` removes both when the visitor moves to a non-indexable route.
 - `src/shared/seo/documentHead.ts` builds the meta tags and the JSON-LD graph (a `Person` with the profiles of
@@ -157,8 +202,9 @@ Search visibility is a functional requirement.
   `<route>/index.html` plus `404.html`, and deletes `dist/.vite/` so the manifest is not published.
 - `buildPageDocument` fails the build when the template lacks one of its anchors (the charset meta, the title, the
   entry stylesheet, the empty root), so a change to `index.html` cannot silently produce unprocessed pages.
-- Each lazy page's CSS is linked in its prerendered HTML so it hydrates styled. `PAGE_MODULES` in
-  `src/app/seo/pageStylesheets.ts` maps a route path to its page module: a new lazy page adds its entry there.
+- Each lazy page's CSS is linked in its prerendered HTML so it hydrates styled: the prerender reads the `pageModule` of
+  each route in the Vite manifest. A new page module only needs the right `pageModule` in its route builder; the
+  registry test fails if the file does not exist.
 - The client **hydrates** the prerendered markup (`main.tsx` picks `hydrateRoot` when the root already has children,
   after resolving the lazy routes of the location). Never read `window`, `Date.now()` or a random value during render:
   anything that renders differently in the prerender and the browser is a hydration bug. The prerender runs without a

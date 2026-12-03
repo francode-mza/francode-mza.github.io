@@ -1,0 +1,33 @@
+.fc-article__inner {
+    display: grid;
+    gap: 16px;
+    max-width: 760px;
+}
+
+.fc-article__lead {
+    color: var(--fc-color-ink-muted);
+    font-size: 1.25rem;
+}
+
+.fc-article__body {
+    display: grid;
+    gap: 16px;
+}
+
+.fc-article__body > h2 {
+    margin-top: 24px;
+    font-family: var(--fc-font-display);
+    font-size: 1.5rem;
+}
+
+.fc-article__body > ul,
+.fc-article__body > ol {
+    margin: 0;
+    padding-left: 1.25rem;
+}
+
+.fc-article__back {
+    justify-self: start;
+    margin-top: 24px;
+    font-weight: 600;
+}

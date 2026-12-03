@@ -126,3 +126,10 @@ a:hover {
     background: var(--fc-color-accent-strong);
     color: var(--fc-color-on-accent);
 }
+
+.fc-heading {
+    margin-bottom: 24px;
+    font-family: var(--fc-font-display);
+    font-size: clamp(1.75rem, 4vw, 2.25rem);
+    font-weight: 700;
+}
