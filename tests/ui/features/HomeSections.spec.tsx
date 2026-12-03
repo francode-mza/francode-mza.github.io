@@ -21,24 +21,35 @@ describe('home sections', (): void => {
         expect(screen.getByRole('link', { name: 'LinkedIn' })).toHaveAttribute('href', 'https://www.linkedin.com/in/franco-ojeda-tech/');
     });
 
-    it('draws the skills radar beside the intro, with every score readable', (): void => {
+    it('draws the skills radar beside the intro, each skill linked to where it shows', (): void => {
         renderInRouter(
             <ProfileIntroSection
                 intro={{ headline: 'Backend e IA', summary: 'Resumen del perfil.' }}
-                skills={[{ label: 'Backend', score: 9 }, { label: 'IA aplicada', score: 7 }, { label: 'Producto', score: 6 }]}
+                skills={[{ destination: 'la trayectoria', href: '/trayectoria/', label: 'Backend', score: 9 }, {
+                    destination: 'los proyectos',
+                    href: '/proyectos/',
+                    label: 'IA aplicada',
+                    score: 7
+                }, { destination: 'el proyecto DevFlow', href: '/proyectos/devflow/', label: 'IA en el SDLC', score: 9 }]}
             />
         );
 
-        expect(screen.getByRole('img', { name: 'Habilidades, con un puntaje sobre 10: Backend 9, IA aplicada 7, Producto 6.' }))
-            .toBeInTheDocument();
-        expect(screen.getByText('Backend')).toBeInTheDocument();
-        expect(screen.getByText('9/10')).toBeInTheDocument();
+        const radar: HTMLElement = screen.getByRole('group', { name: 'Habilidades, con un puntaje sobre 10' });
+
+        expect(within(radar).getAllByRole('link').map((link: HTMLElement): string | null => link.getAttribute('href'))).toEqual([
+            '/trayectoria/',
+            '/proyectos/',
+            '/proyectos/devflow/'
+        ]);
+        expect(within(radar).getByRole('link', { name: 'IA en el SDLC, 9 sobre 10: ver el proyecto DevFlow' })).toBeInTheDocument();
+        expect(within(radar).getByText('IA aplicada')).toBeInTheDocument();
+        expect(within(radar).getByText('7/10')).toBeInTheDocument();
     });
 
     it('leaves the radar out while there are no skills', (): void => {
         renderInRouter(<ProfileIntroSection intro={{ headline: 'Backend e IA', summary: 'Resumen del perfil.' }} skills={[]} />);
 
-        expect(screen.queryByRole('img')).not.toBeInTheDocument();
+        expect(screen.queryByRole('group')).not.toBeInTheDocument();
     });
 
     it('presents each profile facet under «Qué hago», linked to its page', (): void => {

@@ -181,9 +181,10 @@ Content is typed TypeScript and TSX, never fetched or parsed: there is no Markdo
   (three or four key points of one sentence each) and its `list`, a titled list of short items whose title fits the
   facet (Tecnologías, Prácticas, Fases, Responsabilidades). `tests/unit/features/profile/facets.spec.ts` pins this shape.
 - **Skills radar**: `ui/content/skills.ts` lists the axes in drawing order (the first at the top, then clockwise), each a
-  `ProfileSkill` with a `label` of at most 13 characters and a whole `score` from 1 to `SKILL_SCORE_MAX` (10). The
-  geometry lives in `domain/policies/skillRadar.ts`, which rounds every coordinate to two decimals so the prerender and
-  the browser print the same markup. `tests/unit/features/profile/skills.spec.ts` pins this shape.
+  `ProfileSkill` with a `label` of at most 13 characters, a whole `score` from 1 to `SKILL_SCORE_MAX` (10), and the
+  page its label links to: `href`, a published route, and `destination`, which completes the link's accessible name
+  («ver la trayectoria»). The geometry lives in `domain/policies/skillRadar.ts`, which rounds every coordinate to two
+  decimals so the prerender and the browser print the same markup. `tests/unit/features/profile/skills.spec.ts` pins this shape.
 - **`summary`** is both the text of the entry's card (a project or an experience on its listing page; a facet's page
   lead) and the page's meta description, so it stays within 160
   characters; titles stay short enough that `<title> · Franco Ojeda` fits in 65.

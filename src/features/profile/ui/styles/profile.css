@@ -76,8 +76,24 @@
     fill: var(--fc-color-accent-strong);
 }
 
-.fc-radar__label {
+.fc-radar__link {
+    cursor: pointer;
     fill: var(--fc-color-ink);
+    outline: none;
+    pointer-events: bounding-box;
+}
+
+.fc-radar__link:focus-visible {
+    outline: 2px solid var(--fc-color-accent);
+    outline-offset: 4px;
+}
+
+.fc-radar__link:hover {
+    fill: var(--fc-color-accent);
+    text-decoration: underline;
+}
+
+.fc-radar__label {
     font-family: var(--fc-font-mono);
     font-size: 16px;
 }
@@ -88,7 +104,6 @@
     font-size: 16px;
     font-weight: 700;
 }
-
 
 .fc-facets {
     margin: 0;
