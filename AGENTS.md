@@ -156,8 +156,11 @@ Content is typed TypeScript and TSX, never fetched or parsed: there is no Markdo
   `start`, `end`; for projects `kind`, `product`, `research` or `method`, shown as «Producto», «I+D» or «Método»); the content entry adds
   `Body`, a component with the long text. A contribution without `Body` is listed but has no page. The projects page
   opens with a lead, `ui/content/projectsLead.ts`, which is also its meta description.
-- **`summary`** is both the text of the entry's card (a facet on the home, a project or an experience on its listing
-  page) and the page's meta description, so it stays within 160
+- **Facets in «Qué hago»**: each facet's block on the home shows its `intro` (one or two sentences), its `highlights`
+  (three or four key points of one sentence each) and its `list`, a titled list of short items whose title fits the
+  facet (Tecnologías, Prácticas, Fases, Hitos). `tests/unit/features/profile/facets.spec.ts` pins this shape.
+- **`summary`** is both the text of the entry's card (a project or an experience on its listing page; a facet's page
+  lead) and the page's meta description, so it stays within 160
   characters; titles stay short enough that `<title> · Franco Ojeda` fits in 65.
 - **`Body`** is plain semantic JSX: `<p>`, `<h2>`, `<ul>`, `<ol>`, `<a>`, `<strong>`, `<em>`, `<code>`. No classes and
   no inline styles: `.fc-article__body` styles its children. Internal links use React Router's `Link`.

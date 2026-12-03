@@ -21,10 +21,25 @@ export function ProfileFacetsSection({ facets = PROFILE_FACETS }: ProfileFacetsS
                 <ul className='fc-facets'>
                     {facets.map((facet: ProfileFacetEntry): ReactElement => (
                         <li className='fc-facets__item' key={facet.slug}>
-                            <h3 className='fc-facets__title'>
-                                <Link className='fc-facets__link' to={profileFacetPath(facet.slug)}>{facet.title}</Link>
-                            </h3>
-                            <p className='fc-facets__summary'>{facet.summary}</p>
+                            <div className='fc-facets__lead'>
+                                <h3 className='fc-facets__title'>
+                                    <Link className='fc-facets__link' to={profileFacetPath(facet.slug)}>{facet.title}</Link>
+                                </h3>
+                                <p className='fc-facets__intro'>{facet.intro}</p>
+                            </div>
+                            <div className='fc-facets__detail'>
+                                <ul className='fc-facets__highlights'>
+                                    {facet.highlights.map((highlight: string): ReactElement => (
+                                        <li className='fc-facets__highlight' key={highlight}>{highlight}</li>
+                                    ))}
+                                </ul>
+                                <h4 className='fc-facets__list-title'>{facet.list.title}</h4>
+                                <ul className='fc-facets__list'>
+                                    {facet.list.items.map((item: string): ReactElement => (
+                                        <li className='fc-facets__list-item' key={item}>{item}</li>
+                                    ))}
+                                </ul>
+                            </div>
                         </li>
                     ))}
                 </ul>

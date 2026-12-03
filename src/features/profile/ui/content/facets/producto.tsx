@@ -35,6 +35,18 @@ export const PRODUCTO: ProfileFacetEntry = {
             </ul>
         </>
     ),
+    highlights: [
+        'En Visto Bueno, las conversaciones con inmobiliarias reorientaron el producto hacia la preparación del expediente.',
+        'En Monchis relevé la facturación con operaciones y contabilidad, y armé el roadmap.',
+        'Para el Banco Central del Uruguay diseñé un sistema de alertas a partir de requerimientos muy laxos.',
+        'En Slingr prioricé las features con entrevistas a los usuarios de la plataforma.'
+    ],
+    intro:
+        'Varias veces hice el trabajo de producto desde ingeniería, cuando en el equipo no había nadie de producto o no tenía tiempo para eso.',
+    list: {
+        items: ['Relevamiento con usuarios y negocio', 'Priorización', 'Roadmap', 'Límites del alcance', 'Validación del valor'],
+        title: 'Fases'
+    },
     slug: 'producto',
     summary:
         'Relevamiento con usuarios y negocio, priorización y validación del valor, también donde no había nadie de producto en el equipo.',

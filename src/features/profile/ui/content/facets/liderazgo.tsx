@@ -33,6 +33,25 @@ export const LIDERAZGO: ProfileFacetEntry = {
             </ul>
         </>
     ),
+    highlights: [
+        'En Wepa lideré primero a tres ingenieros backend y después a un equipo multidisciplinario de 9 personas.',
+        'Con code review y buenas prácticas bajé cerca de un 60 % los errores que obligaban al rollback de un deploy.',
+        'Asumí el equipo de Banco Santander con más incidentes a nivel mundial y, junto con él, los redujimos un 90 %.',
+        'Hice el onboarding y la mentoría de líderes y desarrolladores en tecnologías, pruebas y buenas prácticas.'
+    ],
+    intro: 'Fui referente técnico en Santander Tecnología, Slingr e IUGO, y Tech Lead en Wepa.',
+    list: {
+        items: [
+            'Más de 15 entrevistas técnicas',
+            'Participación en cuatro contrataciones',
+            'Equipo de 3 ingenieros backend',
+            'Equipo multidisciplinario de 9 personas',
+            'Célula de plataforma: un senior y un semi senior',
+            'Consejo técnico de la tribu',
+            'RFC de la arquitectura de Cash API'
+        ],
+        title: 'Hitos'
+    },
     slug: 'liderazgo',
     summary:
         'Equipos de hasta 9 personas, mentoría, contratación y estándares de calidad que bajaron cerca de un 60 % los errores productivos.',

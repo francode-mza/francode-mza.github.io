@@ -10,6 +10,9 @@ import type { ReactElement } from 'react';
 
 export const FACET: ProfileFacetEntry = {
     Body: (): ReactElement => <p>Cuerpo de la faceta backend.</p>,
+    highlights: ['Diseñé un ledger con event sourcing.', 'Bajé los timeouts a cero.', 'Extraje servicios de un monolito.'],
+    intro: 'Construyo backend en Java y Spring Boot.',
+    list: { items: ['Java 21', 'Spring Boot'], title: 'Tecnologías' },
     slug: 'backend',
     summary: 'Diseño y construcción de sistemas backend modulares.',
     title: 'Backend'

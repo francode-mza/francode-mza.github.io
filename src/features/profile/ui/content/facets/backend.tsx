@@ -56,6 +56,36 @@ export const BACKEND: ProfileFacetEntry = {
             </p>
         </>
     ),
+    highlights: [
+        'Diseñé un ledger con event sourcing que separa el hot path del cold path.',
+        'Un microservicio asíncrono bajó del 25 % al 0 % los pagos afectados por timeout.',
+        'Extraje responsabilidades de un monolito hacia microservicios en AWS, con despliegues canary.',
+        'Sostengo un 90 % de cobertura en los desarrollos nuevos, con pruebas de integración sobre Testcontainers y LocalStack.'
+    ],
+    intro:
+        'Desde 2019 construyo backend, sobre todo en Java y Spring Boot: sistemas transaccionales en fintech y banca, y modernización de plataformas legacy.',
+    list: {
+        items: [
+            'Java 21',
+            'Spring Boot',
+            'Spring Cloud Gateway',
+            'Node.js',
+            'PostgreSQL',
+            'DynamoDB',
+            'Redis',
+            'AWS',
+            'SQS y SNS',
+            'Lambda',
+            'Flyway',
+            'Docker',
+            'GitHub Actions',
+            'JUnit y Mockito',
+            'Testcontainers',
+            'LocalStack',
+            'New Relic'
+        ],
+        title: 'Tecnologías'
+    },
     slug: 'backend',
     summary: 'Sistemas transaccionales y orientados a eventos, y modernización de monolitos legacy, en Java y Spring Boot sobre AWS.',
     title: 'Backend'
