@@ -3,9 +3,14 @@ import { SITE_OWNER } from '@shared/identity/siteOwner';
 import type { SiteNavigationLink } from '@shared/routing/siteRoute';
 import type { ReactElement } from 'react';
 import { Link } from 'react-router-dom';
+import { NavLink } from 'react-router-dom';
 
 interface SiteHeaderProps {
     readonly navigation?: readonly SiteNavigationLink[];
+}
+
+function headerLinkClass(): string {
+    return 'fc-header__link';
 }
 
 export function SiteHeader({ navigation = SITE_NAVIGATION }: SiteHeaderProps): ReactElement {
@@ -16,7 +21,7 @@ export function SiteHeader({ navigation = SITE_NAVIGATION }: SiteHeaderProps): R
                 {navigation.length > 0 && (
                     <nav aria-label='Principal' className='fc-header__nav'>
                         {navigation.map((link: SiteNavigationLink): ReactElement => (
-                            <Link className='fc-header__link' key={link.to} to={link.to}>{link.label}</Link>
+                            <NavLink className={headerLinkClass} key={link.to} to={link.to}>{link.label}</NavLink>
                         ))}
                     </nav>
                 )}

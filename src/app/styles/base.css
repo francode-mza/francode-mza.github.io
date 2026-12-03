@@ -127,6 +127,16 @@ a:hover {
     color: var(--fc-color-on-accent);
 }
 
+.fc-button--secondary {
+    border: 1px solid var(--fc-color-accent);
+    color: var(--fc-color-accent);
+}
+
+.fc-button--secondary:hover {
+    background: var(--fc-color-surface-raised);
+    color: var(--fc-color-accent-strong);
+}
+
 .fc-heading {
     margin-bottom: 24px;
     font-family: var(--fc-font-display);

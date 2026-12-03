@@ -1,12 +1,15 @@
 :root {
-    --fc-color-canvas: #f7f7f5;
-    --fc-color-surface: #ffffff;
-    --fc-color-ink: #18181b;
-    --fc-color-ink-muted: #52525b;
-    --fc-color-border: #e4e4e7;
-    --fc-color-accent: #1d4ed8;
-    --fc-color-accent-strong: #1e3a8a;
-    --fc-color-on-accent: #ffffff;
+    color-scheme: dark;
+
+    --fc-color-canvas: #0f141a;
+    --fc-color-surface: #161d26;
+    --fc-color-surface-raised: #1d2632;
+    --fc-color-ink: #e7ebf0;
+    --fc-color-ink-muted: #a4afbd;
+    --fc-color-border: #2a3543;
+    --fc-color-accent: #6cb4ee;
+    --fc-color-accent-strong: #a3d2f7;
+    --fc-color-on-accent: #0b1520;
 
     --fc-font-body: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
     --fc-font-display: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
@@ -15,8 +18,10 @@
     --fc-shell-max: 1120px;
     --fc-shell-gutter: clamp(20px, 4vw, 48px);
     --fc-section-block: clamp(56px, 7vw, 100px);
-    --fc-header-height: 64px;
+    --fc-header-height: 72px;
 
     --fc-radius-control: 8px;
+    --fc-radius-card: 12px;
     --fc-radius-focus: 4px;
+    --fc-radius-round: 999px;
 }
