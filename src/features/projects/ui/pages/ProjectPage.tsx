@@ -5,6 +5,7 @@ import type { RouteMetadata } from '@shared/seo/routeMetadata';
 import { useDocumentMetadata } from '@shared/seo/useDocumentMetadata';
 import { ContentArticle } from '@shared/ui/ContentArticle';
 import type { ReactElement } from 'react';
+import '@shared/ui/diagram.css';
 
 interface ProjectPageProps {
     readonly metadata: RouteMetadata;
