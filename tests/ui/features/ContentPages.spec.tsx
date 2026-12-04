@@ -24,12 +24,12 @@ describe('content pages', (): void => {
 
         expect(await screen.findByRole('heading', { level: 1, name: 'Visto Bueno' })).toBeInTheDocument();
         expect(screen.getByText('Cuerpo del proyecto.')).toBeInTheDocument();
-        expect(screen.getByText('Proyecto · I+D')).toBeInTheDocument();
+        expect(screen.getByText('Proyecto · I+D · PropTech')).toBeInTheDocument();
         expect(screen.getByRole('link', { name: 'Volver a los proyectos' })).toHaveAttribute('href', '/proyectos/');
         await waitFor((): void => expect(document.title).toBe('Visto Bueno · Franco Ojeda'));
     });
 
-    it('lists the projects grouped by kind, each card linked to its page', async (): Promise<void> => {
+    it('lists the projects grouped by kind, each card linked to its page with its vertical and summary', async (): Promise<void> => {
         renderRoute('/proyectos/', FIXTURE_SITE_ROUTES);
 
         expect(await screen.findByRole('heading', { level: 1, name: 'Proyectos' })).toBeInTheDocument();
@@ -38,6 +38,7 @@ describe('content pages', (): void => {
         expect(screen.queryByRole('heading', { level: 2, name: 'Producto' })).not.toBeInTheDocument();
         expect(screen.getByRole('heading', { level: 3, name: 'Visto Bueno' })).toBeInTheDocument();
         expect(screen.getByRole('link', { name: 'Visto Bueno' })).toHaveAttribute('href', '/proyectos/visto-bueno/');
+        expect(screen.getByText(PROJECT.vertical)).toBeInTheDocument();
         expect(screen.getByText(PROJECT.summary)).toBeInTheDocument();
         await waitFor((): void => expect(document.title).toBe('Proyectos · Franco Ojeda'));
     });

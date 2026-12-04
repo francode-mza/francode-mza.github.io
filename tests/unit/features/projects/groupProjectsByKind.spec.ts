@@ -5,7 +5,7 @@ import { groupProjectsByKind } from '@features/projects/domain/policies/groupPro
 import { describe, expect, it } from 'vitest';
 
 function project(slug: string, kind: ProjectKind): Project {
-    return { kind, slug, summary: `Resumen de ${slug}.`, title: slug };
+    return { kind, slug, summary: `Resumen de ${slug}.`, title: slug, vertical: 'EdTech' };
 }
 
 function slugsByKind(groups: readonly ProjectGroup<Project>[]): [ProjectKind, string[]][] {

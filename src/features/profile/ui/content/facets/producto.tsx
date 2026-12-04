@@ -43,7 +43,7 @@ export const PRODUCTO: ProfileFacetEntry = {
     ],
     intro:
         'Varias veces hice el trabajo de producto desde ingeniería, cuando en el equipo no había nadie de producto o no tenía tiempo para eso.',
-    list: {
+    lists: [{
         items: [
             'Discovery',
             'Priorización',
@@ -55,7 +55,7 @@ export const PRODUCTO: ProfileFacetEntry = {
             'Validación del valor'
         ],
         title: 'Fases'
-    },
+    }],
     slug: 'producto',
     summary:
         'Relevamiento con usuarios y negocio, priorización y validación del valor, también donde no había nadie de producto en el equipo.',

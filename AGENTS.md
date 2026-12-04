@@ -67,10 +67,28 @@ Taken on 2026-12-03, replacing the masterPortfolio look while keeping its struct
 Taken on 2026-12-03, adding a chart to the home:
 
 - **Skills radar**: the profile intro shows, beside the owner's name, a radar of the owner's skills: one axis per skill,
-  self-assessed from 1 to 10. It is the one exception to «no images, no
+  self-assessed from 1 to 5. It is the first exception to «no images, no
   illustrations»: a data chart drawn as inline SVG in the prerendered markup, with no script, no animation and the
   site's tokens (the trace glows with `--fc-glow-trace`). Its scores are content, not a measure: they are not derived
   from the career entries.
+
+Taken on 2026-12-03, simplifying the radar:
+
+- **Radar without numbers**: the scale goes from 10 to 5 (each score halved and rounded up) and the chart shows no
+  number: each level has its own ring, so a vertex sits on the ring of its score. The score stays in each label's
+  accessible name («Backend, 5 sobre 5: ver la trayectoria»).
+
+Taken on 2026-12-03, adding diagrams to the content:
+
+- **Diagrams**: a project or a contribution may explain itself with diagrams. They are the second exception to «no
+  images, no illustrations», under the same terms as the radar: inline SVG in the prerendered markup, no script, no
+  animation, only the site's tokens. They follow one line, drawn by `src/shared/ui/Diagram.tsx` from a typed
+  definition: green on black, square corners, the monospace stack, arrows in the accent colour. A box says what it is
+  by its stroke, never by colour alone: bold for the person, dashed for the model, solid for code that runs on its own,
+  dotted for files and data; filled marks a result. When the strokes carry that meaning the diagram has an HTML
+  legend. Every diagram has a title and a description for screen readers and a visible caption. On a narrow screen the
+  diagram keeps its size and its frame scrolls sideways, rather than shrinking the text out of reading range. A diagram
+  that comes from a project's own documentation keeps its content; the conversion changes only its look.
 
 ## Stack and commands
 
@@ -177,19 +195,31 @@ Content is typed TypeScript and TSX, never fetched or parsed: there is no Markdo
   opens with a lead, `ui/content/projectsLead.ts`, which is also its meta description, and lists the projects in one
   column, in a sub-section per kind: «Producto», «Método», «I+D» (`domain/policies/groupProjectsByKind.ts`), each in the
   list's order; a kind without projects has no sub-section.
+- **Project cards**: a project's card shows its `title`, its `vertical` (the industry it serves, in the startup term:
+  PropTech, EdTech, HRTech, DevTools; one word of at most 12 characters) and its `summary`. The project page's eyebrow
+  reads «Proyecto · <kind> · <vertical>». `tests/unit/features/projects/projects.spec.ts` pins the vertical.
 - **Facets in «Qué hago»**: each facet's block on the home shows its `intro` (one or two sentences), its `highlights`
-  (three or four key points of one sentence each) and its `list`, a titled list of short items whose title fits the
-  facet (Tecnologías, Prácticas, Fases, Responsabilidades). `tests/unit/features/profile/facets.spec.ts` pins this shape.
+  (three or four key points of one sentence each) and its `lists`, one or more titled lists of short items whose titles fit the
+  facet (Arquitectura, Tecnologías, Prácticas, Fases, Responsabilidades), shown in order. `tests/unit/features/profile/facets.spec.ts` pins this shape.
 - **Skills radar**: `ui/content/skills.ts` lists the axes in drawing order (the first at the top, then clockwise), each a
-  `ProfileSkill` with a `label` of at most 13 characters, a whole `score` from 1 to `SKILL_SCORE_MAX` (10), and the
+  `ProfileSkill` with a `label` of at most 13 characters, a whole `score` from 1 to `SKILL_SCORE_MAX` (5), and the
   page its label links to: `href`, a published route, and `destination`, which completes the link's accessible name
   («ver la trayectoria»). The geometry lives in `domain/policies/skillRadar.ts`, which rounds every coordinate to two
   decimals so the prerender and the browser print the same markup. `tests/unit/features/profile/skills.spec.ts` pins this shape.
 - **`summary`** is both the text of the entry's card (a project or an experience on its listing page; a facet's page
   lead) and the page's meta description, so it stays within 160
   characters; titles stay short enough that `<title> · Franco Ojeda` fits in 65.
-- **`Body`** is plain semantic JSX: `<p>`, `<h2>`, `<ul>`, `<ol>`, `<a>`, `<strong>`, `<em>`, `<code>`. No classes and
-  no inline styles: `.fc-article__body` styles its children. Internal links use React Router's `Link`.
+- **`Body`** is plain semantic JSX: `<p>`, `<h2>`, `<ul>`, `<ol>`, `<a>`, `<strong>`, `<em>`, `<code>`, and
+  `<Diagram>`. No classes and no inline styles: `.fc-article__body` styles its children. Internal links use React
+  Router's `Link`.
+- **Diagrams** are `DiagramDefinition`s (`src/shared/diagram/DiagramDefinition.ts`) under the owning feature's
+  `ui/content/diagrams/<entry>/`, one module per diagram, placed in the `Body` with `<Diagram definition={…} />`.
+  A definition holds coordinates in its own `viewBox` (680 wide so far), and the text lays out from
+  `src/shared/diagram/diagramGeometry.ts`, which rounds every coordinate to two decimals. Text is not measured in
+  the browser: a character counts as 0.6 of its font size, and `tests/unit/features/diagrams.spec.ts` checks every
+  diagram of every feature against that: each text fits its box, nothing leaves the canvas, every arrow is long
+  enough to show its head and the legend only names strokes the diagram uses. The font sizes in
+  `src/shared/ui/diagram.css` and in `diagramGeometry.ts` move together.
 - **Slugs** are lowercase words joined by hyphens, unique per list; they become the URL.
 - **Dates** are `YearMonth` strings (`'2023-03'`), formatted by `features/career/domain/policies/formatPeriod.ts` with
   its own month names, never with `Date` or `Intl`, so the prerender and the browser print the same text. Experiences
@@ -298,6 +328,9 @@ tag, so the site cannot forbid being framed. Loosening the policy is an explicit
 - `src/app/styles/index.css` is the only stylesheet of the entry chunk and imports the tokens and the global sheets
   (`base`, `layout`). Every other stylesheet travels with its owner: a page's CSS in
   `src/features/<feature>/ui/styles/`, imported by the page module; a shared component's CSS next to it.
+- Content travels in the entry chunk, so a shared component that content uses cannot import its own CSS without
+  making it global. `src/shared/ui/diagram.css` is imported by the pages whose content holds diagrams
+  (`ProjectPage`); a page that starts showing diagrams imports it too.
 - Every class must have a live usage in committed UI code. When a component goes, its styles go in the same change.
 - Shared UI primitives belong in `src/shared/ui`; feature-specific UI stays in its feature.
 

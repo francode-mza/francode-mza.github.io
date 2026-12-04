@@ -72,5 +72,6 @@ export const VISTO_BUENO: ProjectEntry = {
     slug: 'visto-bueno',
     summary:
         'Producto PropTech en beta cerrada para gestionar el alquiler, de la carpeta del postulante al contrato, con agentes y extracción documental.',
-    title: 'Visto Bueno'
+    title: 'Visto Bueno',
+    vertical: 'PropTech'
 };

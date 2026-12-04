@@ -45,5 +45,6 @@ export const NEXO: ProjectEntry = {
     slug: 'nexo-poc',
     summary:
         'Mi primera prueba de concepto de IA aplicada: actividades para docentes de primaria, ancladas al currículum y generadas con una cadena de prompts.',
-    title: 'Nexo'
+    title: 'Nexo',
+    vertical: 'EdTech'
 };

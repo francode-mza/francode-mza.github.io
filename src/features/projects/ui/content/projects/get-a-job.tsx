@@ -1,4 +1,10 @@
+import { GET_A_JOB_ARCHITECTURE_DIAGRAM } from '@features/projects/ui/content/diagrams/get-a-job/arquitectura';
+import { GET_A_JOB_QUALIFICATION_DIAGRAM } from '@features/projects/ui/content/diagrams/get-a-job/calificacion';
+import { GET_A_JOB_INTERACTION_DIAGRAM } from '@features/projects/ui/content/diagrams/get-a-job/interaccion';
+import { GET_A_JOB_MEMORY_DIAGRAM } from '@features/projects/ui/content/diagrams/get-a-job/memoria';
+import { GET_A_JOB_CALL_PATH_DIAGRAM } from '@features/projects/ui/content/diagrams/get-a-job/recorrido-de-una-llamada';
 import type { ProjectEntry } from '@features/projects/ui/content/ProjectEntry';
+import { Diagram } from '@shared/ui/Diagram';
 import type { ReactElement } from 'react';
 
 export const GET_A_JOB: ProjectEntry = {
@@ -8,11 +14,14 @@ export const GET_A_JOB: ProjectEntry = {
                 Get a Job es un plugin de Claude Code que diseñé y construí para ayudar a quien se postula a comunicar por qué su
                 experiencia es relevante para una vacante, incluso cuando el aviso y su trayectoria usan palabras o tecnologías distintas.
             </p>
+            <Diagram definition={GET_A_JOB_INTERACTION_DIAGRAM} />
             <p>
                 Un aviso se vuelve una oferta con cada requisito citado literalmente del texto. La trayectoria se vuelve una memoria laboral
                 que solo cambia cuando la persona acepta una propuesta. Cada oferta se califica contra esa memoria en un informe de
                 afinidad, y de ese informe sale un CV para la oferta, en Word, HTML y PDF, que la persona lee y aprueba.
             </p>
+            <Diagram definition={GET_A_JOB_MEMORY_DIAGRAM} />
+            <Diagram definition={GET_A_JOB_QUALIFICATION_DIAGRAM} />
             <h2>La IA propone, el núcleo dispone, la persona decide</h2>
             <ul>
                 <li>
@@ -34,11 +43,13 @@ export const GET_A_JOB: ProjectEntry = {
                     ofertas no ven la memoria laboral.
                 </li>
             </ul>
+            <Diagram definition={GET_A_JOB_ARCHITECTURE_DIAGRAM} />
             <p>
                 Nada se confirma sin la aceptación de la persona: cada herramienta que escribe por su decisión pide aprobación con un
                 resumen de lo que se va a escribir. Un control de escrituras falla cerrado: si no puede correr, bloquea la escritura en
                 lugar de dejarla pasar.
             </p>
+            <Diagram definition={GET_A_JOB_CALL_PATH_DIAGRAM} />
             <h2>Privacidad</h2>
             <p>
                 Todo queda en una carpeta de la computadora de la persona, en archivos legibles. El plugin no envía nada a ningún lado, y en
@@ -56,5 +67,6 @@ export const GET_A_JOB: ProjectEntry = {
     slug: 'get-a-job',
     summary:
         'Plugin de Claude Code que convierte avisos de empleo y una memoria laboral en un CV por oferta: la IA propone, el núcleo verifica, la persona decide.',
-    title: 'Get a Job'
+    title: 'Get a Job',
+    vertical: 'HRTech'
 };

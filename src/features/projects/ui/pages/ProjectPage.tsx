@@ -5,6 +5,7 @@ import type { RouteMetadata } from '@shared/seo/routeMetadata';
 import { useDocumentMetadata } from '@shared/seo/useDocumentMetadata';
 import { ContentArticle } from '@shared/ui/ContentArticle';
 import type { ReactElement } from 'react';
+import '@shared/ui/diagram.css';
 
 interface ProjectPageProps {
     readonly metadata: RouteMetadata;
@@ -17,7 +18,7 @@ export function ProjectPage({ metadata, project }: ProjectPageProps): ReactEleme
     return (
         <ContentArticle
             back={{ label: 'Volver a los proyectos', to: PROJECTS_PATH }}
-            eyebrow={`Proyecto · ${PROJECT_KIND_LABELS[project.kind]}`}
+            eyebrow={`Proyecto · ${PROJECT_KIND_LABELS[project.kind]} · ${project.vertical}`}
             lead={project.summary}
             title={project.title}
         >

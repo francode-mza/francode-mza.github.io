@@ -5,4 +5,5 @@ export interface Project {
     readonly slug: string;
     readonly summary: string;
     readonly title: string;
+    readonly vertical: string;
 }

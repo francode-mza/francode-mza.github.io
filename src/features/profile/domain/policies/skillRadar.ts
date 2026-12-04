@@ -1,4 +1,4 @@
-export const SKILL_SCORE_MAX: number = 10;
+export const SKILL_SCORE_MAX: number = 5;
 
 export interface RadarPoint {
     readonly x: number;

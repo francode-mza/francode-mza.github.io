@@ -14,7 +14,10 @@ export const FACET: ProfileFacetEntry = {
     Body: (): ReactElement => <p>Cuerpo de la faceta backend.</p>,
     highlights: ['Diseñé un ledger con event sourcing.', 'Bajé los timeouts a cero.', 'Extraje servicios de un monolito.'],
     intro: 'Construyo backend en Java y Spring Boot.',
-    list: { items: ['Java 21', 'Spring Boot'], title: 'Tecnologías' },
+    lists: [{ items: ['Microservicios', 'Diseño orientado a eventos'], title: 'Arquitectura' }, {
+        items: ['Java 21', 'Spring Boot'],
+        title: 'Tecnologías'
+    }],
     slug: 'backend',
     summary: 'Diseño y construcción de sistemas backend modulares.',
     title: 'Backend'
@@ -25,7 +28,8 @@ export const PROJECT: ProjectEntry = {
     kind: 'research',
     slug: 'visto-bueno',
     summary: 'Gestión del ciclo de alquiler inmobiliario, de la publicación al contrato.',
-    title: 'Visto Bueno'
+    title: 'Visto Bueno',
+    vertical: 'PropTech'
 };
 
 export const CURRENT_EXPERIENCE: ExperienceEntry = {

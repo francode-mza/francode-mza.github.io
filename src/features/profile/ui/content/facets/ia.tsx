@@ -33,7 +33,7 @@ export const IA: ProfileFacetEntry = {
         'Desarrollo con agentes en todo el ciclo y diseñé pipelines propios de revisión agéntica.'
     ],
     intro: 'Trabajo con IA en dos frentes: dentro del producto, en producción, y en la forma de desarrollar software.',
-    list: {
+    lists: [{
         items: [
             'Integración directa con las APIs de LLM',
             'Control del contexto y de las herramientas',
@@ -47,7 +47,7 @@ export const IA: ProfileFacetEntry = {
             'Decisión final humana'
         ],
         title: 'Prácticas'
-    },
+    }],
     slug: 'ia',
     summary:
         'Agentes, extracción documental y guardrails en producción, y desarrollo asistido por agentes con revisión y validación propias.',

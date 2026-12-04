@@ -40,7 +40,7 @@ export const LIDERAZGO: ProfileFacetEntry = {
         'Hice el onboarding y la mentoría de líderes y desarrolladores en tecnologías, pruebas y buenas prácticas.'
     ],
     intro: 'Fui referente técnico en Santander Tecnología, Slingr e IUGO, y Tech Lead en Wepa.',
-    list: {
+    lists: [{
         items: [
             'Entrevistas técnicas',
             'Onboarding',
@@ -54,7 +54,7 @@ export const LIDERAZGO: ProfileFacetEntry = {
             'Decisiones de arquitectura'
         ],
         title: 'Responsabilidades'
-    },
+    }],
     slug: 'liderazgo',
     summary:
         'Equipos de hasta 9 personas, mentoría, contratación y estándares de calidad que bajaron cerca de un 60 % los errores productivos.',

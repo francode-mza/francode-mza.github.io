@@ -1,3 +1,4 @@
+import type { ProfileFacetList } from '@features/profile/domain/entities/ProfileFacetList';
 import { PROFILE_FACETS } from '@features/profile/ui/content/facets';
 import type { ProfileFacetEntry } from '@features/profile/ui/content/ProfileFacetEntry';
 import { describe, expect, it } from 'vitest';
@@ -15,10 +16,15 @@ describe.each(PROFILE_FACETS.map((facet: ProfileFacetEntry): [string, ProfileFac
             }
         });
 
-        it('closes with a titled list of distinct items', (): void => {
-            expect(facet.list.title.trim()).not.toBe('');
-            expect(facet.list.items.length).toBeGreaterThan(0);
-            expect(new Set(facet.list.items).size).toBe(facet.list.items.length);
+        it('closes with one or more titled lists of distinct items', (): void => {
+            expect(facet.lists.length).toBeGreaterThan(0);
+            expect(new Set(facet.lists.map((list: ProfileFacetList): string => list.title)).size).toBe(facet.lists.length);
+
+            for (const list of facet.lists) {
+                expect(list.title.trim()).not.toBe('');
+                expect(list.items.length).toBeGreaterThan(0);
+                expect(new Set(list.items).size).toBe(list.items.length);
+            }
         });
     }
 );
