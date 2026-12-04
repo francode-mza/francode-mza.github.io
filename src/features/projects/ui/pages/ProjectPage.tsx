@@ -18,7 +18,7 @@ export function ProjectPage({ metadata, project }: ProjectPageProps): ReactEleme
     return (
         <ContentArticle
             back={{ label: 'Volver a los proyectos', to: PROJECTS_PATH }}
-            eyebrow={`Proyecto · ${PROJECT_KIND_LABELS[project.kind]}`}
+            eyebrow={`Proyecto · ${PROJECT_KIND_LABELS[project.kind]} · ${project.vertical}`}
             lead={project.summary}
             title={project.title}
         >

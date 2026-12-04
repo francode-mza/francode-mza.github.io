@@ -25,25 +25,25 @@ describe('home sections', (): void => {
         renderInRouter(
             <ProfileIntroSection
                 intro={{ headline: 'Backend e IA', summary: 'Resumen del perfil.' }}
-                skills={[{ destination: 'la trayectoria', href: '/trayectoria/', label: 'Backend', score: 9 }, {
+                skills={[{ destination: 'la trayectoria', href: '/trayectoria/', label: 'Backend', score: 5 }, {
                     destination: 'los proyectos',
                     href: '/proyectos/',
                     label: 'IA aplicada',
-                    score: 7
-                }, { destination: 'el proyecto DevFlow', href: '/proyectos/devflow/', label: 'IA en el SDLC', score: 9 }]}
+                    score: 4
+                }, { destination: 'el proyecto DevFlow', href: '/proyectos/devflow/', label: 'IA en el SDLC', score: 5 }]}
             />
         );
 
-        const radar: HTMLElement = screen.getByRole('group', { name: 'Habilidades, con un puntaje sobre 10' });
+        const radar: HTMLElement = screen.getByRole('group', { name: 'Habilidades, con un puntaje sobre 5' });
 
         expect(within(radar).getAllByRole('link').map((link: HTMLElement): string | null => link.getAttribute('href'))).toEqual([
             '/trayectoria/',
             '/proyectos/',
             '/proyectos/devflow/'
         ]);
-        expect(within(radar).getByRole('link', { name: 'IA en el SDLC, 9 sobre 10: ver el proyecto DevFlow' })).toBeInTheDocument();
+        expect(within(radar).getByRole('link', { name: 'IA en el SDLC, 5 sobre 5: ver el proyecto DevFlow' })).toBeInTheDocument();
         expect(within(radar).getByText('IA aplicada')).toBeInTheDocument();
-        expect(within(radar).getByText('7/10')).toBeInTheDocument();
+        expect(within(radar).queryByText(/\d/)).not.toBeInTheDocument();
     });
 
     it('leaves the radar out while there are no skills', (): void => {
@@ -63,10 +63,16 @@ describe('home sections', (): void => {
             expect(screen.getByText(highlight)).toBeInTheDocument();
         }
 
-        const listTitle: HTMLElement = screen.getByRole('heading', { level: 4, name: 'Tecnologías' });
-        const list: HTMLElement = listTitle.nextElementSibling as HTMLElement;
+        expect(screen.getAllByRole('heading', { level: 4 }).map((heading: HTMLElement): string => heading.textContent)).toEqual([
+            'Arquitectura',
+            'Tecnologías'
+        ]);
 
-        expect(within(list).getAllByRole('listitem').map((item: HTMLElement): string => item.textContent)).toEqual(FACET.list.items);
+        for (const facetList of FACET.lists) {
+            const list: HTMLElement = screen.getByRole('heading', { level: 4, name: facetList.title }).nextElementSibling as HTMLElement;
+
+            expect(within(list).getAllByRole('listitem').map((item: HTMLElement): string => item.textContent)).toEqual(facetList.items);
+        }
     });
 
     it('renders no «Qué hago» section while there are no facets', (): void => {

@@ -1,6 +1,8 @@
+import type { ProfileFacetList } from '@features/profile/domain/entities/ProfileFacetList';
 import { PROFILE_FACETS } from '@features/profile/ui/content/facets';
 import type { ProfileFacetEntry } from '@features/profile/ui/content/ProfileFacetEntry';
 import { profileFacetPath } from '@features/profile/ui/routes/profileRoutes';
+import { Fragment } from 'react';
 import type { ReactElement } from 'react';
 import { Link } from 'react-router-dom';
 import '@features/profile/ui/styles/profile.css';
@@ -33,12 +35,16 @@ export function ProfileFacetsSection({ facets = PROFILE_FACETS }: ProfileFacetsS
                                         <li className='fc-facets__highlight' key={highlight}>{highlight}</li>
                                     ))}
                                 </ul>
-                                <h4 className='fc-facets__list-title'>{facet.list.title}</h4>
-                                <ul className='fc-facets__list'>
-                                    {facet.list.items.map((item: string): ReactElement => (
-                                        <li className='fc-facets__list-item' key={item}>{item}</li>
-                                    ))}
-                                </ul>
+                                {facet.lists.map((list: ProfileFacetList): ReactElement => (
+                                    <Fragment key={list.title}>
+                                        <h4 className='fc-facets__list-title'>{list.title}</h4>
+                                        <ul className='fc-facets__list'>
+                                            {list.items.map((item: string): ReactElement => (
+                                                <li className='fc-facets__list-item' key={item}>{item}</li>
+                                            ))}
+                                        </ul>
+                                    </Fragment>
+                                ))}
                             </div>
                         </li>
                     ))}

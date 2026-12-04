@@ -1,11 +1,11 @@
 .fc-projects {
     display: grid;
-    gap: clamp(40px, 6vw, 64px);
+    gap: clamp(28px, 4vw, 40px);
     max-width: 880px;
 }
 
 .fc-projects__kind {
-    margin-bottom: 20px;
+    margin-bottom: 12px;
     color: var(--fc-color-accent);
     font-family: var(--fc-font-mono);
     font-size: 0.875rem;
@@ -16,7 +16,7 @@
 
 .fc-projects__list {
     display: grid;
-    gap: 20px;
+    gap: 12px;
     margin: 0;
     padding: 0;
     list-style: none;
@@ -25,8 +25,8 @@
 .fc-projects__item {
     display: grid;
     align-content: start;
-    gap: 10px;
-    padding: clamp(24px, 4vw, 36px);
+    gap: 6px;
+    padding: 16px 20px;
     border: 1px solid var(--fc-color-border);
     border-radius: var(--fc-radius-card);
     background: var(--fc-color-surface);
@@ -36,9 +36,16 @@
     border-color: var(--fc-color-accent);
 }
 
+.fc-projects__heading {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 14px;
+}
+
 .fc-projects__name {
     font-family: var(--fc-font-display);
-    font-size: clamp(1.375rem, 3vw, 1.75rem);
+    font-size: clamp(1.125rem, 2.4vw, 1.375rem);
     line-height: 1.25;
 }
 
@@ -52,8 +59,19 @@
     text-decoration: underline;
 }
 
+.fc-projects__vertical {
+    padding: 2px 8px;
+    border: 1px solid var(--fc-color-accent);
+    border-radius: var(--fc-radius-control);
+    color: var(--fc-color-accent);
+    font-family: var(--fc-font-mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.06em;
+    line-height: 1.4;
+}
+
 .fc-projects__summary {
     max-width: 62ch;
     color: var(--fc-color-ink-muted);
-    font-size: 1.0625rem;
+    font-size: 0.9375rem;
 }

@@ -64,7 +64,19 @@ export const BACKEND: ProfileFacetEntry = {
     ],
     intro:
         'Desde 2019 construyo backend, sobre todo en Java y Spring Boot: sistemas transaccionales en fintech y banca, y modernización de plataformas legacy.',
-    list: {
+    lists: [{
+        items: [
+            'Microservicios',
+            'Transacciones distribuidas',
+            'Sagas y compensaciones',
+            'Diseño orientado a eventos',
+            'Event sourcing',
+            'Patrón outbox',
+            'Estrategias de caché',
+            'Hot path y cold path'
+        ],
+        title: 'Arquitectura'
+    }, {
         items: [
             'Java 21',
             'Spring Boot',
@@ -85,7 +97,7 @@ export const BACKEND: ProfileFacetEntry = {
             'New Relic'
         ],
         title: 'Tecnologías'
-    },
+    }],
     slug: 'backend',
     summary: 'Sistemas transaccionales y orientados a eventos, y modernización de monolitos legacy, en Java y Spring Boot sobre AWS.',
     title: 'Backend'

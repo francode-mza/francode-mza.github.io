@@ -60,5 +60,6 @@ export const DEVFLOW: ProjectEntry = {
     slug: 'devflow',
     summary:
         'Método de desarrollo guiado por especificación que ideé para escalar la generación de código con agentes de IA sin caer en el vibe coding.',
-    title: 'DevFlow'
+    title: 'DevFlow',
+    vertical: 'DevTools'
 };

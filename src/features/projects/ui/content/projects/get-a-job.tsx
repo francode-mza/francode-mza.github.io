@@ -67,5 +67,6 @@ export const GET_A_JOB: ProjectEntry = {
     slug: 'get-a-job',
     summary:
         'Plugin de Claude Code que convierte avisos de empleo y una memoria laboral en un CV por oferta: la IA propone, el núcleo verifica, la persona decide.',
-    title: 'Get a Job'
+    title: 'Get a Job',
+    vertical: 'HRTech'
 };

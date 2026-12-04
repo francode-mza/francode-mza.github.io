@@ -17,15 +17,13 @@ const RADIUS: number = 130;
 
 const LABEL_GAP: number = 16;
 
-const LINE_HEIGHT: number = 19;
-
 const VERTEX_SIZE: number = 6;
 
-const RING_SHARES: readonly number[] = [0.25, 0.5, 0.75, 1];
+const RING_LEVELS: readonly number[] = Array.from({ length: SKILL_SCORE_MAX }, (_: unknown, index: number): number => index + 1);
 
-const VIEW_BOX: string = '-238 -188 504 380';
+const VIEW_BOX: string = '-238 -170 504 342';
 
-const FIRST_LINE_OFFSET: Readonly<Record<RadarLabelSide, number>> = { above: -LINE_HEIGHT - 4, below: 14, beside: -3 };
+const BASELINE_OFFSET: Readonly<Record<RadarLabelSide, number>> = { above: -4, below: 14, beside: 5 };
 
 const RADAR_DESCRIPTION: string = `Habilidades, con un puntaje sobre ${SKILL_SCORE_MAX}`;
 
@@ -44,11 +42,11 @@ export function ProfileSkillsRadar({ skills }: ProfileSkillsRadarProps): ReactEl
         <div className='fc-radar'>
             <svg aria-label={RADAR_DESCRIPTION} className='fc-radar__chart' role='group' viewBox={VIEW_BOX}>
                 <g aria-hidden='true'>
-                    {RING_SHARES.map((share: number): ReactElement => (
+                    {RING_LEVELS.map((level: number): ReactElement => (
                         <polygon
                             className='fc-radar__ring'
-                            key={share}
-                            points={radarPolygonPoints(skills.map((): number => RADIUS * share))}
+                            key={level}
+                            points={radarPolygonPoints(skills.map((): number => (RADIUS * level) / SKILL_SCORE_MAX))}
                         />
                     ))}
                     {skills.map((skill: ProfileSkill, index: number): ReactElement => {
@@ -74,13 +72,16 @@ export function ProfileSkillsRadar({ skills }: ProfileSkillsRadarProps): ReactEl
                 </g>
                 {skills.map((skill: ProfileSkill, index: number): ReactElement => {
                     const label: RadarLabelPlacement = radarLabelPlacement(index, count, RADIUS + LABEL_GAP);
-                    const firstLine: number = label.y + FIRST_LINE_OFFSET[label.side];
 
                     return (
                         <Link aria-label={skillLinkName(skill)} className='fc-radar__link' key={skill.label} to={skill.href}>
-                            <text className='fc-radar__label' textAnchor={label.anchor} x={label.x} y={firstLine}>{skill.label}</text>
-                            <text className='fc-radar__score' textAnchor={label.anchor} x={label.x} y={firstLine + LINE_HEIGHT}>
-                                {`${skill.score}/${SKILL_SCORE_MAX}`}
+                            <text
+                                className='fc-radar__label'
+                                textAnchor={label.anchor}
+                                x={label.x}
+                                y={label.y + BASELINE_OFFSET[label.side]}
+                            >
+                                {skill.label}
                             </text>
                         </Link>
                     );

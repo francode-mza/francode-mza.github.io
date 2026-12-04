@@ -98,13 +98,6 @@
     font-size: 16px;
 }
 
-.fc-radar__score {
-    fill: var(--fc-color-accent);
-    font-family: var(--fc-font-mono);
-    font-size: 16px;
-    font-weight: 700;
-}
-
 .fc-facets {
     margin: 0;
     padding: 0;

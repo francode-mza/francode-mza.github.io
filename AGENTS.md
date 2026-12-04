@@ -67,10 +67,16 @@ Taken on 2026-12-03, replacing the masterPortfolio look while keeping its struct
 Taken on 2026-12-03, adding a chart to the home:
 
 - **Skills radar**: the profile intro shows, beside the owner's name, a radar of the owner's skills: one axis per skill,
-  self-assessed from 1 to 10. It is the first exception to «no images, no
+  self-assessed from 1 to 5. It is the first exception to «no images, no
   illustrations»: a data chart drawn as inline SVG in the prerendered markup, with no script, no animation and the
   site's tokens (the trace glows with `--fc-glow-trace`). Its scores are content, not a measure: they are not derived
   from the career entries.
+
+Taken on 2026-12-03, simplifying the radar:
+
+- **Radar without numbers**: the scale goes from 10 to 5 (each score halved and rounded up) and the chart shows no
+  number: each level has its own ring, so a vertex sits on the ring of its score. The score stays in each label's
+  accessible name («Backend, 5 sobre 5: ver la trayectoria»).
 
 Taken on 2026-12-03, adding diagrams to the content:
 
@@ -189,11 +195,14 @@ Content is typed TypeScript and TSX, never fetched or parsed: there is no Markdo
   opens with a lead, `ui/content/projectsLead.ts`, which is also its meta description, and lists the projects in one
   column, in a sub-section per kind: «Producto», «Método», «I+D» (`domain/policies/groupProjectsByKind.ts`), each in the
   list's order; a kind without projects has no sub-section.
+- **Project cards**: a project's card shows its `title`, its `vertical` (the industry it serves, in the startup term:
+  PropTech, EdTech, HRTech, DevTools; one word of at most 12 characters) and its `summary`. The project page's eyebrow
+  reads «Proyecto · <kind> · <vertical>». `tests/unit/features/projects/projects.spec.ts` pins the vertical.
 - **Facets in «Qué hago»**: each facet's block on the home shows its `intro` (one or two sentences), its `highlights`
-  (three or four key points of one sentence each) and its `list`, a titled list of short items whose title fits the
-  facet (Tecnologías, Prácticas, Fases, Responsabilidades). `tests/unit/features/profile/facets.spec.ts` pins this shape.
+  (three or four key points of one sentence each) and its `lists`, one or more titled lists of short items whose titles fit the
+  facet (Arquitectura, Tecnologías, Prácticas, Fases, Responsabilidades), shown in order. `tests/unit/features/profile/facets.spec.ts` pins this shape.
 - **Skills radar**: `ui/content/skills.ts` lists the axes in drawing order (the first at the top, then clockwise), each a
-  `ProfileSkill` with a `label` of at most 13 characters, a whole `score` from 1 to `SKILL_SCORE_MAX` (10), and the
+  `ProfileSkill` with a `label` of at most 13 characters, a whole `score` from 1 to `SKILL_SCORE_MAX` (5), and the
   page its label links to: `href`, a published route, and `destination`, which completes the link's accessible name
   («ver la trayectoria»). The geometry lives in `domain/policies/skillRadar.ts`, which rounds every coordinate to two
   decimals so the prerender and the browser print the same markup. `tests/unit/features/profile/skills.spec.ts` pins this shape.

@@ -32,9 +32,12 @@ export function ProjectsPage({ lead, metadata, projects }: ProjectsPageProps): R
                             <ul className='fc-projects__list'>
                                 {group.projects.map((project: ProjectEntry): ReactElement => (
                                     <li className='fc-projects__item' key={project.slug}>
-                                        <h3 className='fc-projects__name'>
-                                            <Link className='fc-projects__link' to={projectPath(project.slug)}>{project.title}</Link>
-                                        </h3>
+                                        <div className='fc-projects__heading'>
+                                            <h3 className='fc-projects__name'>
+                                                <Link className='fc-projects__link' to={projectPath(project.slug)}>{project.title}</Link>
+                                            </h3>
+                                            <p className='fc-projects__vertical'>{project.vertical}</p>
+                                        </div>
                                         <p className='fc-projects__summary'>{project.summary}</p>
                                     </li>
                                 ))}
