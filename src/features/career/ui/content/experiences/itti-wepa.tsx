@@ -159,13 +159,13 @@ export const ITTI_WEPA: ExperienceEntry = {
                     Establecí las pruebas unitarias como regla para todos los desarrollos nuevos, con un mínimo de 90 % de cobertura, y un
                     plan de prueba obligatorio para los QA, que escribía cada desarrollador y yo revisaba.
                 </p>
-                <p>
+                <p id='formacion'>
                     Fueron dos contextos distintos. El equipo senior que hacía los desarrollos nuevos ya sabía cubrir ese porcentaje, así
                     que bastó con fijarlo. El código legacy lo mantenían desarrolladores que no conocían o no aplicaban buenas prácticas:
                     les enseñé la importancia de las pruebas, de lo conceptual a lo práctico, los acompañé a diseñar sus suites y evalué sus
                     pruebas.
                 </p>
-                <p>
+                <p id='integracion'>
                     En los desarrollos nuevos en Java diseñé además la suite de pruebas de integración y sus reglas: Testcontainers y
                     LocalStack levantaban PostgreSQL, SQS, S3, DynamoDB y WireMock. Trabajábamos con JUnit y Mockito en Java y con Jest en
                     el monolito Node.js.

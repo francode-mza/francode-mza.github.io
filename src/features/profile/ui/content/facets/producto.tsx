@@ -3,61 +3,100 @@ import type { ReactElement } from 'react';
 import { Link } from 'react-router-dom';
 
 export const PRODUCTO: ProfileFacetEntry = {
-    Body: (): ReactElement => (
-        <>
+    overview: {
+        highlights: [{
+            slug: 'expediente',
+            text: (
+                <>
+                    En Visto Bueno, las <Link to='/proyectos/visto-bueno/#producto'>conversaciones con inmobiliarias e inquilinos</Link>
+                    {' '}
+                    reorientaron el producto hacia la preparación del expediente.
+                </>
+            )
+        }, {
+            slug: 'facturacion',
+            text: (
+                <>
+                    En Monchis <Link to='/trayectoria/itti-monchis/facturacion-electronica/'>relevé la facturación</Link>{' '}
+                    con operaciones y contabilidad, y armé el roadmap.
+                </>
+            )
+        }, {
+            slug: 'alertas-de-riesgo',
+            text: (
+                <>
+                    Para el Banco Central del Uruguay diseñé un{' '}
+                    <Link to='/trayectoria/iugo-bcu/alertas-de-riesgo-crediticio/'>sistema de alertas</Link>{' '}
+                    a partir de requerimientos muy laxos.
+                </>
+            )
+        }, {
+            slug: 'priorizacion',
+            text: (
+                <>
+                    En Santander, sin product owner, relevé las necesidades directo con los referentes de negocio y{' '}
+                    <Link to='/trayectoria/santander/facturadores-automaticos/'>prioricé la modernización</Link>.
+                </>
+            )
+        }],
+        intro: (
+            <>
+                Varias veces hice el{' '}
+                <Link to='/trayectoria/itti-monchis/facturacion-electronica/'>trabajo de producto desde ingeniería</Link>, cuando en el
+                equipo no había nadie de producto o no tenía tiempo para eso.
+            </>
+        ),
+        lists: [{
+            items: [
+                'Discovery',
+                'Priorización',
+                'Límites del alcance',
+                'Roadmap',
+                'Criterios de aceptación',
+                'Prueba de concepto y MVP',
+                'Lanzamiento gradual',
+                'Validación del valor'
+            ],
+            title: 'Fases'
+        }]
+    },
+    score: 3,
+    sections: [{
+        Body: (): ReactElement => (
             <p>
-                Varias veces me tocó hacer el trabajo de producto desde ingeniería, porque en el equipo no había nadie de producto o no
-                tenía tiempo para eso: relevar con usuarios y negocio, priorizar, poner límites y validar el valor de lo que se construía.
+                En Visto Bueno, las <Link to='/proyectos/visto-bueno/#producto'>conversaciones con inmobiliarias e inquilinos</Link>{' '}
+                me llevaron a priorizar la preparación del expediente de alquiler. En Slingr recurrí a{' '}
+                <Link to='/trayectoria/slingr/diagramas-de-flujo/'>entrevistas con usuarios de la plataforma</Link> y{' '}
+                <Link to='/trayectoria/slingr/referente-de-la-celula/'>pruebas de concepto</Link>{' '}
+                para decidir qué ideas valía la pena construir.
             </p>
-            <ul>
-                <li>
-                    En{' '}
-                    <Link to='/proyectos/visto-bueno/'>Visto Bueno</Link>, las conversaciones con inmobiliarias e inquilinos reorientaron el
-                    producto hacia la preparación del expediente.
-                </li>
-                <li>
-                    En Monchis relevé el proceso de <Link to='/trayectoria/itti-monchis/facturacion-electronica/'>facturación</Link>{' '}
-                    con operaciones y contabilidad, prioricé las funciones y armé el roadmap.
-                </li>
-                <li>
-                    Para el Banco Central del Uruguay diseñé{' '}
-                    <Link to='/trayectoria/iugo-bcu/alertas-de-riesgo-crediticio/'>un sistema de alertas</Link>{' '}
-                    a partir de requerimientos muy laxos, poniendo límites a lo que no estaba alineado con el producto.
-                </li>
-                <li>
-                    En Slingr prioricé con entrevistas a usuarios y cuidé la developer experience como{' '}
-                    <Link to='/trayectoria/slingr/referente-de-la-celula/'>referente de la célula de plataforma</Link>.
-                </li>
-                <li>
-                    En Santander iba directo a los referentes de negocio, y el primer desarrollo que prioricé fue{' '}
-                    <Link to='/trayectoria/santander/facturadores-automaticos/'>actualizar los facturadores automáticamente</Link>.
-                </li>
-            </ul>
-        </>
-    ),
-    highlights: [
-        'En Visto Bueno, las conversaciones con inmobiliarias e inquilinos reorientaron el producto hacia la preparación del expediente.',
-        'En Monchis relevé la facturación con operaciones y contabilidad, y armé el roadmap.',
-        'Para el Banco Central del Uruguay diseñé un sistema de alertas a partir de requerimientos muy laxos.',
-        'En Santander, sin product owner, relevé las necesidades directo con los referentes de negocio y prioricé la modernización.'
-    ],
-    intro:
-        'Varias veces hice el trabajo de producto desde ingeniería, cuando en el equipo no había nadie de producto o no tenía tiempo para eso.',
-    lists: [{
-        items: [
-            'Discovery',
-            'Priorización',
-            'Límites del alcance',
-            'Roadmap',
-            'Criterios de aceptación',
-            'Prueba de concepto y MVP',
-            'Lanzamiento gradual',
-            'Validación del valor'
-        ],
-        title: 'Fases'
+        ),
+        slug: 'descubrimiento-y-validacion',
+        title: 'Descubrimiento y validación'
+    }, {
+        Body: (): ReactElement => (
+            <p>
+                En Monchis relevé el proceso manual con operaciones y contabilidad y armé el{' '}
+                <Link to='/trayectoria/itti-monchis/facturacion-electronica/'>roadmap de facturación electrónica</Link>. En Santander hablé
+                con los referentes del negocio y prioricé{' '}
+                <Link to='/trayectoria/santander/facturadores-automaticos/'>la actualización automática de los facturadores</Link>.
+            </p>
+        ),
+        slug: 'priorizacion-y-alcance',
+        title: 'Priorización y alcance'
+    }, {
+        Body: (): ReactElement => (
+            <p>
+                Para el Banco Central del Uruguay definí los{' '}
+                <Link to='/trayectoria/iugo-bcu/alertas-de-riesgo-crediticio/'>flujos de suscripción a alertas de riesgo crediticio</Link>
+                {' '}
+                y validé los casos límite con el banco.
+            </p>
+        ),
+        slug: 'modelado-de-procesos-de-negocio',
+        title: 'Modelado de procesos de negocio'
     }],
     slug: 'producto',
-    summary:
-        'Relevamiento con usuarios y negocio, priorización y validación del valor, también donde no había nadie de producto en el equipo.',
+    summary: 'Trabajo con usuarios y negocio para entender el problema, definir el alcance y decidir qué construir primero.',
     title: 'Producto'
 };

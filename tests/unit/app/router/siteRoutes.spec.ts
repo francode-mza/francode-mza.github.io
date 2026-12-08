@@ -1,9 +1,11 @@
 import { createSiteRoutes, HOME_ROUTE, indexableMetadata, publishedRoutes } from '@app/router/siteRoutes';
 import { createCareerNavigation, createCareerRoutes } from '@features/career/ui/routes/careerRoutes';
+import { createProfileRoutes } from '@features/profile/ui/routes/profileRoutes';
 import { createProjectRoutes, createProjectsNavigation } from '@features/projects/ui/routes/projectRoutes';
 import type { SiteRoute } from '@shared/routing/siteRoute';
+import type { RouteMetadata } from '@shared/seo/routeMetadata';
 import { ROUTE_METADATA } from '@shared/seo/routeMetadata';
-import { EXPERIENCES_FIXTURE, FIXTURE_SITE_ROUTES, PROJECT } from '@tests/fixtures/content';
+import { EXPERIENCES_FIXTURE, FACET, FIXTURE_SITE_ROUTES, PROJECT } from '@tests/fixtures/content';
 import { existsSync } from 'node:fs';
 import path from 'node:path';
 import { describe, expect, it } from 'vitest';
@@ -47,7 +49,7 @@ describe.each([['the real content', createSiteRoutes()], ['the fixture content',
 
         it('publishes and indexes every route it declares', (): void => {
             expect(publishedRoutes(routes)).toEqual(routes);
-            expect(indexableMetadata(routes)).toHaveLength(routes.length);
+            expect(indexableMetadata(routes)).toEqual(routes.map((route: SiteRoute): RouteMetadata => route.metadata));
         });
     }
 );
@@ -74,6 +76,14 @@ describe('site route helpers', (): void => {
             '/proyectos/visto-bueno/'
         ]);
         expect(createProjectRoutes([])).toEqual([]);
+    });
+
+    it('builds the full skills index and one page per profile facet', (): void => {
+        expect(createProfileRoutes([FACET]).map((route: SiteRoute): string => route.metadata.path)).toEqual([
+            '/perfil/',
+            '/perfil/backend/'
+        ]);
+        expect(createProfileRoutes([])).toEqual([]);
     });
 
     it('links each section from the navigation only once it has content', (): void => {

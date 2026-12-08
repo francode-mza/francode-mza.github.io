@@ -1,0 +1,25 @@
+.fc-facet-section {
+    display: grid;
+    gap: 12px;
+    padding: 20px 0 8px;
+    border-top: 1px solid var(--fc-color-border);
+    scroll-margin-top: 24px;
+}
+
+.fc-facet-section:target {
+    border-top-color: var(--fc-color-ink-muted);
+}
+
+.fc-facet-section__title {
+    font-size: clamp(1.125rem, 3vw, 1.375rem);
+    text-shadow: var(--fc-glow-soft);
+}
+
+.fc-facet-section__title::before {
+    color: var(--fc-color-accent);
+    content: '> ' / '';
+}
+
+.fc-facet-section a {
+    text-underline-offset: 0.2em;
+}

@@ -1,0 +1,26 @@
+.fc-facet-links {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.fc-facet-links__link {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    min-height: var(--fc-facet-link-height, 44px);
+    padding: var(--fc-facet-link-padding, 6px) 10px;
+    border-top: 1px solid var(--fc-color-border);
+    color: var(--fc-color-ink);
+    text-decoration: none;
+}
+
+.fc-facet-links__link::after {
+    color: var(--fc-color-accent-strong);
+    content: '→' / '';
+}
+
+.fc-facet-links__link:hover {
+    background: var(--fc-color-surface-raised);
+}

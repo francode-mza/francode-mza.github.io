@@ -39,3 +39,14 @@
     margin-top: 48px;
     font-weight: 600;
 }
+
+.fc-article__back--top {
+    margin-top: 0;
+    margin-bottom: 24px;
+    color: var(--fc-color-ink-muted);
+    font-size: 0.875rem;
+}
+
+.fc-article__back--top::before {
+    content: '← ' / '';
+}

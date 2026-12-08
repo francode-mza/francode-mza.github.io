@@ -15,7 +15,7 @@ export const VISTO_BUENO: ProjectEntry = {
                 del postulante hasta el contrato. Lo dirijo desde julio de 2026 como CEO y responsable de producto e IA, con responsabilidad
                 de punta a punta en el desarrollo full stack.
             </p>
-            <h2>Producto</h2>
+            <h2 id='producto'>Producto</h2>
             <ul>
                 <li>
                     Reorienté la prioridad hacia la preparación del expediente: las conversaciones con inmobiliarias e inquilinos revelaron
@@ -46,7 +46,7 @@ export const VISTO_BUENO: ProjectEntry = {
             <Diagram definition={VISTO_BUENO_CASE_FILE_DIAGRAM} />
             <Diagram definition={VISTO_BUENO_CONTRACT_MODEL_DIAGRAM} />
             <Diagram definition={VISTO_BUENO_CONTRACT_INSTANCE_DIAGRAM} />
-            <h2>IA en producción</h2>
+            <h2 id='ia-en-produccion'>IA en producción</h2>
             <ul>
                 <li>
                     Integraciones directas con las APIs de OpenAI, Anthropic y DeepSeek, con adaptadores HTTP y orquestación propia, sin
@@ -74,7 +74,7 @@ export const VISTO_BUENO: ProjectEntry = {
                     tokens, latencia y costo. Modelos locales con Ollama.
                 </li>
             </ul>
-            <h2>Arquitectura</h2>
+            <h2 id='arquitectura'>Arquitectura</h2>
             <p>
                 Visto Bueno es un monolito modular: una sola aplicación Spring Boot con 25 módulos Maven separados físicamente, uno por
                 contexto acotado. No hay HTTP interno entre módulos, pero los contratos entre ellos son serializables, así que un módulo
@@ -150,7 +150,7 @@ export const VISTO_BUENO: ProjectEntry = {
                     segundo, o si un módulo aislado gana una dependencia nueva.
                 </li>
             </ul>
-            <h2>Cómo se construye</h2>
+            <h2 id='como-se-construye'>Cómo se construye</h2>
             <p>
                 Un monolito modular con puertos y adaptadores en Java, Spring Boot y PostgreSQL, con React, TypeScript y Next.js en el
                 frontend, Docker y GitHub Actions, en un monorepo. Lo desarrollo con flujos propios asistidos por agentes: un pipeline

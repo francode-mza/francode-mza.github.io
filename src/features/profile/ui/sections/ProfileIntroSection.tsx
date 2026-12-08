@@ -1,31 +1,37 @@
-import type { ProfileIntro } from '@features/profile/domain/entities/ProfileIntro';
-import type { ProfileSkill } from '@features/profile/domain/entities/ProfileSkill';
-import { ProfileSkillsRadar } from '@features/profile/ui/components/ProfileSkillsRadar';
 import { PROFILE_INTRO } from '@features/profile/ui/content/intro';
-import { PROFILE_SKILLS } from '@features/profile/ui/content/skills';
 import { SITE_OWNER } from '@shared/identity/siteOwner';
+import type { SiteNavigationLink } from '@shared/routing/siteRoute';
 import type { ReactElement } from 'react';
+import { Link } from 'react-router-dom';
 import '@features/profile/ui/styles/profile.css';
 
 interface ProfileIntroSectionProps {
-    readonly intro?: ProfileIntro;
-    readonly skills?: readonly ProfileSkill[];
+    readonly navigation?: readonly SiteNavigationLink[];
 }
 
-export function ProfileIntroSection({ intro = PROFILE_INTRO, skills = PROFILE_SKILLS }: ProfileIntroSectionProps): ReactElement {
+export function ProfileIntroSection({ navigation = [] }: ProfileIntroSectionProps): ReactElement {
     return (
         <section aria-labelledby='perfil-title' className='fc-section fc-profile' id='perfil'>
             <div className='fc-shell fc-profile__inner'>
-                <div className='fc-profile__text'>
+                <div className='fc-profile__identity'>
                     <h1 className='fc-profile__name' id='perfil-title'>{SITE_OWNER.name}</h1>
-                    <p className='fc-profile__headline'>{intro.headline}</p>
-                    <p className='fc-body'>{intro.summary}</p>
-                    <div className='fc-profile__links'>
-                        <a className='fc-button fc-button--primary' href={SITE_OWNER.githubUrl} rel='me noopener'>GitHub</a>
-                        <a className='fc-button fc-button--secondary' href={SITE_OWNER.linkedinUrl} rel='me noopener'>LinkedIn</a>
-                    </div>
+                    <p className='fc-profile__headline'>{PROFILE_INTRO.headline}</p>
+                    <p className='fc-profile__location'>{PROFILE_INTRO.location}</p>
                 </div>
-                {skills.length > 0 && <ProfileSkillsRadar skills={skills} />}
+                <div className='fc-profile__summary'>
+                    <p className='fc-body'>{PROFILE_INTRO.summary}</p>
+                    <nav aria-label='Enlaces del perfil' className='fc-profile__links'>
+                        {navigation.map((item: SiteNavigationLink): ReactElement => (
+                            <Link className='fc-profile__link fc-button fc-button--primary' key={item.to} to={item.to}>{item.label}</Link>
+                        ))}
+                        <a className='fc-profile__link fc-button fc-button--secondary' href={SITE_OWNER.githubUrl} rel='me noopener'>
+                            GitHub
+                        </a>
+                        <a className='fc-profile__link fc-button fc-button--secondary' href={SITE_OWNER.linkedinUrl} rel='me noopener'>
+                            LinkedIn
+                        </a>
+                    </nav>
+                </div>
             </div>
         </section>
     );

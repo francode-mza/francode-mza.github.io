@@ -1,83 +1,248 @@
 import { ProfileFacetsSection } from '@features/profile/ui/sections/ProfileFacetsSection';
 import { ProfileIntroSection } from '@features/profile/ui/sections/ProfileIntroSection';
-import { render, screen, within } from '@testing-library/react';
-import { FACET } from '@tests/fixtures/content';
+import { ProfileSkillsSection } from '@features/profile/ui/sections/ProfileSkillsSection';
+import { fireEvent, render, screen, within } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
+import { renderRoute } from '@tests/helpers/renderRoute';
 import type { ReactElement } from 'react';
 import { MemoryRouter } from 'react-router-dom';
 import { describe, expect, it } from 'vitest';
+
+const PRODUCT_NAME: string = 'PRODUCT: POC → MVP → PRODUCCIÓN';
+
+const LEAD_NAME: string = 'LEAD: AI native';
 
 function renderInRouter(node: ReactElement): ReturnType<typeof render> {
     return render(<MemoryRouter>{node}</MemoryRouter>);
 }
 
-describe('home sections', (): void => {
-    it('introduces the owner with a link to each public profile', (): void => {
-        renderInRouter(<ProfileIntroSection intro={{ headline: 'Backend e IA', summary: 'Resumen del perfil.' }} />);
+describe('the home sections', (): void => {
+    it('keeps the intro short with links to the evidence and public profiles', (): void => {
+        renderInRouter(<ProfileIntroSection />);
 
         expect(screen.getByRole('heading', { level: 1, name: 'Franco Ojeda' })).toBeInTheDocument();
-        expect(screen.getByText('Backend e IA')).toBeInTheDocument();
-        expect(screen.getByText('Resumen del perfil.')).toBeInTheDocument();
+        expect(screen.getByText('Tech Lead · backend, producto e IA')).toBeInTheDocument();
+        expect(screen.getByText('Mendoza, Argentina')).toBeInTheDocument();
+        expect(screen.getByRole('link', { name: 'sistemas transaccionales' })).toHaveAttribute('href', '/trayectoria/itti-wepa/cash-api/');
+        expect(screen.getByRole('link', { name: 'equipos de ingeniería' })).toHaveAttribute(
+            'href',
+            '/trayectoria/itti-wepa/liderazgo-del-equipo/'
+        );
+        expect(screen.getByRole('link', { name: 'Visto Bueno' })).toHaveAttribute('href', '/proyectos/visto-bueno/');
         expect(screen.getByRole('link', { name: 'GitHub' })).toHaveAttribute('href', 'https://github.com/francode-mza');
         expect(screen.getByRole('link', { name: 'LinkedIn' })).toHaveAttribute('href', 'https://www.linkedin.com/in/franco-ojeda-tech/');
+        expect(screen.queryAllByRole('heading', { level: 2 })).toEqual([]);
     });
 
-    it('draws the skills radar beside the intro, each skill linked to where it shows', (): void => {
-        renderInRouter(
-            <ProfileIntroSection
-                intro={{ headline: 'Backend e IA', summary: 'Resumen del perfil.' }}
-                skills={[{ destination: 'la trayectoria', href: '/trayectoria/', label: 'Backend', score: 5 }, {
-                    destination: 'los proyectos',
-                    href: '/proyectos/',
-                    label: 'IA aplicada',
-                    score: 4
-                }, { destination: 'el proyecto DevFlow', href: '/proyectos/devflow/', label: 'IA en el SDLC', score: 5 }]}
-            />
+    it('offers Proyectos and Trayectoria by the public profiles as well as in the header', async (): Promise<void> => {
+        renderRoute('/');
+
+        const profile: HTMLElement = await screen.findByRole('navigation', { name: 'Enlaces del perfil' });
+        const primary: HTMLElement = screen.getByRole('navigation', { name: 'Principal' });
+        const buttons: HTMLElement[] = within(profile).getAllByRole('link');
+
+        expect(buttons.map(button => button.textContent)).toEqual(['Proyectos', 'Trayectoria', 'GitHub', 'LinkedIn']);
+        expect(within(profile).getByRole('link', { name: 'Proyectos' })).toHaveAttribute(
+            'href',
+            within(primary).getByRole('link', { name: 'Proyectos' }).getAttribute('href')
         );
+        expect(within(profile).getByRole('link', { name: 'Trayectoria' })).toHaveAttribute(
+            'href',
+            within(primary).getByRole('link', { name: 'Trayectoria' }).getAttribute('href')
+        );
+    });
 
-        const radar: HTMLElement = screen.getByRole('group', { name: 'Habilidades, con un puntaje sobre 5' });
+    it('draws the five facets of the pyramid closed, each with its practice with AI', (): void => {
+        renderInRouter(<ProfileSkillsSection />);
 
-        expect(within(radar).getAllByRole('link').map((link: HTMLElement): string | null => link.getAttribute('href'))).toEqual([
-            '/trayectoria/',
-            '/proyectos/',
-            '/proyectos/devflow/'
+        const skills: HTMLElement = screen.getByRole('region', { name: 'Perfil técnico · AI' });
+
+        expect(within(skills).getAllByRole('button', { expanded: false }).map(row => row.getAttribute('aria-label'))).toEqual([
+            LEAD_NAME,
+            'UX: UX dinámica',
+            PRODUCT_NAME,
+            'CALIDAD: TDD · revisión · diagnóstico',
+            'BACKEND: SDD · RAG · MCP · agentes'
         ]);
-        expect(within(radar).getByRole('link', { name: 'IA en el SDLC, 5 sobre 5: ver el proyecto DevFlow' })).toBeInTheDocument();
-        expect(within(radar).getByText('IA aplicada')).toBeInTheDocument();
-        expect(within(radar).queryByText(/\d/)).not.toBeInTheDocument();
+        expect(within(skills).getByText('base técnica')).toBeInTheDocument();
+        expect(within(skills).getByRole('link', { name: 'Ver todas las habilidades' })).toHaveAttribute('href', '/perfil/');
     });
 
-    it('leaves the radar out while there are no skills', (): void => {
-        renderInRouter(<ProfileIntroSection intro={{ headline: 'Backend e IA', summary: 'Resumen del perfil.' }} skills={[]} />);
+    it('opens a facet with a click, showing its discipline and its practice with AI, and closes it with another', (): void => {
+        renderInRouter(<ProfileSkillsSection />);
+        const product: HTMLElement = screen.getByRole('button', { name: PRODUCT_NAME });
 
-        expect(screen.queryByRole('group')).not.toBeInTheDocument();
+        fireEvent.click(product);
+
+        expect(product).toHaveAttribute('aria-expanded', 'true');
+        expect(product).toHaveAttribute('aria-controls', 'piramide-detalle');
+        expect(screen.getByRole('group', { name: 'PRODUCT: disciplina' })).toBeInTheDocument();
+        const ai = screen.getByRole('group', { name: 'PRODUCT: con AI' });
+        expect(within(ai).getByRole('heading', { name: 'Con AI' })).toBeInTheDocument();
+        expect(within(ai).getAllByRole('listitem').slice(-3).map(item => item.textContent)).toEqual([
+            'POC · Prototipar para probar una hipótesis',
+            'MVP · Acotar el flujo y probarlo con usuarios',
+            'Producción · Analizar uso y priorizar mejoras'
+        ]);
+        expect(screen.queryByText('base técnica')).toBeNull();
+
+        fireEvent.click(product);
+
+        expect(product).toHaveAttribute('aria-expanded', 'false');
+        expect(screen.queryByText('Producción · Analizar uso y priorizar mejoras')).toBeNull();
     });
 
-    it('presents each profile facet under «Qué hago», linked to its page', (): void => {
-        renderInRouter(<ProfileFacetsSection facets={[FACET]} />);
+    it('groups the Backend architectures as tags and keeps its heading outside the card', (): void => {
+        renderInRouter(<ProfileSkillsSection />);
+        fireEvent.click(screen.getByRole('button', { name: /^BACKEND:/ }));
 
-        expect(screen.getByRole('heading', { level: 2, name: 'Qué hago' })).toBeInTheDocument();
-        expect(screen.getByRole('link', { name: 'Backend' })).toHaveAttribute('href', '/perfil/backend/');
-        expect(screen.getByText(FACET.intro)).toBeInTheDocument();
+        const discipline = screen.getByRole('group', { name: 'BACKEND: disciplina' });
+        const tags = within(discipline).getByRole('list', { name: 'Arquitecturas' });
 
-        for (const highlight of FACET.highlights) {
-            expect(screen.getByText(highlight)).toBeInTheDocument();
-        }
+        expect(within(tags).getAllByRole('listitem').map(tag => tag.textContent)).toEqual(['distribuidas', 'transaccionales', 'eventos']);
+        expect(within(discipline).getByRole('heading', { name: 'BACKEND' }).closest('.fc-pyramid__card')).toBeNull();
+        expect(within(discipline).getByText('Servicios e integraciones')).toBeInTheDocument();
+    });
 
-        expect(screen.getAllByRole('heading', { level: 4 }).map((heading: HTMLElement): string => heading.textContent)).toEqual([
-            'Arquitectura',
-            'Tecnologías'
+    it('shows the AI practices and tags for Calidad', (): void => {
+        renderInRouter(<ProfileSkillsSection />);
+        fireEvent.click(screen.getByRole('button', { name: /^CALIDAD:/ }));
+
+        const ai = screen.getByRole('group', { name: 'CALIDAD: con AI' });
+        const tags = within(ai).getByRole('list', { name: 'Temas de AI' });
+
+        expect(within(ai).getByRole('heading', { name: 'IA para la calidad del software' })).toBeInTheDocument();
+        expect(within(tags).getAllByRole('listitem').map(tag => tag.textContent)).toEqual(['TDD', 'revisión asistida', 'diagnóstico']);
+        expect(within(ai).getByText('Revisión de cambios contra especificaciones')).toBeInTheDocument();
+    });
+
+    it('opens and closes a facet from the keyboard', (): void => {
+        renderInRouter(<ProfileSkillsSection />);
+        const lead: HTMLElement = screen.getByRole('button', { name: LEAD_NAME });
+
+        fireEvent.keyDown(lead, { key: 'Enter' });
+        expect(lead).toHaveAttribute('aria-expanded', 'true');
+        expect(screen.getByRole('group', { name: 'LEAD: con AI' })).toBeInTheDocument();
+
+        fireEvent.keyDown(lead, { key: 'a' });
+        expect(lead).toHaveAttribute('aria-expanded', 'true');
+
+        fireEvent.keyDown(lead, { key: ' ' });
+        expect(lead).toHaveAttribute('aria-expanded', 'false');
+
+        fireEvent.keyDown(lead, { key: ' ' });
+        fireEvent.keyDown(lead, { key: 'Escape' });
+        expect(lead).toHaveAttribute('aria-expanded', 'false');
+    });
+
+    it('closes the detail from its close control and returns focus to the facet', async (): Promise<void> => {
+        const user = userEvent.setup();
+        renderInRouter(<ProfileSkillsSection />);
+        const product: HTMLElement = screen.getByRole('button', { name: PRODUCT_NAME });
+
+        fireEvent.click(product);
+        fireEvent.click(screen.getByRole('button', { name: 'Cerrar el detalle' }));
+        expect(product).toHaveAttribute('aria-expanded', 'false');
+
+        fireEvent.click(product);
+        const close: HTMLElement = screen.getByRole('button', { name: 'Cerrar el detalle' });
+
+        close.focus();
+        await user.keyboard('{Enter}');
+        expect(product).toHaveAttribute('aria-expanded', 'false');
+        expect(product).toHaveFocus();
+    });
+
+    it('opens the full skills index from the pyramid and links directly to all subsections', async (): Promise<void> => {
+        const user = userEvent.setup();
+        renderRoute('/');
+
+        await user.click(await screen.findByRole('link', { name: 'Ver todas las habilidades' }));
+
+        const index: HTMLElement = await screen.findByRole('region', { name: 'Todas las habilidades' });
+        const cards: HTMLElement[] = within(index).getAllByRole('region');
+        expect(cards.map(card => within(card).getByRole('heading', { level: 2 }).textContent)).toEqual([
+            'Backend',
+            'Producto',
+            'Interfaces',
+            'IA',
+            'Liderazgo',
+            'Calidad'
+        ]);
+        expect(within(index).getAllByRole('listitem')).toHaveLength(18);
+        expect(index.querySelector('.fc-radar-chart__area')).toHaveAttribute(
+            'points',
+            '0,-120 62.35,-36 62.35,36 0,120 -83.14,48 -83.14,-48'
+        );
+        expect(within(index).getByRole('link', { name: 'Volver a la pirámide' })).toHaveAttribute('href', '/#habilidades');
+        expect(within(index).getByRole('link', { name: 'Calidad' })).toHaveAttribute('href', '/perfil/calidad/');
+
+        await user.click(within(index).getByRole('link', { name: 'Pruebas de integración' }));
+
+        const section: HTMLElement = await screen.findByRole('region', { name: 'Pruebas de integración' });
+        expect(section).toHaveAttribute('id', 'pruebas-de-integracion');
+    });
+
+    it('leaves out the skills when the profile has no pyramid', (): void => {
+        const { container } = renderInRouter(<ProfileSkillsSection pyramid={[]} />);
+
+        expect(container).toBeEmptyDOMElement();
+    });
+
+    it('restores the Qué hago content after the skills, with links to profile areas and evidence', async (): Promise<void> => {
+        renderRoute('/');
+
+        const section: HTMLElement = await screen.findByRole('region', { name: 'Qué hago' });
+        const headings: HTMLElement[] = screen.getAllByRole('heading', { level: 2 });
+
+        expect(headings.map(heading => heading.textContent)).toEqual(['Perfil técnico · AI', 'Qué hago']);
+        expect(section).toHaveAttribute('id', 'que-hago');
+        expect(screen.getByRole('region', { name: 'Perfil técnico · AI' })).toHaveAttribute('id', 'habilidades');
+        expect(within(section).getAllByRole('heading', { level: 3 }).map(heading => heading.textContent)).toEqual([
+            'Backend',
+            'Producto',
+            'Interfaces',
+            'IA',
+            'Liderazgo',
+            'Calidad'
         ]);
 
-        for (const facetList of FACET.lists) {
-            const list: HTMLElement = screen.getByRole('heading', { level: 4, name: facetList.title }).nextElementSibling as HTMLElement;
+        const backend: HTMLElement = within(section).getByRole('region', { name: 'Backend' });
+        expect(backend).toHaveTextContent('Desde 2019 construyo backend');
+        expect(within(backend).getByRole('link', { name: 'Backend' })).toHaveAttribute('href', '/perfil/backend/');
+        expect(within(backend).getByRole('link', { name: 'ledger con event sourcing' })).toHaveAttribute(
+            'href',
+            '/trayectoria/itti-wepa/cash-api/'
+        );
+        expect(within(backend).getByRole('heading', { level: 4, name: 'Tecnologías' })).toBeInTheDocument();
+        expect(within(backend).getByText('Java 21')).toBeInTheDocument();
 
-            expect(within(list).getAllByRole('listitem').map((item: HTMLElement): string => item.textContent)).toEqual(facetList.items);
-        }
+        const calidad: HTMLElement = within(section).getByRole('region', { name: 'Calidad' });
+        expect(within(calidad).getByRole('link', { name: /pruebas de integración con Testcontainers y LocalStack/ })).toHaveAttribute(
+            'href',
+            '/trayectoria/itti-wepa/pruebas-como-regla/#integracion'
+        );
     });
 
-    it('renders no «Qué hago» section while there are no facets', (): void => {
+    it('omits Qué hago when there are no profile areas', (): void => {
         const { container } = renderInRouter(<ProfileFacetsSection facets={[]} />);
 
         expect(container).toBeEmptyDOMElement();
+    });
+
+    it('opens the selected subsection and follows its evidence through the router', async (): Promise<void> => {
+        const user = userEvent.setup();
+        renderRoute('/perfil/');
+
+        await user.click(await screen.findByRole('link', { name: 'Arquitectura de sistemas' }));
+
+        const section: HTMLElement = await screen.findByRole('region', { name: 'Arquitectura de sistemas' });
+        expect(section).toHaveAttribute('id', 'arquitectura-de-sistemas');
+        expect(screen.getByRole('link', { name: 'Java y Spring Boot' })).toHaveAttribute(
+            'href',
+            '/proyectos/visto-bueno/#como-se-construye'
+        );
+        await user.click(within(section).getByRole('link', { name: 'ledger con event sourcing' }));
+        expect(await screen.findByRole('heading', { level: 1, name: 'Cash API: un ledger con event sourcing' })).toBeInTheDocument();
     });
 });

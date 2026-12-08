@@ -10,11 +10,12 @@ function canonicalHref(): string | undefined {
 
 describe('content pages', (): void => {
     it('renders a profile facet with its body and its metadata', async (): Promise<void> => {
-        renderRoute('/perfil/backend/', FIXTURE_SITE_ROUTES);
+        renderRoute('/perfil/backend/#arquitectura-de-sistemas', FIXTURE_SITE_ROUTES);
 
         expect(await screen.findByRole('heading', { level: 1, name: 'Backend' })).toBeInTheDocument();
         expect(screen.getByText('Cuerpo de la faceta backend.')).toBeInTheDocument();
-        expect(screen.getByRole('link', { name: 'Volver al perfil' })).toHaveAttribute('href', '/#que-hago');
+        expect(screen.getByRole('region', { name: 'Arquitectura de sistemas' })).toHaveAttribute('id', 'arquitectura-de-sistemas');
+        expect(screen.getByRole('link', { name: /Índice de habilidades/ })).toHaveAttribute('href', '/#habilidades');
         await waitFor((): void => expect(document.title).toBe('Backend · Franco Ojeda'));
         expect(canonicalHref()).toBe('https://francode-mza.github.io/perfil/backend/');
     });

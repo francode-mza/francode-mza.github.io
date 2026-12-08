@@ -21,6 +21,10 @@ describe('prerender and hydration', (): void => {
         const markup: string = await renderRouteMarkup('/');
 
         expect(markup).toContain('<h1 class="fc-profile__name" id="perfil-title">Franco Ojeda</h1>');
+        expect(markup).toContain('href="/perfil/"');
+        expect(markup).toContain('id="habilidades-titulo">Perfil técnico · AI</h2>');
+        expect(markup).toContain('aria-label="BACKEND: SDD · RAG · MCP · agentes"');
+        expect(markup).toContain('id="que-hago-titulo">Qué hago</h2>');
         expect(markup).not.toContain('<script');
     });
 
@@ -34,7 +38,10 @@ describe('prerender and hydration', (): void => {
         await expect(renderRouteMarkup('/', routes)).rejects.toThrow('Route / answered with a redirect instead of markup.');
     });
 
-    it.each([['/', 'Franco Ojeda'], ['/proyectos/visto-bueno/', 'Visto Bueno'], ['/trayectoria/', 'Trayectoria']])(
+    it.each([['/', 'Franco Ojeda'], ['/perfil/', 'Todas las habilidades'], ['/perfil/backend/', 'Backend'], [
+        '/proyectos/visto-bueno/',
+        'Visto Bueno'
+    ], ['/trayectoria/', 'Trayectoria']])(
         'hydrates the prerendered page %s without a hydration error',
         async (location: string, heading: string): Promise<void> => {
             const errors = vi.spyOn(console, 'error').mockImplementation((): void => undefined);
