@@ -1,6 +1,5 @@
 import type { ProfileFacetEntry } from '@features/profile/ui/content/ProfileFacetEntry';
 import type { ProfileFacetSection } from '@features/profile/ui/content/ProfileFacetEntry';
-import { PROFILE_INDEX_ANCHOR } from '@features/profile/ui/routes/profileRoutes';
 import type { RouteMetadata } from '@shared/seo/routeMetadata';
 import { useDocumentMetadata } from '@shared/seo/useDocumentMetadata';
 import { ContentArticle } from '@shared/ui/ContentArticle';
@@ -17,7 +16,7 @@ export function ProfileFacetPage({ facet, metadata }: ProfileFacetPageProps): Re
 
     return (
         <ContentArticle
-            back={{ label: 'Índice de habilidades', to: PROFILE_INDEX_ANCHOR }}
+            back={{ label: 'Índice de habilidades', to: '/#habilidades' }}
             backAtTop
             lead={facet.lead ?? facet.summary}
             title={facet.title}

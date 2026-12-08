@@ -8,9 +8,9 @@ import type { ReactElement } from 'react';
 import { MemoryRouter } from 'react-router-dom';
 import { describe, expect, it } from 'vitest';
 
-const PRODUCT_NAME: string = 'PRODUCT: POC → MVP → PRODUCCIÓN';
+const PRODUCT_NAME: string = 'PRODUCTO: POC → MVP → PRODUCCIÓN';
 
-const LEAD_NAME: string = 'LEAD: AI native';
+const LEAD_NAME: string = 'LEAD: IA nativa';
 
 function renderInRouter(node: ReactElement): ReturnType<typeof render> {
     return render(<MemoryRouter>{node}</MemoryRouter>);
@@ -52,20 +52,22 @@ describe('the home sections', (): void => {
         );
     });
 
-    it('draws the five facets of the pyramid closed, each with its practice with AI', (): void => {
+    it('draws the six facets of the pyramid closed, each with its practice with AI', (): void => {
         renderInRouter(<ProfileSkillsSection />);
 
-        const skills: HTMLElement = screen.getByRole('region', { name: 'Perfil técnico · AI' });
+        const skills: HTMLElement = screen.getByRole('region', { name: 'Perfil técnico · IA' });
 
         expect(within(skills).getAllByRole('button', { expanded: false }).map(row => row.getAttribute('aria-label'))).toEqual([
             LEAD_NAME,
             'UX: UX dinámica',
             PRODUCT_NAME,
             'CALIDAD: TDD · revisión · diagnóstico',
-            'BACKEND: SDD · RAG · MCP · agentes'
+            'BACKEND: SDD · RAG · integración',
+            'ARQUITECTURA: Criterio · alternativas'
         ]);
         expect(within(skills).getByText('base técnica')).toBeInTheDocument();
-        expect(within(skills).getByRole('link', { name: 'Ver todas las habilidades' })).toHaveAttribute('href', '/perfil/');
+        expect(within(skills).getByText('fundamento')).toBeInTheDocument();
+        expect(within(skills).queryByRole('link')).not.toBeInTheDocument();
     });
 
     it('opens a facet with a click, showing its discipline and its practice with AI, and closes it with another', (): void => {
@@ -76,9 +78,9 @@ describe('the home sections', (): void => {
 
         expect(product).toHaveAttribute('aria-expanded', 'true');
         expect(product).toHaveAttribute('aria-controls', 'piramide-detalle');
-        expect(screen.getByRole('group', { name: 'PRODUCT: disciplina' })).toBeInTheDocument();
-        const ai = screen.getByRole('group', { name: 'PRODUCT: con AI' });
-        expect(within(ai).getByRole('heading', { name: 'Con AI' })).toBeInTheDocument();
+        expect(screen.getByRole('group', { name: 'PRODUCTO: disciplina' })).toBeInTheDocument();
+        const ai = screen.getByRole('group', { name: 'PRODUCTO: con IA' });
+        expect(within(ai).getByRole('heading', { name: 'Con IA' })).toBeInTheDocument();
         expect(within(ai).getAllByRole('listitem').slice(-3).map(item => item.textContent)).toEqual([
             'POC · Prototipar para probar una hipótesis',
             'MVP · Acotar el flujo y probarlo con usuarios',
@@ -92,24 +94,46 @@ describe('the home sections', (): void => {
         expect(screen.queryByText('Producción · Analizar uso y priorizar mejoras')).toBeNull();
     });
 
-    it('groups the Backend architectures as tags and keeps its heading outside the card', (): void => {
+    it('shows the Backend service and AI development cards', (): void => {
         renderInRouter(<ProfileSkillsSection />);
         fireEvent.click(screen.getByRole('button', { name: /^BACKEND:/ }));
 
         const discipline = screen.getByRole('group', { name: 'BACKEND: disciplina' });
-        const tags = within(discipline).getByRole('list', { name: 'Arquitecturas' });
+        const tags = within(discipline).getByRole('list', { name: 'Desarrollo de servicios' });
+        const ai = screen.getByRole('group', { name: 'BACKEND: con IA' });
 
-        expect(within(tags).getAllByRole('listitem').map(tag => tag.textContent)).toEqual(['distribuidas', 'transaccionales', 'eventos']);
+        expect(within(tags).getAllByRole('listitem').map(tag => tag.textContent)).toEqual(['APIs', 'persistencia', 'integraciones']);
         expect(within(discipline).getByRole('heading', { name: 'BACKEND' }).closest('.fc-pyramid__card')).toBeNull();
-        expect(within(discipline).getByText('Servicios e integraciones')).toBeInTheDocument();
+        expect(within(discipline).getByText('Modelado de datos, consultas y transacciones')).toBeInTheDocument();
+        expect(within(ai).getByRole('heading', { name: 'Desarrollo e integración con IA' })).toBeInTheDocument();
+        expect(within(ai).getByText('Integración de modelos y validación de sus respuestas')).toBeInTheDocument();
+    });
+
+    it('opens the Architecture cards from the keyboard and shows who makes the decision', (): void => {
+        renderInRouter(<ProfileSkillsSection />);
+        const architecture = screen.getByRole('button', { name: 'ARQUITECTURA: Criterio · alternativas' });
+        fireEvent.keyDown(architecture, { key: 'Enter' });
+
+        const discipline = screen.getByRole('group', { name: 'ARQUITECTURA: disciplina' });
+        const tags = within(discipline).getByRole('list', { name: 'Diseño y evolución de sistemas' });
+        const ai = screen.getByRole('group', { name: 'ARQUITECTURA: con IA' });
+
+        expect(architecture).toHaveAttribute('aria-expanded', 'true');
+        expect(within(tags).getAllByRole('listitem').map(tag => tag.textContent)).toEqual(['dominio', 'microservicios', 'modernización']);
+        expect(within(discipline).getByText('Extracción incremental de monolitos')).toBeInTheDocument();
+        const note: HTMLElement = within(discipline).getByText('De 0 a 1 · Monolitos modulares con DDD');
+        expect(note.closest('.fc-pyramid__card')).toBeNull();
+        expect(within(ai).getByRole('heading', { name: 'Criterio arquitectónico con IA' })).toBeInTheDocument();
+        expect(within(ai).getByText('Tomo la decisión y dejo claros los motivos.')).toBeInTheDocument();
+        expect(within(ai).getByText(/construyo una base de conocimiento compartida/)).toBeInTheDocument();
     });
 
     it('shows the AI practices and tags for Calidad', (): void => {
         renderInRouter(<ProfileSkillsSection />);
         fireEvent.click(screen.getByRole('button', { name: /^CALIDAD:/ }));
 
-        const ai = screen.getByRole('group', { name: 'CALIDAD: con AI' });
-        const tags = within(ai).getByRole('list', { name: 'Temas de AI' });
+        const ai = screen.getByRole('group', { name: 'CALIDAD: con IA' });
+        const tags = within(ai).getByRole('list', { name: 'Temas de IA' });
 
         expect(within(ai).getByRole('heading', { name: 'IA para la calidad del software' })).toBeInTheDocument();
         expect(within(tags).getAllByRole('listitem').map(tag => tag.textContent)).toEqual(['TDD', 'revisión asistida', 'diagnóstico']);
@@ -122,7 +146,7 @@ describe('the home sections', (): void => {
 
         fireEvent.keyDown(lead, { key: 'Enter' });
         expect(lead).toHaveAttribute('aria-expanded', 'true');
-        expect(screen.getByRole('group', { name: 'LEAD: con AI' })).toBeInTheDocument();
+        expect(screen.getByRole('group', { name: 'LEAD: con IA' })).toBeInTheDocument();
 
         fireEvent.keyDown(lead, { key: 'a' });
         expect(lead).toHaveAttribute('aria-expanded', 'true');
@@ -153,51 +177,22 @@ describe('the home sections', (): void => {
         expect(product).toHaveFocus();
     });
 
-    it('opens the full skills index from the pyramid and links directly to all subsections', async (): Promise<void> => {
-        const user = userEvent.setup();
-        renderRoute('/');
-
-        await user.click(await screen.findByRole('link', { name: 'Ver todas las habilidades' }));
-
-        const index: HTMLElement = await screen.findByRole('region', { name: 'Todas las habilidades' });
-        const cards: HTMLElement[] = within(index).getAllByRole('region');
-        expect(cards.map(card => within(card).getByRole('heading', { level: 2 }).textContent)).toEqual([
-            'Backend',
-            'Producto',
-            'Interfaces',
-            'IA',
-            'Liderazgo',
-            'Calidad'
-        ]);
-        expect(within(index).getAllByRole('listitem')).toHaveLength(18);
-        expect(index.querySelector('.fc-radar-chart__area')).toHaveAttribute(
-            'points',
-            '0,-120 62.35,-36 62.35,36 0,120 -83.14,48 -83.14,-48'
-        );
-        expect(within(index).getByRole('link', { name: 'Volver a la pirámide' })).toHaveAttribute('href', '/#habilidades');
-        expect(within(index).getByRole('link', { name: 'Calidad' })).toHaveAttribute('href', '/perfil/calidad/');
-
-        await user.click(within(index).getByRole('link', { name: 'Pruebas de integración' }));
-
-        const section: HTMLElement = await screen.findByRole('region', { name: 'Pruebas de integración' });
-        expect(section).toHaveAttribute('id', 'pruebas-de-integracion');
-    });
-
     it('leaves out the skills when the profile has no pyramid', (): void => {
         const { container } = renderInRouter(<ProfileSkillsSection pyramid={[]} />);
 
         expect(container).toBeEmptyDOMElement();
     });
 
-    it('restores the Qué hago content after the skills, with links to profile areas and evidence', async (): Promise<void> => {
+    it('shows the Qué hago content after the skills, with working links to profile areas and evidence', async (): Promise<void> => {
+        const user = userEvent.setup();
         renderRoute('/');
 
         const section: HTMLElement = await screen.findByRole('region', { name: 'Qué hago' });
         const headings: HTMLElement[] = screen.getAllByRole('heading', { level: 2 });
 
-        expect(headings.map(heading => heading.textContent)).toEqual(['Perfil técnico · AI', 'Qué hago']);
+        expect(headings.map(heading => heading.textContent)).toEqual(['Perfil técnico · IA', 'Qué hago']);
         expect(section).toHaveAttribute('id', 'que-hago');
-        expect(screen.getByRole('region', { name: 'Perfil técnico · AI' })).toHaveAttribute('id', 'habilidades');
+        expect(screen.getByRole('region', { name: 'Perfil técnico · IA' })).toHaveAttribute('id', 'habilidades');
         expect(within(section).getAllByRole('heading', { level: 3 }).map(heading => heading.textContent)).toEqual([
             'Backend',
             'Producto',
@@ -222,27 +217,14 @@ describe('the home sections', (): void => {
             'href',
             '/trayectoria/itti-wepa/pruebas-como-regla/#integracion'
         );
+
+        await user.click(within(backend).getByRole('link', { name: 'Backend' }));
+        expect(await screen.findByRole('heading', { level: 1, name: 'Backend' })).toBeInTheDocument();
     });
 
     it('omits Qué hago when there are no profile areas', (): void => {
         const { container } = renderInRouter(<ProfileFacetsSection facets={[]} />);
 
         expect(container).toBeEmptyDOMElement();
-    });
-
-    it('opens the selected subsection and follows its evidence through the router', async (): Promise<void> => {
-        const user = userEvent.setup();
-        renderRoute('/perfil/');
-
-        await user.click(await screen.findByRole('link', { name: 'Arquitectura de sistemas' }));
-
-        const section: HTMLElement = await screen.findByRole('region', { name: 'Arquitectura de sistemas' });
-        expect(section).toHaveAttribute('id', 'arquitectura-de-sistemas');
-        expect(screen.getByRole('link', { name: 'Java y Spring Boot' })).toHaveAttribute(
-            'href',
-            '/proyectos/visto-bueno/#como-se-construye'
-        );
-        await user.click(within(section).getByRole('link', { name: 'ledger con event sourcing' }));
-        expect(await screen.findByRole('heading', { level: 1, name: 'Cash API: un ledger con event sourcing' })).toBeInTheDocument();
     });
 });

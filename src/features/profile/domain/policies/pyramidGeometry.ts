@@ -61,8 +61,9 @@ export const PYRAMID_ROWS: readonly PyramidRow[] = [
     { end: 0.34, headlineSize: 14, labelSize: 17, start: 0, text: 0.25 },
     { end: 0.505, headlineSize: 12, labelSize: 17, start: 0.34, text: 0.45 },
     { end: 0.67, headlineSize: 12, labelSize: 17, start: 0.505, text: 0.6 },
-    { end: 0.84, headlineSize: 12, labelSize: 19, start: 0.67, text: 0.765 },
-    { end: 1, headlineSize: 14, labelSize: 19, start: 0.84, text: 0.915 }
+    { end: 0.78, headlineSize: 12, labelSize: 19, start: 0.67, text: 0.725 },
+    { end: 0.89, headlineSize: 14, labelSize: 19, start: 0.78, text: 0.835 },
+    { end: 1, headlineSize: 14, labelSize: 19, start: 0.89, text: 0.945 }
 ];
 
 export const APEX_HEADLINE_POSITIONS: readonly number[] = [0.205, 0.285];

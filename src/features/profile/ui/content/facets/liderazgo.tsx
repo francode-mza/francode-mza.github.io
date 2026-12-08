@@ -63,7 +63,6 @@ export const LIDERAZGO: ProfileFacetEntry = {
             title: 'Responsabilidades'
         }]
     },
-    score: 4,
     sections: [{
         Body: (): ReactElement => (
             <p>

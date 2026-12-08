@@ -37,7 +37,6 @@ export const CALIDAD: ProfileFacetEntry = {
         intro: 'Defino cómo verificar un cambio y acompaño al equipo en el diseño y la ejecución de las pruebas.',
         lists: [{ items: ['JUnit', 'Mockito', 'Jest', 'Testcontainers', 'LocalStack'], title: 'Herramientas' }]
     },
-    score: 4,
     sections: [{
         Body: (): ReactElement => (
             <p>

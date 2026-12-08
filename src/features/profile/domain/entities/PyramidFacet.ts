@@ -1,6 +1,7 @@
 export interface PyramidFacet {
     readonly aiTags: readonly string[];
     readonly aiTitle?: string;
+    readonly disciplineNote?: string;
     readonly disciplineTags: { readonly label: string; readonly tags: readonly string[]; };
     readonly headline: readonly string[];
     readonly level: string;

@@ -78,11 +78,8 @@ describe('site route helpers', (): void => {
         expect(createProjectRoutes([])).toEqual([]);
     });
 
-    it('builds the full skills index and one page per profile facet', (): void => {
-        expect(createProfileRoutes([FACET]).map((route: SiteRoute): string => route.metadata.path)).toEqual([
-            '/perfil/',
-            '/perfil/backend/'
-        ]);
+    it('builds one page per profile facet', (): void => {
+        expect(createProfileRoutes([FACET]).map((route: SiteRoute): string => route.metadata.path)).toEqual(['/perfil/backend/']);
         expect(createProfileRoutes([])).toEqual([]);
     });
 

@@ -43,12 +43,12 @@ describe('pyramid geometry', (): void => {
 
     it('places one item per row and leaves out what does not fit', (): void => {
         expect(placeOnRows(['a', 'b']).map(({ index, item }) => [index, item])).toEqual([[0, 'a'], [1, 'b']]);
-        expect(placeOnRows(['a', 'b', 'c', 'd', 'e', 'f'])).toHaveLength(PYRAMID_ROWS.length);
+        expect(placeOnRows(['a', 'b', 'c', 'd', 'e', 'f', 'g']).map(({ item }) => item)).toEqual(['a', 'b', 'c', 'd', 'e', 'f']);
     });
 
     it('stacks at most two headline lines on the apex', (): void => {
-        expect(apexHeadlineLines(['AI', 'native', 'extra']).map(line => line.text)).toEqual(['AI', 'native']);
-        expect(apexHeadlineLines(['AI'])).toEqual([{ position: 0.205, text: 'AI' }]);
+        expect(apexHeadlineLines(['IA', 'nativa', 'extra']).map(line => line.text)).toEqual(['IA', 'nativa']);
+        expect(apexHeadlineLines(['IA'])).toEqual([{ position: 0.205, text: 'IA' }]);
     });
 
     it('groups consecutive rows of a level and divides the rows that share one', (): void => {

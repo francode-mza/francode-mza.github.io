@@ -24,7 +24,6 @@ export const INTERFACES: ProfileFacetEntry = {
         intro: 'Diseño e implemento interfaces web con foco en la tarea que quiere completar cada persona.',
         lists: [{ items: ['React', 'TypeScript', 'Next.js'], title: 'Tecnologías' }]
     },
-    score: 3,
     sections: [{
         Body: (): ReactElement => (
             <p>

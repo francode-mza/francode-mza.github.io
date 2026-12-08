@@ -66,7 +66,6 @@ export const IA: ProfileFacetEntry = {
             title: 'Prácticas'
         }]
     },
-    score: 5,
     sections: [{
         Body: (): ReactElement => (
             <p>

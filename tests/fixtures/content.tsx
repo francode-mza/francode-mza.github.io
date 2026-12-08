@@ -16,7 +16,6 @@ export const FACET: ProfileFacetEntry = {
         intro: 'Construyo backend en Java y Spring Boot.',
         lists: [{ items: ['Microservicios', 'Diseño orientado a eventos'], title: 'Arquitectura' }]
     },
-    score: 5,
     sections: [{
         Body: (): ReactElement => <p>Cuerpo de la faceta backend.</p>,
         slug: 'arquitectura-de-sistemas',

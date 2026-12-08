@@ -81,7 +81,6 @@ export const BACKEND: ProfileFacetEntry = {
             title: 'Tecnologías'
         }]
     },
-    score: 5,
     sections: [{
         Body: (): ReactElement => (
             <>

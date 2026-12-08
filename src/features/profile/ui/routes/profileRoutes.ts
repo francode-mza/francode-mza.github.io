@@ -8,31 +8,8 @@ import { createElement } from 'react';
 
 export const PROFILE_FACET_PAGE_MODULE: string = 'src/features/profile/ui/pages/ProfileFacetPage.tsx';
 
-export const PROFILE_INDEX_PAGE_MODULE: string = 'src/features/profile/ui/pages/ProfileIndexPage.tsx';
-
-export const PROFILE_INDEX_PATH: string = '/perfil/';
-
-export const PROFILE_INDEX_ANCHOR: string = '/#habilidades';
-
 export function profileFacetPath(slug: string): string {
-    return `${PROFILE_INDEX_PATH}${slug}/`;
-}
-
-function createIndexRoute(facets: readonly ProfileFacetEntry[]): SiteRoute {
-    const metadata: RouteMetadata = publishedPageMetadata(
-        PROFILE_INDEX_PATH,
-        'Todas las habilidades',
-        'Explorá las áreas del perfil de Franco Ojeda y accedé a sus subsecciones desde un solo lugar.'
-    );
-
-    return {
-        loadPage: async (): Promise<ReactElement> => {
-            const pageModule = await import('@features/profile/ui/pages/ProfileIndexPage');
-            return createElement(pageModule.ProfileIndexPage, { facets, metadata });
-        },
-        metadata,
-        pageModule: PROFILE_INDEX_PAGE_MODULE
-    };
+    return `/perfil/${slug}/`;
 }
 
 function createFacetRoute(facet: ProfileFacetEntry): SiteRoute {
@@ -49,5 +26,5 @@ function createFacetRoute(facet: ProfileFacetEntry): SiteRoute {
 }
 
 export function createProfileRoutes(facets: readonly ProfileFacetEntry[] = PROFILE_FACETS): readonly SiteRoute[] {
-    return facets.length === 0 ? [] : [createIndexRoute(facets), ...facets.map(createFacetRoute)];
+    return facets.map(createFacetRoute);
 }

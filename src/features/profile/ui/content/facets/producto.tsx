@@ -60,7 +60,6 @@ export const PRODUCTO: ProfileFacetEntry = {
             title: 'Fases'
         }]
     },
-    score: 3,
     sections: [{
         Body: (): ReactElement => (
             <p>

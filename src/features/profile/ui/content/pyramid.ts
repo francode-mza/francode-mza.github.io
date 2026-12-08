@@ -4,7 +4,7 @@ export const PROFILE_PYRAMID: readonly PyramidFacet[] = [{
     aiTags: ['contexto', 'delegación', 'verificación'],
     aiTitle: 'Liderazgo con IA',
     disciplineTags: { label: 'Responsabilidades', tags: ['dirección', 'equipo', 'criterio'] },
-    headline: ['AI', 'native'],
+    headline: ['IA', 'nativa'],
     level: 'alcance',
     practices: [
         'Construir una cultura de IA en el equipo, compartiendo prácticas y aprendizajes',
@@ -54,7 +54,7 @@ export const PROFILE_PYRAMID: readonly PyramidFacet[] = [{
         'Recorte de la primera oferta comercial',
         'Diseño del primer uso con menos pasos'
     ],
-    title: 'PRODUCT'
+    title: 'PRODUCTO'
 }, {
     aiTags: ['TDD', 'revisión asistida', 'diagnóstico'],
     aiTitle: 'IA para la calidad del software',
@@ -70,12 +70,40 @@ export const PROFILE_PYRAMID: readonly PyramidFacet[] = [{
     subsections: ['Invariantes de negocio', 'Pruebas de contratos e integración', 'Observabilidad en producción'],
     title: 'CALIDAD'
 }, {
-    aiTags: ['SDD', 'RAG', 'MCP', 'agentes'],
-    disciplineTags: { label: 'Arquitecturas', tags: ['distribuidas', 'transaccionales', 'eventos'] },
-    headline: ['SDD · RAG · MCP · agentes'],
+    aiTags: ['SDD', 'RAG', 'salidas estructuradas'],
+    aiTitle: 'Desarrollo e integración con IA',
+    disciplineTags: { label: 'Desarrollo de servicios', tags: ['APIs', 'persistencia', 'integraciones'] },
+    headline: ['SDD · RAG · integración'],
     level: 'base técnica',
-    practices: ['Reingeniería de sistemas legacy', 'Definición de especificaciones para los agentes'],
+    practices: [
+        'Especificaciones y criterios de aceptación para el desarrollo con agentes',
+        'Recuperación y preparación de contexto para los modelos',
+        'Integración de modelos y validación de sus respuestas'
+    ],
     slug: 'backend',
-    subsections: ['Servicios e integraciones', 'Modernización de plataformas'],
+    subsections: [
+        'Contratos de API, validación y manejo de errores',
+        'Modelado de datos, consultas y transacciones',
+        'Integraciones síncronas y asíncronas'
+    ],
     title: 'BACKEND'
+}, {
+    aiTags: ['contraste', 'evaluación', 'documentación'],
+    aiTitle: 'Criterio arquitectónico con IA',
+    disciplineNote: 'De 0 a 1 · Monolitos modulares con DDD',
+    disciplineTags: { label: 'Diseño y evolución de sistemas', tags: ['dominio', 'microservicios', 'modernización'] },
+    headline: ['Criterio · alternativas'],
+    level: 'fundamento',
+    practices: [
+        'Desafío mis ideas con IA y estudio alternativas.',
+        'Tomo la decisión y dejo claros los motivos.',
+        'Preparo documentación para cada audiencia y construyo una base de conocimiento compartida.'
+    ],
+    slug: 'arquitectura',
+    subsections: [
+        'Límites del dominio y propiedad de los datos',
+        'Sistemas transaccionales orientados a eventos',
+        'Extracción incremental de monolitos'
+    ],
+    title: 'ARQUITECTURA'
 }];

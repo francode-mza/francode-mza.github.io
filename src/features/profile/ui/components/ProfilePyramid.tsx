@@ -90,17 +90,25 @@ function PyramidTags({ label, tags }: PyramidTagsProps): ReactElement {
     );
 }
 
-const CARD_HEADER_HEIGHT: number = 26;
+const CARD_HEADER_HEIGHT: number = 32;
 
 function estimateListLines(items: readonly string[], width: number): number {
     return items.reduce((lines: number, item: string): number => lines + Math.ceil(textWidth(item, 13) / width), 0);
 }
 
+function estimateTagsWidth(tags: readonly string[]): number {
+    return textWidth(tags.join(''), 12) + 17 * tags.length - 5;
+}
+
 function PyramidDetail({ facet, onClose, row }: PyramidDetailProps): ReactElement {
-    const tags = facet.disciplineTags;
+    const { disciplineNote, disciplineTags: tags } = facet;
     const disciplineLines: number = estimateListLines(facet.subsections, 188);
-    const leftHeight: number = Math.max(164 + 20 * facet.subsections.length, 135 + 18 * disciplineLines);
-    const aiTagWidth: number = textWidth(facet.aiTags.join(''), 12) + 17 * facet.aiTags.length - 5;
+    const extraLabelLines: number = estimateListLines([tags.label], 202) - 1;
+    const extraTagRows: number = Math.max(0, Math.ceil(estimateTagsWidth(tags.tags) / 202) - 1);
+    const noteHeight: number = disciplineNote === undefined ? 0 : 8 + 17 * Math.ceil(textWidth(disciplineNote, 12) / 188);
+    const leftHeight: number = Math.max(164 + 20 * facet.subsections.length, 135 + 18 * disciplineLines) + 21 * extraLabelLines
+        + 28 * extraTagRows + noteHeight;
+    const aiTagWidth: number = estimateTagsWidth(facet.aiTags);
     const practiceLines: number = estimateListLines(facet.practices, 215);
     const rightHeight: number = (aiTagWidth > 234 ? 115 : 79) + Math.max(33 * facet.practices.length, 18 * practiceLines);
 
@@ -119,14 +127,15 @@ function PyramidDetail({ facet, onClose, row }: PyramidDetailProps): ReactElemen
                         {facet.subsections.map((item: string): ReactElement => <li key={item}>{item}</li>)}
                     </ul>
                 </div>
+                {disciplineNote !== undefined && <p className='fc-pyramid__note'>{disciplineNote}</p>}
             </PyramidCard>
-            <PyramidCard box={cardBox('right', row, rightHeight, CARD_HEADER_HEIGHT)} label={facet.title + ': con AI'} side='right'>
+            <PyramidCard box={cardBox('right', row, rightHeight, CARD_HEADER_HEIGHT)} label={facet.title + ': con IA'} side='right'>
                 <div className='fc-pyramid__card-header'>
-                    <h3 className='fc-pyramid__detail-title fc-pyramid__detail-title--ai'>{facet.aiTitle ?? 'Con AI'}</h3>
+                    <h3 className='fc-pyramid__detail-title fc-pyramid__detail-title--ai'>{facet.aiTitle ?? 'Con IA'}</h3>
                     <button aria-label='Cerrar el detalle' className='fc-pyramid__close' onClick={onClose} type='button'>[x]</button>
                 </div>
                 <div className='fc-pyramid__card fc-pyramid__card--ai'>
-                    <PyramidTags label='Temas de AI' tags={facet.aiTags} />
+                    <PyramidTags label='Temas de IA' tags={facet.aiTags} />
                     <ul className='fc-pyramid__items'>
                         {facet.practices.map((practice: string): ReactElement => <li key={practice}>{practice}</li>)}
                     </ul>
@@ -166,7 +175,7 @@ export function ProfilePyramid({ facets }: ProfilePyramidProps): ReactElement {
     return (
         <div className='fc-pyramid__frame'>
             <svg
-                aria-label='Pirámide de perfil: cada faceta con su disciplina y su práctica con AI'
+                aria-label='Pirámide de perfil: cada faceta con su disciplina y su práctica con IA'
                 className='fc-pyramid__chart'
                 ref={chart}
                 role='group'

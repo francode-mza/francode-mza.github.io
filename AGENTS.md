@@ -63,23 +63,10 @@ Taken on 2026-12-03, replacing the masterPortfolio look while keeping its struct
   hacker.css, The Monospace Web) were references for the palette only; their classless sheets are not imported, since
   they would style elements outside the `fc-` classes.
 
-Taken on 2026-12-03, adding a chart to the home:
-
-- **Skills radar**: the profile intro shows, beside the owner's name, a radar of the owner's skills, self-assessed from
-  1 to 5. The chart is inline SVG in the prerendered markup and uses the site's tokens. The trace glows with
-  `--fc-glow-trace`. The owner supplies the scores independently of the career entries.
-
-Taken on 2026-12-03, simplifying the radar:
-
-- **Radar without numbers**: the scale goes from 10 to 5 (each score halved and rounded up) and the chart shows no
-  number: each level has its own ring, so a vertex sits on the ring of its score. The score stays in each label's
-  accessible name («Backend, 5 sobre 5»).
-
 Taken on 2026-12-03, adding diagrams to the content:
 
-- **Diagrams**: a project or a contribution may explain itself with diagrams. They are the second exception to «no
-  images, no illustrations», under the same terms as the radar: inline SVG in the prerendered markup, no script, no
-  animation, only the site's tokens. They follow one line, drawn by `src/shared/ui/Diagram.tsx` from a typed
+- **Diagrams**: a project or a contribution may explain itself with diagrams drawn as inline SVG in the prerendered
+  markup. They are static and use the site's tokens. `src/shared/ui/Diagram.tsx` draws them from a typed
   definition: green on black, square corners, the monospace stack, arrows in the accent colour. A box says what it is
   by its stroke, never by colour alone: bold for the person, dashed for the model, solid for code that runs on its own,
   dotted for files and data; filled marks a result. When the strokes carry that meaning the diagram has an HTML
@@ -87,35 +74,38 @@ Taken on 2026-12-03, adding diagrams to the content:
   diagram keeps its size and its frame scrolls sideways, rather than shrinking the text out of reading range. A diagram
   that comes from a project's own documentation keeps its content; the conversion changes only its look.
 
-Taken on 2026-12-07, making the radar the profile index:
+Taken on 2026-12-07, refining the home presentation:
 
-- **Navigation by skill**: the home shows a short presentation and a hexagonal index, with Backend (5), Producto
-  (3), Interfaces (3), IA (5), Liderazgo (4) and Calidad (4) clockwise from the top. Each axis opens a panel with the
-  area page and its subsections. The axis has a small CSS chevron. Hover previews the panel on desktop, and the native
-  disclosure works with a click, tap or keyboard activation. At narrow widths the panel fits below the chart.
-- **Full skills index**: the home chart and its «Ver todas» label open `/perfil/`, which shows the same hexagon with all
-  six areas and their subsection links visible. Wide screens arrange the panels around the chart; narrow screens show
-  them after it in reading order. The home puts Proyectos and Trayectoria beside GitHub and LinkedIn using the same
-  navigation entries as the header.
-- **«Qué hago» on the home**: after the introduction and skills, the six areas have an overview with a short
-  introduction, evidence-linked highlights and grouped terms. The overview uses the same area order and destinations
-  as the radar.
+- **Introduction links**: the home puts Proyectos and Trayectoria beside GitHub and LinkedIn using the same navigation
+  entries as the header.
 - **Evidence in the prose**: when a profile sentence names a pattern, practice or concrete result, link the relevant
   phrase to its evidence in a project or career contribution. Use a section anchor when it brings the reader closer
   to the supporting passage.
 
 Taken on 2026-12-07, putting the profile pyramid on the home:
 
-- **Profile pyramid on the home**: the «Perfil técnico · AI» section (`#habilidades`) draws the profile as a square-based
-  pyramid seen in perspective, with five facets stacked from the apex (LEAD; UX over PRODUCT; CALIDAD over BACKEND).
-  The left face is the discipline and the right face the practice with AI, one line per facet (the apex stacks «AI
-  native»). Each facet is a row across both faces. Activating it opens two cards connected to the selected row. The discipline is on the
+- **Profile pyramid on the home**: the «Perfil técnico · IA» section (`#habilidades`) draws the profile as a square-based
+  pyramid seen in perspective, with facets stacked from the apex.
+  The left face is the discipline and the right face the practice with AI, one line per facet (the apex stacks «IA
+  nativa»). Each facet is a row across both faces. Activating it opens two cards connected to the selected row. The discipline is on the
   left and the practices with AI are on the right. Each side has a heading above the card, outlined tags and a short list.
   Their content is `ui/content/pyramid.ts`, and
   `tests/unit/features/profile/pyramid.spec.ts` checks that every label and headline fits its row with the same 0.6
-  character rule as the diagrams. It replaced the hexagon on the home: the introduction sits above it in two columns
-  and the pyramid takes the full width. The hexagon remains only on `/perfil/`, and «Qué hago» still follows the six
-  areas until it is aligned with the five facets. On a narrow screen the pyramid's frame scrolls sideways.
+  character rule as the diagrams. The introduction sits above it in two columns and the pyramid takes the full width.
+  On a narrow screen the pyramid's frame scrolls sideways.
+
+Taken on 2026-12-08, adding Architecture to the pyramid:
+
+- **Architecture at the base**: the pyramid has six rows, with ARQUITECTURA below BACKEND. Architecture covers domain
+  boundaries, transactional systems and incremental modernization. A note below the discipline card highlights modular
+  monoliths with DDD for building from zero to one. Its AI card describes how the owner challenges ideas,
+  studies alternatives, makes decisions and documents them for each audience in a shared knowledge base. Backend covers
+  service development, persistence, integrations and development with AI.
+
+Taken on 2026-12-08, consolidating the profile on the home:
+
+- **Profile on the home**: the presentation and the pyramid are followed by «Qué hago», with six areas and links to
+  their detail pages. The separate skills index at `/perfil/` was retired.
 
 ## Stack and commands
 
@@ -176,17 +166,17 @@ There are three features, each a slice of the site:
 
 | Feature    | Section     | Routes                                                                                   |
 | ---------- | ----------- | ---------------------------------------------------------------------------------------- |
-| `profile`  | Perfil      | `/perfil/` for the full index, `/perfil/<faceta>/` per area with `#<subseccion>` anchors |
+| `profile`  | Perfil      | `/perfil/<faceta>/` per area with `#<subseccion>` anchors                                |
 | `projects` | Proyectos   | `/proyectos/`, and `/proyectos/<proyecto>/` per project                                  |
 | `career`   | Trayectoria | `/trayectoria/`, and `/trayectoria/<experiencia>/<aporte>/` per contribution with a body |
 
-Each feature exposes, from its `index.ts` (re-exports only), its route builder (`create<Feature>Routes`) and, when it
-has them, its navigation builder (projects and career, whose listing pages the header links) and its home section
-(profile). Nothing else of a feature is imported from outside it.
+All features expose their route builder (`create<Feature>Routes`) through `index.ts`. Projects and career also expose
+their navigation builders, and profile exposes its home sections. These entry modules hold only re-exports and define
+the public surface of each feature.
 
-The home is a composition point. `src/app/home/HomePage.tsx` renders the exported profile intro, which owns the
-page's only `h1`, the owner's name, the brief presentation and the skills index beside it. The exported profile
-facets section follows it and owns «Qué hago».
+The home is a composition point. `src/app/home/HomePage.tsx` renders the profile intro, which owns the page's only
+`h1`, the owner's name, the brief presentation and its navigation links. The pyramid follows the intro, followed by
+the profile facets section «Qué hago».
 
 A section with no content renders nothing, its routes are not built and its navigation link does not appear: an empty
 feature leaves no trace on the published site.
@@ -213,9 +203,9 @@ hidden singletons.
 
 Content is typed TypeScript and TSX, never fetched or parsed: there is no Markdown and no MDX.
 
-- **Where**: under the owning feature's `ui/content/`. The list that publishes it is one file per feature
-  (`facets.ts`, `projects.ts`, `experiences.ts`), in display order; each entry may live in its own file
-  (`ui/content/projects/<slug>.tsx`) and be imported into the list. The profile intro is `ui/content/intro.tsx`.
+- **Where**: under the owning feature's `ui/content/`. `projects.ts` and `experiences.ts` publish their entries in
+  display order. Each entry may live in its own file (`ui/content/projects/<slug>.tsx`) and be imported into the list.
+  The profile intro is `ui/content/intro.tsx`, the pyramid is `ui/content/pyramid.ts` and the area list is `ui/content/facets.ts`.
 - **Shape**: the domain entity holds the data (`slug`, `title`, `summary`…; for experiences `organization`, `role`,
   `start`, `end`; for projects `kind`, `product`, `research` or `method`, shown as «Producto», «I+D» or «Método»); the content entry adds
   `Body`, a component with the long text. A contribution without `Body` is listed but has no page. The projects page
@@ -225,17 +215,11 @@ Content is typed TypeScript and TSX, never fetched or parsed: there is no Markdo
 - **Project cards**: a project's card shows its `title`, its `vertical` (the industry it serves, in the startup term:
   PropTech, EdTech, HRTech, DevTools; one word of at most 12 characters) and its `summary`. The project page's eyebrow
   reads «Proyecto · <kind> · <vertical>». `tests/unit/features/projects/projects.spec.ts` pins the vertical.
-- **Profile areas**: `ui/content/facets.ts` lists the axes in drawing order. Each `ProfileFacetEntry` has a title of up
-  to 13 characters, a whole `score` from 1 to `SKILL_SCORE_MAX` (5) and ordered `sections` with a slug, title and
-  `Body` each. The same section definition provides the label and anchor for the index link and the heading and body
-  on the destination page. The entry's `overview` provides the introduction, linked highlights and lists for
-  «Qué hago». `tests/unit/features/profile/skills.spec.ts` and `tests/unit/features/profile/facets.spec.tsx`
-  pin the index and the content shape.
-- **Skills radar geometry**: `domain/policies/skillRadar.ts` rounds every coordinate to two decimals so the prerender
-  and the browser print the same markup. The chart, native disclosures and all their links are prerendered.
-- **`summary`** is both the text of the entry's card (a project or an experience on its listing page; a facet's page
-  lead) and the page's meta description. A facet may provide a `lead` with inline evidence links. The `summary` stays within 160
-  characters; titles stay short enough that `<title> · Franco Ojeda` fits in 65.
+- **Profile areas**: each `ProfileFacetEntry` provides the introduction, evidence-linked highlights and lists for
+  «Qué hago». Its ordered `sections` provide the anchor, title and `Body` of each subsection on the detail page.
+  `tests/unit/features/profile/facets.spec.tsx` checks the anchors and evidence links.
+- **`summary`** provides the listing text and, for entries with a page, its meta description. A summary stays within
+  160 characters. Titles stay short enough that `<title> · Franco Ojeda` fits in 65.
 - **`Body`** is plain semantic JSX: `<p>`, `<h2>`, `<ul>`, `<ol>`, `<a>`, `<strong>`, `<em>`, `<code>`, and
   `<Diagram>`. No classes and no inline styles: `.fc-article__body` styles its children. Internal links use React
   Router's `Link`.
@@ -278,9 +262,9 @@ slash, valid slugs, title and description lengths, and page modules that exist. 
 - Pages are lazy route modules; `main.tsx` resolves the lazy routes of the current location before rendering, so a
   prerendered page hydrates without a loading flash.
 - A base `*` route renders `NotFoundPage`, and `RouteErrorBoundary` handles route errors. Both are non-indexable.
-- The header navigation (`SITE_NAVIGATION`) is the concatenation of each feature's navigation builder, which links its
-  listing page by path (`/proyectos/`); the owner's name in the header links the home. A page that returns to a home
-  section links it by anchor. Profile pages return to `/#habilidades`, and `/#que-hago` reaches the home overview.
+- The header navigation (`SITE_NAVIGATION`) concatenates the projects and career navigation builders, which link
+  their listing pages by path. The owner's name in the header links the home. `/#habilidades` reaches the pyramid,
+  and `/#que-hago` reaches the overview.
 
 ## SEO and prerendering
 

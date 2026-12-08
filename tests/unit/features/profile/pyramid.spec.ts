@@ -14,8 +14,8 @@ import { describe, expect, it } from 'vitest';
 const placed: readonly PlacedItem<PyramidFacet>[] = placeOnRows(PROFILE_PYRAMID);
 
 describe('the profile pyramid', (): void => {
-    it('stacks the five facets from the apex down', (): void => {
-        expect(PROFILE_PYRAMID.map(facet => facet.title)).toEqual(['LEAD', 'UX', 'PRODUCT', 'CALIDAD', 'BACKEND']);
+    it('stacks the six facets from the apex down to Architecture', (): void => {
+        expect(PROFILE_PYRAMID.map(facet => facet.title)).toEqual(['LEAD', 'UX', 'PRODUCTO', 'CALIDAD', 'BACKEND', 'ARQUITECTURA']);
         expect(PROFILE_PYRAMID).toHaveLength(PYRAMID_ROWS.length);
         expect(new Set(PROFILE_PYRAMID.map(facet => facet.slug)).size).toBe(PROFILE_PYRAMID.length);
     });

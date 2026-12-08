@@ -14,21 +14,6 @@ section.fc-pyramid {
     overflow-x: auto;
 }
 
-.fc-pyramid__overview {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-    min-height: 44px;
-    color: var(--fc-color-accent-strong);
-    font-size: 0.8125rem;
-    text-underline-offset: 0.2em;
-}
-
-.fc-pyramid__overview::after {
-    content: '→' / '';
-}
-
 .fc-pyramid__chart {
     display: block;
     width: 100%;
@@ -156,7 +141,7 @@ section.fc-pyramid {
     align-items: center;
     justify-content: space-between;
     flex: none;
-    height: 26px;
+    height: 32px;
     padding-inline: 14px 8px;
 }
 
@@ -186,6 +171,23 @@ section.fc-pyramid {
 
 .fc-pyramid__card--ai {
     border-color: var(--fc-color-accent);
+}
+
+.fc-pyramid__note {
+    display: grid;
+    grid-template-columns: max-content 1fr;
+    gap: 7px;
+    flex: none;
+    margin: 8px 14px 0;
+    color: var(--fc-color-ink);
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 17px;
+}
+
+.fc-pyramid__note::before {
+    color: var(--fc-color-accent-strong);
+    content: '*' / '';
 }
 
 .fc-pyramid__items {
