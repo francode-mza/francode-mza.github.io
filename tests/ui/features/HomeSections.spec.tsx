@@ -10,7 +10,7 @@ import { describe, expect, it } from 'vitest';
 
 const PRODUCT_NAME: string = 'PRODUCTO: POC → MVP → PRODUCCIÓN';
 
-const LEAD_NAME: string = 'LEAD: IA nativa';
+const LEAD_NAME: string = 'LEAD: AI native';
 
 function renderInRouter(node: ReactElement): ReturnType<typeof render> {
     return render(<MemoryRouter>{node}</MemoryRouter>);

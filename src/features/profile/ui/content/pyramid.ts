@@ -4,7 +4,7 @@ export const PROFILE_PYRAMID: readonly PyramidFacet[] = [{
     aiTags: ['contexto', 'delegación', 'verificación'],
     aiTitle: 'Liderazgo con IA',
     disciplineTags: { label: 'Responsabilidades', tags: ['dirección', 'equipo', 'criterio'] },
-    headline: ['IA', 'nativa'],
+    headline: ['AI', 'native'],
     level: 'alcance',
     practices: [
         'Construir una cultura de IA en el equipo, compartiendo prácticas y aprendizajes',

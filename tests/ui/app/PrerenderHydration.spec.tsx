@@ -23,7 +23,7 @@ describe('prerender and hydration', (): void => {
         expect(markup).toContain('<h1 class="fc-profile__name" id="perfil-title">Franco Ojeda</h1>');
         expect(markup).not.toContain('href="/perfil/"');
         expect(markup).toContain('id="habilidades-titulo">Perfil técnico · IA</h2>');
-        expect(markup).toContain('aria-label="LEAD: IA nativa"');
+        expect(markup).toContain('aria-label="LEAD: AI native"');
         expect(markup).toContain('aria-label="PRODUCTO: POC → MVP → PRODUCCIÓN"');
         expect(markup).toContain('aria-label="BACKEND: SDD · RAG · integración"');
         expect(markup).toContain('aria-label="ARQUITECTURA: Criterio · alternativas"');

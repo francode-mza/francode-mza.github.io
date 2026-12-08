@@ -86,8 +86,8 @@ Taken on 2026-12-07, putting the profile pyramid on the home:
 
 - **Profile pyramid on the home**: the «Perfil técnico · IA» section (`#habilidades`) draws the profile as a square-based
   pyramid seen in perspective, with facets stacked from the apex.
-  The left face is the discipline and the right face the practice with AI, one line per facet (the apex stacks «IA
-  nativa»). Each facet is a row across both faces. Activating it opens two cards connected to the selected row. The discipline is on the
+  The left face is the discipline and the right face the practice with AI, one line per facet (the apex stacks «AI
+  native»). Each facet is a row across both faces. Activating it opens two cards connected to the selected row. The discipline is on the
   left and the practices with AI are on the right. Each side has a heading above the card, outlined tags and a short list.
   Their content is `ui/content/pyramid.ts`, and
   `tests/unit/features/profile/pyramid.spec.ts` checks that every label and headline fits its row with the same 0.6
