@@ -11,7 +11,8 @@ import { baselineOffset } from '@features/profile/domain/policies/pyramidGeometr
 import { cardBox } from '@features/profile/domain/policies/pyramidGeometry';
 import { dividerPoints } from '@features/profile/domain/policies/pyramidGeometry';
 import { faceTextTransform } from '@features/profile/domain/policies/pyramidGeometry';
-import { HEADLINE_END } from '@features/profile/domain/policies/pyramidGeometry';
+import { faceWidth } from '@features/profile/domain/policies/pyramidGeometry';
+import { HEADLINE_INSET } from '@features/profile/domain/policies/pyramidGeometry';
 import { LABEL_START } from '@features/profile/domain/policies/pyramidGeometry';
 import { levelSpans } from '@features/profile/domain/policies/pyramidGeometry';
 import { placeOnRows } from '@features/profile/domain/policies/pyramidGeometry';
@@ -26,6 +27,7 @@ import type { ReactElement } from 'react';
 import type { ReactNode } from 'react';
 import { useRef } from 'react';
 import { useState } from 'react';
+import { Link } from 'react-router-dom';
 
 interface ProfilePyramidProps {
     readonly facets: readonly PyramidFacet[];
@@ -64,7 +66,7 @@ function PyramidCard({ box, children, label, side }: PyramidCardProps): ReactEle
                 x={box.anchor.x - 3}
                 y={box.anchor.y - 3}
             />
-            <foreignObject height={box.height} width={box.width} x={box.x} y={box.y}>
+            <foreignObject className='fc-pyramid__card-frame' height={box.height} width={box.width} x={box.x} y={box.y}>
                 <div className='fc-pyramid__detail-panel'>{children}</div>
             </foreignObject>
         </g>
@@ -105,7 +107,7 @@ function PyramidDetail({ facet, onClose, row }: PyramidDetailProps): ReactElemen
     const disciplineLines: number = estimateListLines(facet.subsections, 188);
     const extraLabelLines: number = estimateListLines([tags.label], 202) - 1;
     const extraTagRows: number = Math.max(0, Math.ceil(estimateTagsWidth(tags.tags) / 202) - 1);
-    const noteHeight: number = disciplineNote === undefined ? 0 : 8 + 17 * Math.ceil(textWidth(disciplineNote, 12) / 188);
+    const noteHeight: number = disciplineNote === undefined ? 0 : 8 + 17 * Math.ceil(textWidth(disciplineNote.label, 12) / 188);
     const leftHeight: number = Math.max(164 + 20 * facet.subsections.length, 135 + 18 * disciplineLines) + 21 * extraLabelLines
         + 28 * extraTagRows + noteHeight;
     const aiTagWidth: number = estimateTagsWidth(facet.aiTags);
@@ -127,7 +129,11 @@ function PyramidDetail({ facet, onClose, row }: PyramidDetailProps): ReactElemen
                         {facet.subsections.map((item: string): ReactElement => <li key={item}>{item}</li>)}
                     </ul>
                 </div>
-                {disciplineNote !== undefined && <p className='fc-pyramid__note'>{disciplineNote}</p>}
+                {disciplineNote !== undefined && (
+                    <p className='fc-pyramid__note'>
+                        <Link to={disciplineNote.to}>{disciplineNote.label}</Link>
+                    </p>
+                )}
             </PyramidCard>
             <PyramidCard box={cardBox('right', row, rightHeight, CARD_HEADER_HEIGHT)} label={facet.title + ': con IA'} side='right'>
                 <div className='fc-pyramid__card-header'>
@@ -208,11 +214,12 @@ export function ProfilePyramid({ facets }: ProfilePyramidProps): ReactElement {
                             <polygon className={`fc-pyramid__face fc-pyramid__face--ai-${tone}`} points={rowFacePoints('ai', row)} />
                             <text
                                 className={textClass(isApex ? 'apex' : 'label', isOpen)}
+                                dominantBaseline={isApex ? undefined : 'central'}
                                 fontSize={row.labelSize}
                                 fontWeight={isApex ? 700 : undefined}
                                 textAnchor={isApex ? 'middle' : 'start'}
                                 transform={faceTextTransform('discipline', row.text, isApex ? 0.5 : LABEL_START)}
-                                y={baselineOffset(row.labelSize)}
+                                y={isApex ? baselineOffset(row.labelSize) : 0}
                             >
                                 {isApex ? facet.title : `› ${facet.title}`}
                             </text>
@@ -233,10 +240,10 @@ export function ProfilePyramid({ facets }: ProfilePyramidProps): ReactElement {
                                 : (
                                     <text
                                         className={textClass('headline', isOpen)}
+                                        dominantBaseline='central'
                                         fontSize={row.headlineSize}
-                                        textAnchor='end'
-                                        transform={faceTextTransform('ai', row.text, HEADLINE_END)}
-                                        y={baselineOffset(row.headlineSize)}
+                                        textAnchor='start'
+                                        transform={faceTextTransform('ai', row.text, HEADLINE_INSET / faceWidth('ai', row.text))}
                                     >
                                         {facet.headline.join(' ')}
                                     </text>

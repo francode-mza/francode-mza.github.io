@@ -2,8 +2,7 @@ import type { PyramidFacet } from '@features/profile/domain/entities/PyramidFace
 import type { PlacedItem } from '@features/profile/domain/policies/pyramidGeometry';
 import { apexHeadlineLines } from '@features/profile/domain/policies/pyramidGeometry';
 import { faceWidth } from '@features/profile/domain/policies/pyramidGeometry';
-import { HEADLINE_END } from '@features/profile/domain/policies/pyramidGeometry';
-import { HEADLINE_START } from '@features/profile/domain/policies/pyramidGeometry';
+import { HEADLINE_INSET } from '@features/profile/domain/policies/pyramidGeometry';
 import { LABEL_START } from '@features/profile/domain/policies/pyramidGeometry';
 import { placeOnRows } from '@features/profile/domain/policies/pyramidGeometry';
 import { PYRAMID_ROWS } from '@features/profile/domain/policies/pyramidGeometry';
@@ -20,10 +19,24 @@ describe('the profile pyramid', (): void => {
         expect(new Set(PROFILE_PYRAMID.map(facet => facet.slug)).size).toBe(PROFILE_PYRAMID.length);
     });
 
+    it('keeps the apex and splits the remaining height into five equal rows with centered text', (): void => {
+        const [apex, ...rows] = PYRAMID_ROWS;
+        expect(apex).toMatchObject({ start: 0, end: 0.34, text: 0.25 });
+        expect(rows.at(-1)?.end).toBe(1);
+
+        let start = 0.34;
+        for (const row of rows) {
+            expect(row.start).toBe(start);
+            expect(row.end - row.start).toBeCloseTo(0.132);
+            expect(row.text).toBeCloseTo((row.start + row.end) / 2);
+            start = row.end;
+        }
+    });
+
     it('fits every label on the discipline face', (): void => {
         for (const { item, row } of placed) {
             const label: string = row.start === 0 ? item.title : `› ${item.title}`;
-            const room: number = faceWidth('discipline', row.text) * (row.start === 0 ? 0.9 : 1 - LABEL_START - HEADLINE_START);
+            const room: number = faceWidth('discipline', row.text) * (row.start === 0 ? 0.9 : 1 - LABEL_START - 0.06);
 
             expect(textWidth(label, row.labelSize)).toBeLessThanOrEqual(room);
         }
@@ -40,7 +53,7 @@ describe('the profile pyramid', (): void => {
             } else {
                 expect(item.headline).toHaveLength(1);
                 expect(textWidth(item.headline.join(' '), row.headlineSize)).toBeLessThanOrEqual(
-                    faceWidth('ai', row.text) * (HEADLINE_END - HEADLINE_START)
+                    faceWidth('ai', row.text) * 0.95 - HEADLINE_INSET
                 );
             }
         }

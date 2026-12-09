@@ -8,8 +8,10 @@ export const PRODUCTO: ProfileFacetEntry = {
             slug: 'expediente',
             text: (
                 <>
-                    En Visto Bueno, las <Link to='/proyectos/visto-bueno/#producto'>conversaciones con inmobiliarias e inquilinos</Link>
-                    {' '}
+                    En Visto Bueno, las{' '}
+                    <Link to='/proyectos/visto-bueno/producto/#descubrimiento-y-validacion'>
+                        conversaciones con inmobiliarias e inquilinos
+                    </Link>{' '}
                     reorientaron el producto hacia la preparación del expediente.
                 </>
             )
@@ -63,7 +65,9 @@ export const PRODUCTO: ProfileFacetEntry = {
     sections: [{
         Body: (): ReactElement => (
             <p>
-                En Visto Bueno, las <Link to='/proyectos/visto-bueno/#producto'>conversaciones con inmobiliarias e inquilinos</Link>{' '}
+                En Visto Bueno, las{' '}
+                <Link to='/proyectos/visto-bueno/producto/#descubrimiento-y-validacion'>conversaciones con inmobiliarias e inquilinos</Link>
+                {' '}
                 me llevaron a priorizar la preparación del expediente de alquiler. En Slingr recurrí a{' '}
                 <Link to='/trayectoria/slingr/diagramas-de-flujo/'>entrevistas con usuarios de la plataforma</Link> y{' '}
                 <Link to='/trayectoria/slingr/referente-de-la-celula/'>pruebas de concepto</Link>{' '}

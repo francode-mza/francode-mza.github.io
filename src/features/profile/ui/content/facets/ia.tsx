@@ -5,7 +5,7 @@ import { Link } from 'react-router-dom';
 export const IA: ProfileFacetEntry = {
     lead: (
         <>
-            <Link to='/proyectos/visto-bueno/#ia-en-produccion'>Integro modelos en productos en producción</Link> y diseño{' '}
+            <Link to='/proyectos/visto-bueno/ia-en-produccion/'>Integro modelos en productos en producción</Link> y diseño{' '}
             <Link to='/proyectos/devflow/'>formas de usar agentes durante el desarrollo de software</Link>.
         </>
     ),
@@ -15,7 +15,9 @@ export const IA: ProfileFacetEntry = {
             text: (
                 <>
                     En Visto Bueno puse en producción{' '}
-                    <Link to='/proyectos/visto-bueno/#ia-en-produccion'>agentes con tool calling sobre herramientas de dominio</Link>.
+                    <Link to='/proyectos/visto-bueno/ia-en-produccion/#controles-y-revision-humana'>
+                        agentes con tool calling sobre herramientas de dominio
+                    </Link>.
                 </>
             )
         }, {
@@ -23,7 +25,9 @@ export const IA: ProfileFacetEntry = {
             text: (
                 <>
                     Extraigo datos de documentos con{' '}
-                    <Link to='/proyectos/visto-bueno/#ia-en-produccion'>pipelines multimodales y salidas estructuradas</Link>.
+                    <Link to='/proyectos/visto-bueno/ia-en-produccion/#donde-interviene'>
+                        pipelines multimodales y salidas estructuradas
+                    </Link>.
                 </>
             )
         }, {
@@ -31,7 +35,9 @@ export const IA: ProfileFacetEntry = {
             text: (
                 <>
                     Mido cada integración con un{' '}
-                    <Link to='/proyectos/visto-bueno/#ia-en-produccion'>corpus de prueba y métricas de tokens, latencia y costo</Link>.
+                    <Link to='/proyectos/visto-bueno/ia-en-produccion/#evaluacion-y-operacion'>
+                        corpus de prueba y métricas de tokens, latencia y costo
+                    </Link>.
                 </>
             )
         }, {
@@ -46,7 +52,7 @@ export const IA: ProfileFacetEntry = {
         intro: (
             <>
                 Trabajo con IA en dos frentes:{' '}
-                <Link to='/proyectos/visto-bueno/#ia-en-produccion'>dentro del producto, en producción</Link>, y en{' '}
+                <Link to='/proyectos/visto-bueno/ia-en-produccion/'>dentro del producto, en producción</Link>, y en{' '}
                 <Link to='/proyectos/devflow/'>la forma de desarrollar software</Link>.
             </>
         ),
@@ -70,7 +76,8 @@ export const IA: ProfileFacetEntry = {
         Body: (): ReactElement => (
             <p>
                 En Visto Bueno integré APIs de modelos de lenguaje e implementé{' '}
-                <Link to='/proyectos/visto-bueno/#ia-en-produccion'>agentes con herramientas del dominio</Link>{' '}
+                <Link to='/proyectos/visto-bueno/ia-en-produccion/#controles-y-revision-humana'>agentes con herramientas del dominio</Link>
+                {' '}
                 para consultar personas, propiedades y expedientes.
             </p>
         ),
@@ -79,7 +86,7 @@ export const IA: ProfileFacetEntry = {
     }, {
         Body: (): ReactElement => (
             <p>
-                Los <Link to='/proyectos/visto-bueno/#ia-en-produccion'>pipelines de extracción documental</Link>{' '}
+                Los <Link to='/proyectos/visto-bueno/ia-en-produccion/#donde-interviene'>pipelines de extracción documental</Link>{' '}
                 clasifican DNI, recibos y facturas y devuelven datos estructurados que distinguen lo observado de lo inferido.
             </p>
         ),
@@ -89,7 +96,9 @@ export const IA: ProfileFacetEntry = {
         Body: (): ReactElement => (
             <p>
                 En Visto Bueno combiné un{' '}
-                <Link to='/proyectos/visto-bueno/#ia-en-produccion'>corpus de evaluación y validaciones deterministas</Link>{' '}
+                <Link to='/proyectos/visto-bueno/ia-en-produccion/#evaluacion-y-operacion'>
+                    corpus de evaluación y validaciones deterministas
+                </Link>{' '}
                 con revisión humana y métricas de tokens, latencia y costo.
             </p>
         ),

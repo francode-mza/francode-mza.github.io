@@ -78,6 +78,22 @@ describe('site route helpers', (): void => {
         expect(createProjectRoutes([])).toEqual([]);
     });
 
+    it('declares the Visto Bueno cover and its five detail routes in reading order', (): void => {
+        const prefix: string = '/proyectos/visto-bueno/';
+        const paths: string[] = createProjectRoutes().map((route: SiteRoute): string => route.metadata.path).filter((
+            routePath: string
+        ): boolean => routePath.startsWith(prefix));
+
+        expect(paths).toEqual([
+            prefix,
+            `${prefix}producto/`,
+            `${prefix}expediente/`,
+            `${prefix}contratos/`,
+            `${prefix}ia-en-produccion/`,
+            `${prefix}arquitectura/`
+        ]);
+    });
+
     it('builds one page per profile facet', (): void => {
         expect(createProfileRoutes([FACET]).map((route: SiteRoute): string => route.metadata.path)).toEqual(['/perfil/backend/']);
         expect(createProfileRoutes([])).toEqual([]);

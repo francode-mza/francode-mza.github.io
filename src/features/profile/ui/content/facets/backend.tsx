@@ -7,7 +7,7 @@ export const BACKEND: ProfileFacetEntry = {
         <>
             Construyo <Link to='/trayectoria/itti-wepa/cash-api/'>sistemas transaccionales</Link> y{' '}
             <Link to='/trayectoria/itti-wepa/extraccion-del-monolito/'>modernizo plataformas en producción</Link>, principalmente con{' '}
-            <Link to='/proyectos/visto-bueno/#como-se-construye'>Java y Spring Boot</Link>.
+            <Link to='/proyectos/visto-bueno/arquitectura/#stack'>Java y Spring Boot</Link>.
         </>
     ),
     overview: {
@@ -40,7 +40,7 @@ export const BACKEND: ProfileFacetEntry = {
         }],
         intro: (
             <>
-                Desde 2019 construyo backend, sobre todo en <Link to='/proyectos/visto-bueno/#como-se-construye'>Java y Spring Boot</Link>:
+                Desde 2019 construyo backend, sobre todo en <Link to='/proyectos/visto-bueno/arquitectura/#stack'>Java y Spring Boot</Link>:
                 {' '}
                 <Link to='/trayectoria/itti-wepa/cash-api/'>sistemas transaccionales en fintech y banca</Link>, y{' '}
                 <Link to='/trayectoria/itti-wepa/extraccion-del-monolito/'>modernización de plataformas legacy</Link>.
@@ -107,7 +107,8 @@ export const BACKEND: ProfileFacetEntry = {
                 </p>
                 <p>
                     En Visto Bueno diseñé un{' '}
-                    <Link to='/proyectos/visto-bueno/#arquitectura'>monolito modular con puertos y adaptadores</Link>{' '}
+                    <Link to='/proyectos/visto-bueno/arquitectura/#el-monolito-modular'>monolito modular con puertos y adaptadores</Link>
+                    {' '}
                     para mantener independientes los contextos del negocio.
                 </p>
             </>

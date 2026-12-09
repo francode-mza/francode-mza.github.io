@@ -33,9 +33,9 @@ export const PROFILE_PYRAMID: readonly PyramidFacet[] = [{
     ],
     slug: 'ux',
     subsections: [
-        'Puntos de entrada según el rol y la tarea',
-        'Acceso directo para acciones puntuales',
-        'Continuidad entre canales y próximos pasos claros'
+        'Experiencia adaptada al tipo de usuario',
+        'Jerarquía de información para guiar la atención',
+        'Patrones y controles consistentes'
     ],
     title: 'UX'
 }, {
@@ -90,7 +90,7 @@ export const PROFILE_PYRAMID: readonly PyramidFacet[] = [{
 }, {
     aiTags: ['contraste', 'evaluación', 'documentación'],
     aiTitle: 'Criterio arquitectónico con IA',
-    disciplineNote: 'De 0 a 1 · Monolitos modulares con DDD',
+    disciplineNote: { label: 'De 0 a 1 · Monolitos modulares con DDD', to: '/proyectos/visto-bueno/arquitectura/' },
     disciplineTags: { label: 'Diseño y evolución de sistemas', tags: ['dominio', 'microservicios', 'modernización'] },
     headline: ['Criterio · alternativas'],
     level: 'fundamento',

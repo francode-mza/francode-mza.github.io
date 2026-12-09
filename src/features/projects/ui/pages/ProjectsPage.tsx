@@ -2,7 +2,7 @@ import type { ProjectGroup } from '@features/projects/domain/policies/groupProje
 import { groupProjectsByKind } from '@features/projects/domain/policies/groupProjectsByKind';
 import type { ProjectEntry } from '@features/projects/ui/content/ProjectEntry';
 import { PROJECT_KIND_LABELS } from '@features/projects/ui/content/projectKindLabels';
-import { projectPath } from '@features/projects/ui/routes/projectRoutes';
+import { projectPath } from '@features/projects/ui/routes/projectPaths';
 import type { RouteMetadata } from '@shared/seo/routeMetadata';
 import { useDocumentMetadata } from '@shared/seo/useDocumentMetadata';
 import type { ReactElement } from 'react';

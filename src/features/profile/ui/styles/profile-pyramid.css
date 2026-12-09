@@ -130,10 +130,13 @@ section.fc-pyramid {
     fill: var(--fc-color-accent);
 }
 
+.fc-pyramid__card-frame {
+    overflow: visible;
+}
+
 .fc-pyramid__detail-panel {
     display: flex;
     flex-direction: column;
-    height: 100%;
 }
 
 .fc-pyramid__card-header {
@@ -160,10 +163,7 @@ section.fc-pyramid {
 
 .fc-pyramid__card {
     display: grid;
-    align-content: start;
     gap: 7px;
-    flex: 1;
-    min-height: 0;
     padding: 11px 13px;
     border: 1px solid var(--fc-color-border);
     background: var(--fc-color-canvas);

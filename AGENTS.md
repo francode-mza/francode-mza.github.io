@@ -98,14 +98,26 @@ Taken on 2026-12-08, adding Architecture to the pyramid:
 
 - **Architecture at the base**: the pyramid has six rows, with ARQUITECTURA below BACKEND. Architecture covers domain
   boundaries, transactional systems and incremental modernization. A note below the discipline card highlights modular
-  monoliths with DDD for building from zero to one. Its AI card describes how the owner challenges ideas,
+  monoliths with DDD for building from zero to one and links to the Visto Bueno architecture page. Its AI card describes how the owner challenges ideas,
   studies alternatives, makes decisions and documents them for each audience in a shared knowledge base. Backend covers
   service development, persistence, integrations and development with AI.
 
 Taken on 2026-12-08, consolidating the profile on the home:
 
+- **Pyramid labels**: Lead keeps its original apex. Each of the five rows below it spans the same height. Their
+  labels are vertically centered on both faces, and the AI headlines start at a fixed inset from the central edge.
+
 - **Profile on the home**: the presentation and the pyramid are followed by «Qué hago», with six areas and links to
   their detail pages. The separate skills index at `/perfil/` was retired.
+
+Taken on 2026-12-08, splitting the Visto Bueno project:
+
+- **Visto Bueno**: the project page introduces the product and its development method and links five detail pages:
+  Producto, Expediente, Contratos, IA en el producto and Arquitectura. The cover keeps its published section anchors.
+  The original diagrams travel with Expediente, Contratos and Arquitectura, and one explicitly fictional case connects
+  Expediente and Contratos. IA en el producto presents practices in the rental workflows and in development, with
+  diagrams for document review and DevFlow. Producto explains the shared rental core and links the ecosystem's public site and
+  the four actor sites for agencies, tenants, owners and listing portals.
 
 ## Stack and commands
 
@@ -164,11 +176,11 @@ ownership and local cohesion. Not every feature needs every layer: a feature who
 
 There are three features, each a slice of the site:
 
-| Feature    | Section     | Routes                                                                                   |
-| ---------- | ----------- | ---------------------------------------------------------------------------------------- |
-| `profile`  | Perfil      | `/perfil/<faceta>/` per area with `#<subseccion>` anchors                                |
-| `projects` | Proyectos   | `/proyectos/`, and `/proyectos/<proyecto>/` per project                                  |
-| `career`   | Trayectoria | `/trayectoria/`, and `/trayectoria/<experiencia>/<aporte>/` per contribution with a body |
+| Feature    | Section     | Routes                                                                                                    |
+| ---------- | ----------- | --------------------------------------------------------------------------------------------------------- |
+| `profile`  | Perfil      | `/perfil/<faceta>/` per area with `#<subseccion>` anchors                                                 |
+| `projects` | Proyectos   | `/proyectos/`, `/proyectos/<proyecto>/`, and `/proyectos/<proyecto>/<seccion>/` for optional detail pages |
+| `career`   | Trayectoria | `/trayectoria/`, and `/trayectoria/<experiencia>/<aporte>/` per contribution with a body                  |
 
 All features expose their route builder (`create<Feature>Routes`) through `index.ts`. Projects and career also expose
 their navigation builders, and profile exposes its home sections. These entry modules hold only re-exports and define
@@ -215,14 +227,17 @@ Content is typed TypeScript and TSX, never fetched or parsed: there is no Markdo
 - **Project cards**: a project's card shows its `title`, its `vertical` (the industry it serves, in the startup term:
   PropTech, EdTech, HRTech, DevTools; one word of at most 12 characters) and its `summary`. The project page's eyebrow
   reads «Proyecto · <kind> · <vertical>». `tests/unit/features/projects/projects.spec.ts` pins the vertical.
+- **Project detail pages**: a `ProjectEntry` can declare an ordered list of `ProjectSectionEntry` objects, each with a
+  `slug`, `title`, `summary` and `Body`. The project's cover can render `ProjectSectionIndex` from that same list. Detail
+  pages link back to the cover and appear in the site route registry, while the project listing keeps one card per project.
 - **Profile areas**: each `ProfileFacetEntry` provides the introduction, evidence-linked highlights and lists for
   «Qué hago». Its ordered `sections` provide the anchor, title and `Body` of each subsection on the detail page.
   `tests/unit/features/profile/facets.spec.tsx` checks the anchors and evidence links.
 - **`summary`** provides the listing text and, for entries with a page, its meta description. A summary stays within
   160 characters. Titles stay short enough that `<title> · Franco Ojeda` fits in 65.
-- **`Body`** is plain semantic JSX: `<p>`, `<h2>`, `<ul>`, `<ol>`, `<a>`, `<strong>`, `<em>`, `<code>`, and
-  `<Diagram>`. No classes and no inline styles: `.fc-article__body` styles its children. Internal links use React
-  Router's `Link`.
+- **`Body`** uses semantic JSX for prose, headings, lists and tables, with `Diagram` for figures and `ProjectSectionIndex`
+  for a project cover's detail links. No classes and no inline styles: `.fc-article__body` styles its children. Internal
+  links use React Router's `Link`.
 - **Diagrams** are `DiagramDefinition`s (`src/shared/diagram/DiagramDefinition.ts`) under the owning feature's
   `ui/content/diagrams/<entry>/`, one module per diagram, placed in the `Body` with `<Diagram definition={…} />`.
   A definition holds coordinates in its own `viewBox` (680 wide so far), and the text lays out from
@@ -341,7 +356,7 @@ tag, so the site cannot forbid being framed. Loosening the policy is an explicit
   `src/features/<feature>/ui/styles/`, imported by the page module; a shared component's CSS next to it.
 - Content travels in the entry chunk, so a shared component that content uses cannot import its own CSS without
   making it global. `src/shared/ui/diagram.css` is imported by the pages whose content holds diagrams
-  (`ProjectPage`); a page that starts showing diagrams imports it too.
+  (`ProjectPage` and `ProjectSectionPage`); a page that starts showing diagrams imports it too.
 - Every class must have a live usage in committed UI code. When a component goes, its styles go in the same change.
 - Shared UI primitives belong in `src/shared/ui`; feature-specific UI stays in its feature.
 

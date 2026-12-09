@@ -1,10 +1,11 @@
 import type { ProjectEntry } from '@features/projects/ui/content/ProjectEntry';
 import { PROJECT_KIND_LABELS } from '@features/projects/ui/content/projectKindLabels';
-import { PROJECTS_PATH } from '@features/projects/ui/routes/projectRoutes';
+import { PROJECTS_PATH } from '@features/projects/ui/routes/projectPaths';
 import type { RouteMetadata } from '@shared/seo/routeMetadata';
 import { useDocumentMetadata } from '@shared/seo/useDocumentMetadata';
 import { ContentArticle } from '@shared/ui/ContentArticle';
 import type { ReactElement } from 'react';
+import '@features/projects/ui/styles/project-section-index.css';
 import '@shared/ui/diagram.css';
 
 interface ProjectPageProps {

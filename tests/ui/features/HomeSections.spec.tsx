@@ -70,6 +70,17 @@ describe('the home sections', (): void => {
         expect(within(skills).queryByRole('link')).not.toBeInTheDocument();
     });
 
+    it('centers the lower pyramid labels vertically and starts the AI text at the left', (): void => {
+        renderInRouter(<ProfileSkillsSection />);
+
+        const product = within(screen.getByRole('button', { name: PRODUCT_NAME }));
+        expect(product.getByText('› PRODUCTO')).toHaveAttribute('dominant-baseline', 'central');
+        const headline = product.getByText('POC → MVP → PRODUCCIÓN');
+        expect(headline).toHaveAttribute('dominant-baseline', 'central');
+        expect(headline).toHaveAttribute('text-anchor', 'start');
+        expect(within(screen.getByRole('button', { name: LEAD_NAME })).getByText('native')).toHaveAttribute('text-anchor', 'middle');
+    });
+
     it('opens a facet with a click, showing its discipline and its practice with AI, and closes it with another', (): void => {
         renderInRouter(<ProfileSkillsSection />);
         const product: HTMLElement = screen.getByRole('button', { name: PRODUCT_NAME });
@@ -109,9 +120,10 @@ describe('the home sections', (): void => {
         expect(within(ai).getByText('Integración de modelos y validación de sus respuestas')).toBeInTheDocument();
     });
 
-    it('opens the Architecture cards from the keyboard and shows who makes the decision', (): void => {
-        renderInRouter(<ProfileSkillsSection />);
-        const architecture = screen.getByRole('button', { name: 'ARQUITECTURA: Criterio · alternativas' });
+    it('opens the Architecture cards from the keyboard and links to the Visto Bueno architecture', async (): Promise<void> => {
+        const user = userEvent.setup();
+        renderRoute('/');
+        const architecture = await screen.findByRole('button', { name: 'ARQUITECTURA: Criterio · alternativas' });
         fireEvent.keyDown(architecture, { key: 'Enter' });
 
         const discipline = screen.getByRole('group', { name: 'ARQUITECTURA: disciplina' });
@@ -121,11 +133,16 @@ describe('the home sections', (): void => {
         expect(architecture).toHaveAttribute('aria-expanded', 'true');
         expect(within(tags).getAllByRole('listitem').map(tag => tag.textContent)).toEqual(['dominio', 'microservicios', 'modernización']);
         expect(within(discipline).getByText('Extracción incremental de monolitos')).toBeInTheDocument();
-        const note: HTMLElement = within(discipline).getByText('De 0 a 1 · Monolitos modulares con DDD');
+        const note: HTMLElement = within(discipline).getByRole('link', { name: 'De 0 a 1 · Monolitos modulares con DDD' });
         expect(note.closest('.fc-pyramid__card')).toBeNull();
+        expect(note).toHaveAttribute('href', '/proyectos/visto-bueno/arquitectura/');
         expect(within(ai).getByRole('heading', { name: 'Criterio arquitectónico con IA' })).toBeInTheDocument();
         expect(within(ai).getByText('Tomo la decisión y dejo claros los motivos.')).toBeInTheDocument();
         expect(within(ai).getByText(/construyo una base de conocimiento compartida/)).toBeInTheDocument();
+
+        note.focus();
+        await user.keyboard('{Enter}');
+        expect(await screen.findByRole('heading', { level: 1, name: 'Arquitectura' })).toBeInTheDocument();
     });
 
     it('shows the AI practices and tags for Calidad', (): void => {

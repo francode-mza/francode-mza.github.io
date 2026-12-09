@@ -22,6 +22,32 @@
     padding-left: 1.25rem;
 }
 
+.fc-article__body > table {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+    font-size: 0.9375rem;
+    overflow-wrap: anywhere;
+}
+
+.fc-article__body caption {
+    padding-bottom: 8px;
+    text-align: left;
+    color: var(--fc-color-ink-muted);
+}
+
+.fc-article__body th,
+.fc-article__body td {
+    padding: 8px clamp(6px, 1.8vw, 12px);
+    border: 1px solid var(--fc-color-border);
+    text-align: left;
+    vertical-align: top;
+}
+
+.fc-article__body th {
+    background: var(--fc-color-surface);
+}
+
 .fc-article__body strong {
     color: var(--fc-color-ink);
 }

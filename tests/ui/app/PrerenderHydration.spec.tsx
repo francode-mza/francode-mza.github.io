@@ -1,6 +1,8 @@
 import { App } from '@app/App';
 import { createAppRoutes, resolveLazyRoutes } from '@app/router/createAppRouter';
+import { createSiteRoutes } from '@app/router/siteRoutes';
 import { renderRouteMarkup } from '@app/seo/renderRouteMarkup';
+import type { SiteRoute } from '@shared/routing/siteRoute';
 import { act, screen } from '@testing-library/react';
 import { FIXTURE_SITE_ROUTES } from '@tests/fixtures/content';
 import { createElement, StrictMode } from 'react';
@@ -46,30 +48,36 @@ describe('prerender and hydration', (): void => {
         await expect(renderRouteMarkup('/', routes)).rejects.toThrow('Route / answered with a redirect instead of markup.');
     });
 
-    it.each([['/', 'Franco Ojeda'], ['/perfil/backend/', 'Backend'], ['/proyectos/visto-bueno/', 'Visto Bueno'], [
-        '/trayectoria/',
-        'Trayectoria'
-    ]])('hydrates the prerendered page %s without a hydration error', async (location: string, heading: string): Promise<void> => {
-        const errors = vi.spyOn(console, 'error').mockImplementation((): void => undefined);
-        const container: HTMLDivElement = document.createElement('div');
-        const recoverable: unknown[] = [];
+    it.each([
+        ['/', 'Franco Ojeda', FIXTURE_SITE_ROUTES],
+        ['/perfil/backend/', 'Backend', FIXTURE_SITE_ROUTES],
+        ['/proyectos/visto-bueno/', 'Visto Bueno', createSiteRoutes()],
+        ['/proyectos/visto-bueno/contratos/', 'Contratos', createSiteRoutes()],
+        ['/trayectoria/', 'Trayectoria', FIXTURE_SITE_ROUTES]
+    ])(
+        'hydrates the prerendered page %s without a hydration error',
+        async (location: string, heading: string, siteRoutes: readonly SiteRoute[]): Promise<void> => {
+            const errors = vi.spyOn(console, 'error').mockImplementation((): void => undefined);
+            const container: HTMLDivElement = document.createElement('div');
+            const recoverable: unknown[] = [];
 
-        container.innerHTML = await renderRouteMarkup(location, createAppRoutes(FIXTURE_SITE_ROUTES));
-        document.body.append(container);
-        window.history.replaceState(null, '', location);
+            container.innerHTML = await renderRouteMarkup(location, createAppRoutes(siteRoutes));
+            document.body.append(container);
+            window.history.replaceState(null, '', location);
 
-        const routes: RouteObject[] = await resolveLazyRoutes(createAppRoutes(FIXTURE_SITE_ROUTES), location);
+            const routes: RouteObject[] = await resolveLazyRoutes(createAppRoutes(siteRoutes), location);
 
-        act((): void => {
-            root = hydrateRoot(container, createElement(StrictMode, null, createElement(App, { routes })), {
-                onRecoverableError: (error: unknown): void => {
-                    recoverable.push(error);
-                }
+            act((): void => {
+                root = hydrateRoot(container, createElement(StrictMode, null, createElement(App, { routes })), {
+                    onRecoverableError: (error: unknown): void => {
+                        recoverable.push(error);
+                    }
+                });
             });
-        });
 
-        expect(await screen.findByRole('heading', { level: 1, name: heading })).toBeInTheDocument();
-        expect(recoverable).toEqual([]);
-        expect(errors.mock.calls.filter(([message]: unknown[]): boolean => String(message).includes('hydrat'))).toEqual([]);
-    });
+            expect(await screen.findByRole('heading', { level: 1, name: heading })).toBeInTheDocument();
+            expect(recoverable).toEqual([]);
+            expect(errors.mock.calls.filter(([message]: unknown[]): boolean => String(message).includes('hydrat'))).toEqual([]);
+        }
+    );
 });

@@ -57,8 +57,8 @@ describe('pyramid geometry', (): void => {
             row: THIRD_ROW
         }];
 
-        expect(levelSpans(rows)).toEqual([{ level: 'alcance', position: 0.17 }, { level: 'aplicación', position: 0.505 }]);
+        expect(levelSpans(rows)).toEqual([{ level: 'alcance', position: 0.17 }, { level: 'aplicación', position: 0.472 }]);
         expect(levelSpans([])).toEqual([]);
-        expect(sameLevelDividers(rows)).toEqual([0.505]);
+        expect(sameLevelDividers(rows)).toEqual([0.472]);
     });
 });

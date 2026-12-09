@@ -59,18 +59,16 @@ const CORNERS: Readonly<Record<PyramidEdge, PyramidPoint>> = {
 
 export const PYRAMID_ROWS: readonly PyramidRow[] = [
     { end: 0.34, headlineSize: 14, labelSize: 17, start: 0, text: 0.25 },
-    { end: 0.505, headlineSize: 12, labelSize: 17, start: 0.34, text: 0.45 },
-    { end: 0.67, headlineSize: 12, labelSize: 17, start: 0.505, text: 0.6 },
-    { end: 0.78, headlineSize: 12, labelSize: 19, start: 0.67, text: 0.725 },
-    { end: 0.89, headlineSize: 14, labelSize: 19, start: 0.78, text: 0.835 },
-    { end: 1, headlineSize: 14, labelSize: 19, start: 0.89, text: 0.945 }
+    { end: 0.472, headlineSize: 12, labelSize: 17, start: 0.34, text: 0.406 },
+    { end: 0.604, headlineSize: 11.3, labelSize: 17, start: 0.472, text: 0.538 },
+    { end: 0.736, headlineSize: 11.2, labelSize: 19, start: 0.604, text: 0.67 },
+    { end: 0.868, headlineSize: 14, labelSize: 19, start: 0.736, text: 0.802 },
+    { end: 1, headlineSize: 14, labelSize: 19, start: 0.868, text: 0.934 }
 ];
 
 export const APEX_HEADLINE_POSITIONS: readonly number[] = [0.205, 0.285];
 
-export const HEADLINE_END: number = 0.94;
-
-export const HEADLINE_START: number = 0.06;
+export const HEADLINE_INSET: number = 12;
 
 export const LABEL_START: number = 0.1;
 
