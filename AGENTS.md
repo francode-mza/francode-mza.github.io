@@ -92,7 +92,7 @@ Taken on 2026-12-07, putting the profile pyramid on the home:
   Their content is `ui/content/pyramid.ts`, and
   `tests/unit/features/profile/pyramid.spec.ts` checks that every label and headline fits its row with the same 0.6
   character rule as the diagrams. The introduction sits above it in two columns and the pyramid takes the full width.
-  On a narrow screen the pyramid's frame scrolls sideways.
+  On a narrow screen the layout changes (see the 2026-12-10 decision).
 
 Taken on 2026-12-08, adding Architecture to the pyramid:
 
@@ -118,6 +118,15 @@ Taken on 2026-12-08, splitting the Visto Bueno project:
   Expediente and Contratos. IA en el producto presents practices in the rental workflows and in development, with
   diagrams for document review and DevFlow. Producto explains the shared rental core and links the ecosystem's public site and
   the four actor sites for agencies, tenants, owners and listing portals.
+
+Taken on 2026-12-10, adapting the pyramid to mobile:
+
+- **Pyramid on a narrow screen**: below 860px (`COMPACT_PYRAMID_QUERY` in `ProfilePyramid.tsx` and the media query in
+  `profile-pyramid.css`, which move together) the pyramid is decoupled from its cards. The frame crops the chart to
+  the pyramid itself, without the level labels, and fits the width with no sideways scroll. Activating a row stacks
+  the discipline card and the AI card below the pyramid, with the close control in the first one, and scrolls the page
+  to them (without motion when the visitor prefers reduced motion). Closing returns focus, and the view, to the row.
+  From 860px up the desktop layout, with the cards beside the pyramid, is unchanged.
 
 ## Stack and commands
 

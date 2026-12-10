@@ -1,12 +1,13 @@
+import { COMPACT_PYRAMID_QUERY } from '@features/profile/ui/components/ProfilePyramid';
 import { ProfileFacetsSection } from '@features/profile/ui/sections/ProfileFacetsSection';
 import { ProfileIntroSection } from '@features/profile/ui/sections/ProfileIntroSection';
 import { ProfileSkillsSection } from '@features/profile/ui/sections/ProfileSkillsSection';
-import { fireEvent, render, screen, within } from '@testing-library/react';
+import { act, fireEvent, render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { renderRoute } from '@tests/helpers/renderRoute';
 import type { ReactElement } from 'react';
 import { MemoryRouter } from 'react-router-dom';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 
 const PRODUCT_NAME: string = 'PRODUCTO: POC → MVP → PRODUCCIÓN';
 
@@ -14,6 +15,33 @@ const LEAD_NAME: string = 'LEAD: AI native';
 
 function renderInRouter(node: ReactElement): ReturnType<typeof render> {
     return render(<MemoryRouter>{node}</MemoryRouter>);
+}
+
+interface MediaQueryStub {
+    readonly change: (matching: readonly string[]) => void;
+}
+
+function stubMediaQueries(initial: readonly string[]): MediaQueryStub {
+    let matching: readonly string[] = initial;
+    const listeners: Set<() => void> = new Set();
+
+    vi.stubGlobal('matchMedia', (query: string) => ({
+        addEventListener: (_type: string, listener: () => void): void => {
+            listeners.add(listener);
+        },
+        matches: matching.includes(query),
+        media: query,
+        removeEventListener: (_type: string, listener: () => void): void => {
+            listeners.delete(listener);
+        }
+    }));
+
+    return {
+        change: (next: readonly string[]): void => {
+            matching = next;
+            listeners.forEach((listener: () => void): void => listener());
+        }
+    };
 }
 
 describe('the home sections', (): void => {
@@ -192,6 +220,50 @@ describe('the home sections', (): void => {
         await user.keyboard('{Enter}');
         expect(product).toHaveAttribute('aria-expanded', 'false');
         expect(product).toHaveFocus();
+    });
+
+    it('stacks the cards below the pyramid on a narrow screen and scrolls to them', (): void => {
+        stubMediaQueries([COMPACT_PYRAMID_QUERY]);
+        renderInRouter(<ProfileSkillsSection />);
+        const skills: HTMLElement = screen.getByRole('region', { name: 'Perfil técnico · IA' });
+        const architecture: HTMLElement = screen.getByRole('button', { name: 'ARQUITECTURA: Criterio · alternativas' });
+
+        fireEvent.click(architecture);
+
+        const detail: HTMLElement | null = skills.querySelector('#piramide-detalle');
+        expect(detail).toBeInstanceOf(HTMLDivElement);
+        expect(detail?.closest('svg')).toBeNull();
+        expect(detail?.scrollIntoView).toHaveBeenCalledWith({ behavior: 'smooth', block: 'start' });
+        const discipline: HTMLElement = screen.getByRole('group', { name: 'ARQUITECTURA: disciplina' });
+        expect(within(discipline).getByRole('link', { name: 'De 0 a 1 · Monolitos modulares con DDD' })).toBeInTheDocument();
+        expect(within(discipline).getByRole('button', { name: 'Cerrar el detalle' })).toBeInTheDocument();
+        expect(within(screen.getByRole('group', { name: 'ARQUITECTURA: con IA' })).getByText('Tomo la decisión y dejo claros los motivos.'))
+            .toBeInTheDocument();
+
+        fireEvent.click(within(discipline).getByRole('button', { name: 'Cerrar el detalle' }));
+        expect(architecture).toHaveAttribute('aria-expanded', 'false');
+        expect(architecture).toHaveFocus();
+        expect(skills.querySelector('#piramide-detalle')).toBeNull();
+    });
+
+    it('scrolls to the stacked cards without motion when the visitor prefers reduced motion', (): void => {
+        stubMediaQueries([COMPACT_PYRAMID_QUERY, '(prefers-reduced-motion: reduce)']);
+        renderInRouter(<ProfileSkillsSection />);
+
+        fireEvent.click(screen.getByRole('button', { name: LEAD_NAME }));
+
+        expect(document.getElementById('piramide-detalle')?.scrollIntoView).toHaveBeenCalledWith({ behavior: 'auto', block: 'start' });
+    });
+
+    it('moves the open cards beside the pyramid when the screen widens', (): void => {
+        const media = stubMediaQueries([COMPACT_PYRAMID_QUERY]);
+        renderInRouter(<ProfileSkillsSection />);
+        fireEvent.click(screen.getByRole('button', { name: PRODUCT_NAME }));
+        expect(document.getElementById('piramide-detalle')?.closest('svg')).toBeNull();
+
+        act((): void => media.change([]));
+
+        expect(document.getElementById('piramide-detalle')?.closest('svg')).toBeInstanceOf(SVGSVGElement);
     });
 
     it('leaves out the skills when the profile has no pyramid', (): void => {

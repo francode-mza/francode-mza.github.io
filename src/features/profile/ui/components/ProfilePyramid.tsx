@@ -22,9 +22,13 @@ import { pyramidPoint } from '@features/profile/domain/policies/pyramidGeometry'
 import { rowFacePoints } from '@features/profile/domain/policies/pyramidGeometry';
 import { sameLevelDividers } from '@features/profile/domain/policies/pyramidGeometry';
 import { textWidth } from '@features/profile/domain/policies/pyramidGeometry';
+import { useMediaQuery } from '@features/profile/ui/hooks/useMediaQuery';
+import { prefersReducedMotion } from '@shared/motion/prefersReducedMotion';
 import type { KeyboardEvent } from 'react';
 import type { ReactElement } from 'react';
 import type { ReactNode } from 'react';
+import type { RefObject } from 'react';
+import { useEffect } from 'react';
 import { useRef } from 'react';
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
@@ -42,6 +46,8 @@ function textClass(kind: RowText, isOpen: boolean): string {
 const LEVEL_LABEL_GAP: number = 18;
 
 const DETAIL_ID: string = 'piramide-detalle';
+
+export const COMPACT_PYRAMID_QUERY: string = '(max-width: 859px)';
 
 function isActivationKey(key: string): boolean {
     return key === 'Enter' || key === ' ';
@@ -102,6 +108,84 @@ function estimateTagsWidth(tags: readonly string[]): number {
     return textWidth(tags.join(''), 12) + 17 * tags.length - 5;
 }
 
+interface FacetContentProps {
+    readonly facet: PyramidFacet;
+}
+
+interface CloseButtonProps {
+    readonly onClose: () => void;
+}
+
+function CloseButton({ onClose }: CloseButtonProps): ReactElement {
+    return <button aria-label='Cerrar el detalle' className='fc-pyramid__close' onClick={onClose} type='button'>[x]</button>;
+}
+
+function DisciplineTitle({ facet }: FacetContentProps): ReactElement {
+    return <h3 className='fc-pyramid__detail-title'>{facet.title}</h3>;
+}
+
+function AiTitle({ facet }: FacetContentProps): ReactElement {
+    return <h3 className='fc-pyramid__detail-title fc-pyramid__detail-title--ai'>{facet.aiTitle ?? 'Con IA'}</h3>;
+}
+
+function DisciplineBody({ facet }: FacetContentProps): ReactElement {
+    const { disciplineNote, disciplineTags: tags } = facet;
+
+    return (
+        <>
+            <div className='fc-pyramid__card'>
+                <div className='fc-pyramid__tag-group'>
+                    <p className='fc-pyramid__tag-label'>{tags.label}:</p>
+                    <PyramidTags label={tags.label} tags={tags.tags} />
+                </div>
+                <ul className='fc-pyramid__items'>{facet.subsections.map((item: string): ReactElement => <li key={item}>{item}</li>)}</ul>
+            </div>
+            {disciplineNote !== undefined && (
+                <p className='fc-pyramid__note'>
+                    <Link to={disciplineNote.to}>{disciplineNote.label}</Link>
+                </p>
+            )}
+        </>
+    );
+}
+
+function AiBody({ facet }: FacetContentProps): ReactElement {
+    return (
+        <div className='fc-pyramid__card fc-pyramid__card--ai'>
+            <PyramidTags label='Temas de IA' tags={facet.aiTags} />
+            <ul className='fc-pyramid__items'>
+                {facet.practices.map((practice: string): ReactElement => <li key={practice}>{practice}</li>)}
+            </ul>
+        </div>
+    );
+}
+
+interface PyramidStackProps {
+    readonly facet: PyramidFacet;
+    readonly onClose: () => void;
+    readonly ref: RefObject<HTMLDivElement | null>;
+}
+
+function PyramidStack({ facet, onClose, ref }: PyramidStackProps): ReactElement {
+    return (
+        <div className='fc-pyramid__stack' id={DETAIL_ID} ref={ref}>
+            <div aria-label={facet.title + ': disciplina'} className='fc-pyramid__detail-panel' role='group'>
+                <div className='fc-pyramid__card-header'>
+                    <DisciplineTitle facet={facet} />
+                    <CloseButton onClose={onClose} />
+                </div>
+                <DisciplineBody facet={facet} />
+            </div>
+            <div aria-label={facet.title + ': con IA'} className='fc-pyramid__detail-panel' role='group'>
+                <div className='fc-pyramid__card-header'>
+                    <AiTitle facet={facet} />
+                </div>
+                <AiBody facet={facet} />
+            </div>
+        </div>
+    );
+}
+
 function PyramidDetail({ facet, onClose, row }: PyramidDetailProps): ReactElement {
     const { disciplineNote, disciplineTags: tags } = facet;
     const disciplineLines: number = estimateListLines(facet.subsections, 188);
@@ -118,34 +202,16 @@ function PyramidDetail({ facet, onClose, row }: PyramidDetailProps): ReactElemen
         <g id={DETAIL_ID}>
             <PyramidCard box={cardBox('left', row, leftHeight, CARD_HEADER_HEIGHT)} label={facet.title + ': disciplina'} side='left'>
                 <div className='fc-pyramid__card-header'>
-                    <h3 className='fc-pyramid__detail-title'>{facet.title}</h3>
+                    <DisciplineTitle facet={facet} />
                 </div>
-                <div className='fc-pyramid__card'>
-                    <div className='fc-pyramid__tag-group'>
-                        <p className='fc-pyramid__tag-label'>{tags.label}:</p>
-                        <PyramidTags label={tags.label} tags={tags.tags} />
-                    </div>
-                    <ul className='fc-pyramid__items'>
-                        {facet.subsections.map((item: string): ReactElement => <li key={item}>{item}</li>)}
-                    </ul>
-                </div>
-                {disciplineNote !== undefined && (
-                    <p className='fc-pyramid__note'>
-                        <Link to={disciplineNote.to}>{disciplineNote.label}</Link>
-                    </p>
-                )}
+                <DisciplineBody facet={facet} />
             </PyramidCard>
             <PyramidCard box={cardBox('right', row, rightHeight, CARD_HEADER_HEIGHT)} label={facet.title + ': con IA'} side='right'>
                 <div className='fc-pyramid__card-header'>
-                    <h3 className='fc-pyramid__detail-title fc-pyramid__detail-title--ai'>{facet.aiTitle ?? 'Con IA'}</h3>
-                    <button aria-label='Cerrar el detalle' className='fc-pyramid__close' onClick={onClose} type='button'>[x]</button>
+                    <AiTitle facet={facet} />
+                    <CloseButton onClose={onClose} />
                 </div>
-                <div className='fc-pyramid__card fc-pyramid__card--ai'>
-                    <PyramidTags label='Temas de IA' tags={facet.aiTags} />
-                    <ul className='fc-pyramid__items'>
-                        {facet.practices.map((practice: string): ReactElement => <li key={practice}>{practice}</li>)}
-                    </ul>
-                </div>
+                <AiBody facet={facet} />
             </PyramidCard>
         </g>
     );
@@ -153,12 +219,20 @@ function PyramidDetail({ facet, onClose, row }: PyramidDetailProps): ReactElemen
 
 export function ProfilePyramid({ facets }: ProfilePyramidProps): ReactElement {
     const chart = useRef<SVGSVGElement>(null);
+    const stack = useRef<HTMLDivElement>(null);
+    const compact: boolean = useMediaQuery(COMPACT_PYRAMID_QUERY);
     const [selected, setSelected] = useState<number | null>(null);
     const placed: readonly PlacedItem<PyramidFacet>[] = placeOnRows(facets);
     const rowLevels = placed.map((placement: PlacedItem<PyramidFacet>) => ({ level: placement.item.level, row: placement.row }));
     const open: PlacedItem<PyramidFacet> | undefined = placed.find((placement: PlacedItem<PyramidFacet>): boolean =>
         placement.index === selected
     );
+
+    useEffect((): void => {
+        if (compact && selected !== null) {
+            stack.current?.scrollIntoView({ behavior: prefersReducedMotion() ? 'auto' : 'smooth', block: 'start' });
+        }
+    }, [compact, selected]);
 
     function toggle(index: number): void {
         setSelected((current: number | null): number | null => current === index ? null : index);
@@ -179,99 +253,102 @@ export function ProfilePyramid({ facets }: ProfilePyramidProps): ReactElement {
     }
 
     return (
-        <div className='fc-pyramid__frame'>
-            <svg
-                aria-label='Pirámide de perfil: cada faceta con su disciplina y su práctica con IA'
-                className='fc-pyramid__chart'
-                ref={chart}
-                role='group'
-                viewBox={`0 0 ${PYRAMID_WIDTH} ${PYRAMID_HEIGHT}`}
-            >
-                {placed.map(({ index, item: facet, row }: PlacedItem<PyramidFacet>): ReactElement => {
-                    const isOpen: boolean = index === selected;
-                    const isApex: boolean = row.start === 0;
-                    const isShaded: boolean = placed.some((other: PlacedItem<PyramidFacet>): boolean =>
-                        other.index === index - 1 && other.item.level === facet.level
-                    );
-                    const tone: string = isOpen ? 'selected' : isShaded ? 'shaded' : 'plain';
+        <>
+            <div className='fc-pyramid__frame'>
+                <svg
+                    aria-label='Pirámide de perfil: cada faceta con su disciplina y su práctica con IA'
+                    className='fc-pyramid__chart'
+                    ref={chart}
+                    role='group'
+                    viewBox={`0 0 ${PYRAMID_WIDTH} ${PYRAMID_HEIGHT}`}
+                >
+                    {placed.map(({ index, item: facet, row }: PlacedItem<PyramidFacet>): ReactElement => {
+                        const isOpen: boolean = index === selected;
+                        const isApex: boolean = row.start === 0;
+                        const isShaded: boolean = placed.some((other: PlacedItem<PyramidFacet>): boolean =>
+                            other.index === index - 1 && other.item.level === facet.level
+                        );
+                        const tone: string = isOpen ? 'selected' : isShaded ? 'shaded' : 'plain';
 
-                    return (
-                        <g
-                            aria-controls={isOpen ? DETAIL_ID : undefined}
-                            aria-expanded={isOpen}
-                            aria-label={`${facet.title}: ${facet.headline.join(' ')}`}
-                            className={isOpen ? 'fc-pyramid__row fc-pyramid__row--selected' : 'fc-pyramid__row'}
-                            key={facet.slug}
-                            onClick={(): void => toggle(index)}
-                            onKeyDown={(event: KeyboardEvent<SVGGElement>): void => handleRowKey(event, index)}
-                            role='button'
-                            tabIndex={0}
-                        >
-                            <polygon
-                                className={`fc-pyramid__face fc-pyramid__face--discipline-${tone}`}
-                                points={rowFacePoints('discipline', row)}
-                            />
-                            <polygon className={`fc-pyramid__face fc-pyramid__face--ai-${tone}`} points={rowFacePoints('ai', row)} />
-                            <text
-                                className={textClass(isApex ? 'apex' : 'label', isOpen)}
-                                dominantBaseline={isApex ? undefined : 'central'}
-                                fontSize={row.labelSize}
-                                fontWeight={isApex ? 700 : undefined}
-                                textAnchor={isApex ? 'middle' : 'start'}
-                                transform={faceTextTransform('discipline', row.text, isApex ? 0.5 : LABEL_START)}
-                                y={isApex ? baselineOffset(row.labelSize) : 0}
+                        return (
+                            <g
+                                aria-controls={isOpen ? DETAIL_ID : undefined}
+                                aria-expanded={isOpen}
+                                aria-label={`${facet.title}: ${facet.headline.join(' ')}`}
+                                className={isOpen ? 'fc-pyramid__row fc-pyramid__row--selected' : 'fc-pyramid__row'}
+                                key={facet.slug}
+                                onClick={(): void => toggle(index)}
+                                onKeyDown={(event: KeyboardEvent<SVGGElement>): void => handleRowKey(event, index)}
+                                role='button'
+                                tabIndex={0}
                             >
-                                {isApex ? facet.title : `› ${facet.title}`}
-                            </text>
-                            {isApex
-                                ? apexHeadlineLines(facet.headline).map((line: ApexLine): ReactElement => (
-                                    <text
-                                        className={textClass('apex', isOpen)}
-                                        fontSize={row.headlineSize}
-                                        fontWeight={700}
-                                        key={line.text}
-                                        textAnchor='middle'
-                                        transform={faceTextTransform('ai', line.position, 0.5)}
-                                        y={baselineOffset(row.headlineSize)}
-                                    >
-                                        {line.text}
-                                    </text>
-                                ))
-                                : (
-                                    <text
-                                        className={textClass('headline', isOpen)}
-                                        dominantBaseline='central'
-                                        fontSize={row.headlineSize}
-                                        textAnchor='start'
-                                        transform={faceTextTransform('ai', row.text, HEADLINE_INSET / faceWidth('ai', row.text))}
-                                    >
-                                        {facet.headline.join(' ')}
-                                    </text>
-                                )}
-                        </g>
-                    );
-                })}
-                {sameLevelDividers(rowLevels).map((position: number): ReactElement => (
-                    <polyline className='fc-pyramid__divider' key={position} points={dividerPoints(position)} />
-                ))}
-                {open === undefined && levelSpans(rowLevels).map((span: LevelSpan): ReactElement => {
-                    const edge: PyramidPoint = pyramidPoint('left', span.position);
+                                <polygon
+                                    className={`fc-pyramid__face fc-pyramid__face--discipline-${tone}`}
+                                    points={rowFacePoints('discipline', row)}
+                                />
+                                <polygon className={`fc-pyramid__face fc-pyramid__face--ai-${tone}`} points={rowFacePoints('ai', row)} />
+                                <text
+                                    className={textClass(isApex ? 'apex' : 'label', isOpen)}
+                                    dominantBaseline={isApex ? undefined : 'central'}
+                                    fontSize={row.labelSize}
+                                    fontWeight={isApex ? 700 : undefined}
+                                    textAnchor={isApex ? 'middle' : 'start'}
+                                    transform={faceTextTransform('discipline', row.text, isApex ? 0.5 : LABEL_START)}
+                                    y={isApex ? baselineOffset(row.labelSize) : 0}
+                                >
+                                    {isApex ? facet.title : `› ${facet.title}`}
+                                </text>
+                                {isApex
+                                    ? apexHeadlineLines(facet.headline).map((line: ApexLine): ReactElement => (
+                                        <text
+                                            className={textClass('apex', isOpen)}
+                                            fontSize={row.headlineSize}
+                                            fontWeight={700}
+                                            key={line.text}
+                                            textAnchor='middle'
+                                            transform={faceTextTransform('ai', line.position, 0.5)}
+                                            y={baselineOffset(row.headlineSize)}
+                                        >
+                                            {line.text}
+                                        </text>
+                                    ))
+                                    : (
+                                        <text
+                                            className={textClass('headline', isOpen)}
+                                            dominantBaseline='central'
+                                            fontSize={row.headlineSize}
+                                            textAnchor='start'
+                                            transform={faceTextTransform('ai', row.text, HEADLINE_INSET / faceWidth('ai', row.text))}
+                                        >
+                                            {facet.headline.join(' ')}
+                                        </text>
+                                    )}
+                            </g>
+                        );
+                    })}
+                    {sameLevelDividers(rowLevels).map((position: number): ReactElement => (
+                        <polyline className='fc-pyramid__divider' key={position} points={dividerPoints(position)} />
+                    ))}
+                    {open === undefined && levelSpans(rowLevels).map((span: LevelSpan): ReactElement => {
+                        const edge: PyramidPoint = pyramidPoint('left', span.position);
 
-                    return (
-                        <text
-                            className='fc-pyramid__level'
-                            fontSize={12}
-                            key={span.level}
-                            textAnchor='end'
-                            x={edge.x - LEVEL_LABEL_GAP}
-                            y={edge.y + 4}
-                        >
-                            {span.level}
-                        </text>
-                    );
-                })}
-                {open !== undefined && <PyramidDetail facet={open.item} onClose={closeDetail} row={open.row} />}
-            </svg>
-        </div>
+                        return (
+                            <text
+                                className='fc-pyramid__level'
+                                fontSize={12}
+                                key={span.level}
+                                textAnchor='end'
+                                x={edge.x - LEVEL_LABEL_GAP}
+                                y={edge.y + 4}
+                            >
+                                {span.level}
+                            </text>
+                        );
+                    })}
+                    {open !== undefined && !compact && <PyramidDetail facet={open.item} onClose={closeDetail} row={open.row} />}
+                </svg>
+            </div>
+            {open !== undefined && compact && <PyramidStack facet={open.item} onClose={closeDetail} ref={stack} />}
+        </>
     );
 }
